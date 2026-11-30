@@ -24,10 +24,27 @@ assert.deepEqual(selectionsFromRoute({direction:'Gare'}),[{line:'',direction:'Ga
 assert.deepEqual(selectionsFromRoute({line:'2',direction:'Gare'}),[{line:'2',direction:'Gare'}]);
 console.log('Tests multi-lignes OK');
 
-// Horizon uses estimated departure, inclusive at 35 minutes, and hides past departures.
+// Horizon uses estimated departure, inclusive at 35 minutes, and hides departures after their displayed minute.
 const windowRows=[-1,0,30,35,35.01,367].map(m=>({...a,effective:ms+m*60000}));
 assert.deepEqual(routeVisible(windowRows,[],ms),windowRows.slice(1,4));
 assert.equal(routeVisible([{...b,effective:ms+36*60000}],[],ms).length,0);
 assert.equal(routeVisible([{...b,effective:ms+35*60000}],[],ms).length,1);
 assert.deepEqual(routeOptions([{...a,line:'42',effective:ms+367*60000}],[]).lines,['42']);
 console.log('Tests horizon 35 min OK');
+
+// Keep the departure throughout its displayed minute, even for non-zero seconds.
+for(const offset of [0,1,30000,59999]){
+  assert.equal(routeVisible([a],[],ms+offset).length,1);
+  assert.equal(countdown(ms,ms+offset),'Maint.');
+}
+assert.equal(countdown(ms,ms-1),'1 min');
+assert.equal(routeVisible([a],[],ms+60000).length,0);
+assert.equal(countdown(ms,ms+60000),'Parti');
+const secondsRow={...a,effective:ms+25000};
+assert.equal(countdown(secondsRow.effective,ms),'Maint.');
+assert.equal(routeVisible([secondsRow],[],ms+59999).length,1);
+assert.equal(routeVisible([secondsRow],[],ms+60000).length,0);
+assert.equal(routeVisible([],[],ms+30000).length,0);
+assert.equal(routeVisible([b],[],ms+60000).length,1);
+assert.equal(countdown(b.effective,ms+60000),'2 min');
+console.log('Tests minute de départ et retard révisé OK');
