@@ -3,7 +3,7 @@ const DATA='https://raw.githubusercontent.com/KelSalgos/OtterTransit/traffic-dat
 let feed=null,loading=false,failed=false;
 const $=id=>document.getElementById(id);
 const el=(tag,text,cls)=>{const e=document.createElement(tag);e.textContent=text;if(cls)e.className=cls;return e};
-const when=x=>new Intl.DateTimeFormat('fr-CH',{timeZone:'Europe/Zurich',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}).format(new Date(x));
+const when=x=>new Intl.DateTimeFormat('fr-CH',{timeZone:'Europe/Zurich',day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}).format(new Date(x));
 export function alertsFor(trip){return matchingAlerts(feed,trip)}
 function periodLabel(a){const start=Number.isFinite(Date.parse(a.start)),end=Number.isFinite(Date.parse(a.end));return start&&end?when(a.start)+' – '+when(a.end)+(a.approximate?' (estimé)':''):end?'Jusqu’à '+when(a.end)+(a.approximate?' environ':''):'Période non déterminée automatiquement'}
 export function appendAlert(node,trip){const alerts=alertsFor(trip);if(!alerts.length)return;const n=alerts.length;const badge=el('div','⚠ '+n+' perturbation'+(n>1?'s':'')+' sur la ligne · voir Trafic','traffic-badge');node.append(badge);for(const a of alerts.slice(0,2)){const label=a.summary||a.cause||'Perturbation signalée';const times=a.timing==='daily'?a.windows.filter(w=>trip.start<Date.parse(w.end)&&(trip.end??trip.start)>=Date.parse(w.start)).map(periodLabel).join(' / '):periodLabel(a);const p=el('div',label+(times?' · '+times:''),'meta');p.style.marginTop='3px';node.append(p)}if(n>2)node.append(el('div','+'+(n-2)+' autre(s) dans Trafic','meta'))}

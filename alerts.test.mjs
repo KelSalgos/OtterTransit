@@ -91,3 +91,16 @@ assert.equal(incidentSummary('En cours Le trafic ferroviaire est interrompu entr
 assert.equal(incidentSummary('En cours Le service de bus de la ligne 9 entre X et Y est suspendu. La ligne 9 est concernée.'),'Interruption · ligne 9 entre X et Y');
 assert.equal(incidentSummary('En cours La circulation des trains entre X et Y est perturbée. La restriction dure ...'),'Trafic perturbé entre X et Y');
 console.log('TPF interruption and restriction regression OK');
+
+assert.equal(matchingAlerts(six,{...trip,line:'B 6',destination:'Fribourg, Guintzet'},now).length,0);
+assert.equal(matchingAlerts(six,{...trip,line:'B 6',destination:'Fribourg, Musy 24'},now).length,1);
+assert.equal(matchingAlerts(six,{...trip,line:'B 6',destination:'Musy 24'},now).length,1);
+assert.equal(matchingAlerts(six,{...trip,line:'B 6',destination:''},now).length,1);
+assert.equal(matchingAlerts(withHeadlines,{...trip,line:'B 336',destination:'Bulle, gare routière'},now).length,2);
+assert.equal(matchingAlerts(withHeadlines,{...trip,line:'B 336',destination:'Autre terminus'},now).length,1);
+import {matchesDirection} from './alerts-core.mjs';
+assert.equal(matchesDirection({summary:'Arrêt Fribourg, Jardin botanique direction Villars-sur-Glâne,Petit-Moncor non desservi'},'Villars-sur-Glâne, Petit-Moncor'),true);
+assert.equal(matchesDirection({summary:'Arrêt Fribourg, Jardin botanique direction Villars-sur-Glâne,Petit-Moncor non desservi'},'Corminboeuf, Jo-Siffert'),false);
+assert.equal(matchesDirection({summary:'Arrêt X déplacé · direction Y et Z'},'Autre'),true);
+assert.equal(matchesDirection({summary:'Arrêt X déplacé'},'Autre'),true);
+console.log('TPF direction tests OK');
