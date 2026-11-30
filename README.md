@@ -1,4 +1,4 @@
-# OtterTransit v0.8.1 🦦
+# OtterTransit v0.9.3 🦦
 Page web statique, en français, pour les prochains départs en Suisse. Bus par défaut. Aucun compte ni clé API.
 
 ## Démarrer (Windows)
@@ -10,13 +10,13 @@ py -m http.server 8080 --bind 127.0.0.1
 Ouvrir http://localhost:8080 dans le navigateur. Python 3 est nécessaire pour cette commande uniquement. Alternative : tout serveur web statique. Ne pas ouvrir index.html directement (modules JavaScript et PWA nécessitent HTTP).
 
 ## Téléphone / hébergement
-Publier les fichiers sur un hébergement statique HTTPS (GitHub Pages, Cloudflare Pages, etc.). Sur Android, ouvrir l'URL dans Chrome, puis menu > Ajouter à l'écran d'accueil / Installer l'application si proposé. Le service worker met en cache l'interface, jamais les départs. Les données en direct nécessitent Internet. Aucun déploiement n'a été effectué.
+Publier les fichiers sur un hébergement statique HTTPS (GitHub Pages, Cloudflare Pages, etc.). Sur Android, ouvrir l'URL dans Chrome, puis menu > Ajouter à l'écran d'accueil / Installer l'application si proposé. Le service worker met en cache l'interface, jamais les départs. Les données en direct nécessitent Internet. Le site est publié sur GitHub Pages.
 
 ## Fonctionnement
 - Recherche explicite d'arrêt, favoris par trajet et dernier trajet conservés localement (pas de serveur de stockage).
 - Bus, trains, trams ou tous; sélection tactile de plusieurs lignes avec une destination indépendante (ou toutes) par ligne, parmi les 40 premiers départs demandés. Le tableau combine les lignes et trie par horaire de départ effectif. Le bouton Toutes retire les filtres de ligne ; une destination commune peut alors être choisie. Les sélections enregistrées restent disponibles si aucun départ ne correspond momentanément. Les anciens favoris d’arrêt et les trajets v0.2 sont migrés automatiquement. Nomme chaque trajet librement (Matin, Soir, Gottéron) ; plusieurs favoris sont possibles pour le même arrêt. Les deux sens se configurent séparément, sans calcul automatique du trajet inverse.
 - Horaire Europe/Zurich, compte à rebours, quai si communiqué, retard et suppression si fournis.
-- Actualisation toutes les 45 secondes lorsque visible; arrêt des demandes périodiques en arrière-plan. Une erreur conserve les dernières données en les signalant comme potentiellement périmées.
+- Actualisation du tableau toutes les 30 secondes, alignée sur :00 et :30 lorsque le tableau est visible ; arrêt des demandes périodiques en arrière-plan. Le décompte est recalculé chaque seconde. Les départs restent affichés pendant leur minute estimée tant qu’ils figurent dans les dernières données reçues ; un retard révisé peut les faire réapparaître. Une erreur conserve les dernières données en les signalant comme potentiellement périmées.
 - Un horaire théorique n'est pas présenté comme une confirmation temps réel. L'API peut être incomplète, notamment pour les quais, les suppressions et les données TPF.
 - Les recherches sont envoyées à transport.opendata.ch; aucune localisation GPS n'est demandée.
 
@@ -28,6 +28,9 @@ https://transport.opendata.ch/docs.html — endpoints /locations, /stationboard 
 
 ## Suite possible
 Temps de marche configurable, mode maison/boulot, intégration OtterHub. Historique des retards seulement avec collecte serveur et respect des limites de l'API.
+
+## Historique des versions
+Les sections suivantes décrivent les fonctionnalités au moment de leur introduction ; certaines ont évolué depuis.
 
 ## v0.4 — Itinéraires
 - Onglet indépendant : recherche de deux arrêts identifiés, inversion, départ immédiat ou date/heure de départ/arrivée (heure suisse), filtre transport, marge minimale de correspondance. Six connexions demandées (l’API peut en retourner davantage).
@@ -65,3 +68,6 @@ Le collecteur extrait le titre factuel court placé entre le statut et le texte 
 
 ## Maintenance du collecteur TPF
 Les déclenchements GitHub Actions sont décalés aux minutes 07, 22, 37 et 52 pour réduire les risques de saturation des créneaux habituels. La fréquence cible reste de 15 minutes, sans garantie de ponctualité. Les données de plus de 30 minutes restent considérées comme anciennes. Un lancement manuel du workflow est possible depuis Actions si nécessaire.
+
+## v0.9.3 — Tableau et directions
+Le tableau des départs s’actualise toutes les 30 secondes (itinéraires : 45 s ; radar : 15 s ; lecture des alertes : 2 min). Les départs sont filtrés par minute estimée, avec un horizon de 35 minutes. Les alertes dont une direction unique est identifiable sont rapprochées de la destination du véhicule ; les alertes sans direction claire restent associées à la ligne. Les dates des perturbations incluent l’année. Le rapprochement textuel reste indicatif. Le collecteur conserve son cron de secours aux minutes 07, 22, 37 et 52 et accepte les déclenchements workflow_dispatch externes.
