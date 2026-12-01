@@ -1,5 +1,9 @@
-# OtterTransit v0.9.8 🦦
-Page web statique, en français, pour les prochains départs en Suisse. Bus par défaut. Aucun compte ni clé API.
+# OtterTransit v1.0.0 🦦
+Application web en français pour les départs et itinéraires des transports publics suisses. Bus par défaut. Aucun compte ni clé API à fournir par l’utilisateur.
+
+**[Ouvrir OtterTransit](https://kelsalgos.github.io/OtterTransit/)** · [Notes de version 1.0.0](RELEASE-v1.0.0.md)
+
+OJP 2.0 est la source principale des départs, de la recherche d’arrêts et des itinéraires, via le proxy Cloudflare. Transport API reste disponible en secours et pour le radar. Les favoris sont conservés localement.
 
 ## Démarrer (Windows)
 Extraire le ZIP, ouvrir un terminal dans le dossier `ottertransit`, puis :
@@ -14,14 +18,18 @@ Publier les fichiers sur un hébergement statique HTTPS (GitHub Pages, Cloudflar
 
 ## Fonctionnement
 - Recherche explicite d'arrêt, favoris par trajet et dernier trajet conservés localement (pas de serveur de stockage).
-- Bus, trains, trams ou tous; sélection tactile de plusieurs lignes avec une destination indépendante (ou toutes) par ligne, parmi les 40 premiers départs demandés. Le tableau combine les lignes et trie par horaire de départ effectif. Le bouton Toutes retire les filtres de ligne ; une destination commune peut alors être choisie. Les sélections enregistrées restent disponibles si aucun départ ne correspond momentanément. Les anciens favoris d’arrêt et les trajets v0.2 sont migrés automatiquement. Nomme chaque trajet librement (Matin, Soir, Gottéron) ; plusieurs favoris sont possibles pour le même arrêt. Les deux sens se configurent séparément, sans calcul automatique du trajet inverse.
+- Bus, trains, trams ou tous; sélection tactile de plusieurs lignes avec une destination indépendante (ou toutes) par ligne, parmi les départs reçus (jusqu’à 80 demandés par requête OJP, 40 via Transport API). Le tableau combine les lignes et trie par horaire de départ effectif. Le bouton Toutes retire les filtres de ligne ; une destination commune peut alors être choisie. Les sélections enregistrées restent disponibles si aucun départ ne correspond momentanément. Les anciens favoris d’arrêt et les trajets v0.2 sont migrés automatiquement. Nomme chaque trajet librement (Matin, Soir, Gottéron) ; plusieurs favoris sont possibles pour le même arrêt. Les deux sens se configurent séparément, sans calcul automatique du trajet inverse.
 - Horaire Europe/Zurich, compte à rebours, quai si communiqué, retard et suppression si fournis.
 - Actualisation du tableau toutes les 30 secondes, alignée sur :00 et :30 lorsque le tableau est visible ; arrêt des demandes périodiques en arrière-plan. Le décompte est recalculé chaque seconde. Les départs restent affichés pendant leur minute estimée tant qu’ils figurent dans les dernières données reçues ; un retard révisé peut les faire réapparaître. Une erreur conserve les dernières données en les signalant comme potentiellement périmées.
 - Un horaire théorique n'est pas présenté comme une confirmation temps réel. L'API peut être incomplète, notamment pour les quais, les suppressions et les données TPF.
-- Les recherches sont envoyées à transport.opendata.ch; aucune localisation GPS n'est demandée.
+- Les recherches sont transmises au proxy OJP et/ou à transport.opendata.ch selon disponibilité ; aucune localisation GPS n’est demandée.
 
 ## API
-https://transport.opendata.ch/docs.html — endpoints /locations, /stationboard et /connections. Données nationales : https://opentransportdata.swiss/.
+- Source principale : [OpenTransportData.swiss](https://opentransportdata.swiss/), OJP 2.0 via le [proxy](proxy/README.md).
+- Secours et radar : [Transport API](https://transport.opendata.ch/docs.html).
+- Info trafic : annonces TPF, collecte expérimentale.
+
+L’interface peut être hébergée statiquement sans clé côté navigateur ; un déploiement indépendant du proxy OJP nécessite une clé serveur. Les anciennes notes ci-dessous décrivent les versions historiques, pas la configuration actuelle.
 
 ## Tests
 `node core.test.mjs` (Node.js facultatif). Tests unitaires sur timestamps, retard, quai modifié, suppression, filtre, compte à rebours. Tests unitaires supplémentaires : sélection multiple, destinations par ligne, tri, migration et clés de favoris. Le test navigateur a été bloqué par la politique réseau de l’environnement ; aucun test sur données TPF réelles pour cette version.
@@ -113,3 +121,6 @@ Stop search uses OJP LocationInformationRequest first; journeys use TripRequest 
 
 ### Préparation 1.0.0 — contrôles de stabilité
 Tests de panne des fournisseurs (HTTP 503, réponse invalide, annulation), favoris et filtres, intégrité du shell PWA, quota partagé et regroupement de requêtes. Radar inchangé : Transport API, positions estimées, pas GPS. Les favoris locaux ne sont ni synchronisés ni réécrits. En cas de panne Transport API, certains libellés OJP peuvent différer et nécessiter de choisir à nouveau la destination. Les filtres d’itinéraires s’appliquent aux alternatives reçues. Pour activer une mise à jour PWA, fermer toutes les fenêtres/onglets OtterTransit puis rouvrir ; les données en direct nécessitent internet. Le cache actuel est un secours pour les fichiers d’interface, pas une copie hors ligne des horaires.
+
+### v1.0.0 — première version stable (1er décembre 2026)
+Bandeau de maintenance retiré, cache PWA renouvelé et release GitHub. Départs, recherche d’arrêts et itinéraires OJP avec secours Transport API, radar existant et info trafic TPF expérimentale. Tests automatisés de régression, panne, quota, cache et fichiers PWA validés avant publication. Les tests en direct ont porté sur des arrêts et trajets représentatifs ; disponibilité des prévisions, exhaustivité des résultats et compatibilité de certains libellés dépendent des fournisseurs. Pas de changement de clé, de quota ou de collecteur TPF. Consulter les [notes de version](RELEASE-v1.0.0.md).

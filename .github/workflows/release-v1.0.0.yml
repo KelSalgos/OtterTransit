@@ -1,0 +1,51 @@
+name: Publish OtterTransit v1.0.0
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'RELEASE-v1.0.0.md'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ottertransit-release-v1-0-0
+  cancel-in-progress: false
+jobs:
+  validate:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify release version
+        run: |
+          grep -Fq 'v1.0.0 · OJP 2.0' index.html
+          grep -Fq "ottertransit-v100" sw.js
+          ! grep -Fq 'class="maintenance-notice"' index.html
+          test -s RELEASE-v1.0.0.md
+      - run: node core.test.mjs && node alerts.test.mjs && node journey.test.mjs && node radar.test.mjs && node favorite-sort.test.mjs && node --check app.mjs && node --check journey.mjs && node --check radar.mjs && node --test release-check.test.mjs
+      - run: npm install --ignore-scripts --no-audit --no-fund
+        working-directory: proxy
+      - run: npm test && node --check worker.mjs
+        working-directory: proxy
+  publish:
+    needs: validate
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Create the stable GitHub release and tag
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view v1.0.0 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "Release already exists; not modifying it."
+            exit 0
+          fi
+          if git ls-remote --exit-code --tags origin refs/tags/v1.0.0 >/dev/null; then
+            echo "Tag already exists; refusing to overwrite it."
+            exit 1
+          fi
+          gh release create v1.0.0 --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "OtterTransit v1.0.0" --notes-file RELEASE-v1.0.0.md --latest

@@ -19,3 +19,6 @@ GET /locations?q=... and /journeys?from=...&to=...&when=now|departure|arrival&mo
 
 ### Budget de requêtes et limites
 Le plafond interne est de 40 appels sur une minute glissante et 18 000 appels sur 24 h glissantes, partagés par tous les services et utilisateurs. Un tableau actif à 30 s sans cache partagé représente au maximum 5 760 appels/24 h (2 par actualisation), donc quatre arrêts distincts ouverts en continu pourraient atteindre le plafond. Un même arrêt est mutualisé 30 s ; recherche d’arrêt 5 min ; itinéraire 30 s. En cas de quota atteint, HTTP 429 déclenche le secours Transport API. Le radar ne consomme pas ce quota. L'origine CORS n'est pas une authentification. Les tests vérifient le garde-fou, pas la charge en production. Les plafonds ne sont pas augmentés.
+
+### v1.0.0
+Configuration et limites identiques à la version de stabilisation 0.9.12. Aucun nouveau service, secret ou quota. Le radar conserve Transport API. Voir les [notes de version](../RELEASE-v1.0.0.md).
