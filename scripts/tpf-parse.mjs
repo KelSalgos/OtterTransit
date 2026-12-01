@@ -72,7 +72,7 @@ function travelDetails(block){
  if(provisional)details.push('Arrêt provisoire : '+provisional[1].trim().replace(/\.$/,''));
  const impossible=s.match(/Il n[’']est actuellement pas possible de voyager entre\s+(.{1,180}?)(?=\s*(?:\.\s|$|Ligne\s+[A-Z]{0,3}\d+\s*:|Horaire\b|OTTER_LINE_BADGE:))/i);
  if(impossible)details.push('Trajet impossible entre '+impossible[1].trim().replace(/\.$/,''));
- if(/\bcircule selon un horaire modifié\b/i.test(s))details.push('Horaire modifié.');
+ if(/\bcircule selon un horaire modifié(?=\s|[.,;:!?]|$)/i.test(s))details.push('Horaire modifié.');
  return details;
 }
 
