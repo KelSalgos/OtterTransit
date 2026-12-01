@@ -1,13 +1,13 @@
 {
   "version": 1,
-  "observedAt": "2026-12-01T15:45:45.178Z",
+  "observedAt": "2026-12-01T16:01:14.235Z",
   "status": "clear",
   "alerts": [],
   "coverage": "current-and-planned-48h",
   "plannedStatus": "available",
   "planned": [
     {
-      "id": "tpf-planned-42",
+      "id": "tpf-planned-26",
       "lines": [
         "336",
         "471",
@@ -29,7 +29,7 @@
       ]
     },
     {
-      "id": "tpf-planned-38",
+      "id": "tpf-planned-24",
       "lines": [
         "553"
       ],
@@ -47,7 +47,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-37",
+      "id": "tpf-planned-40",
       "lines": [
         "6"
       ],
@@ -65,7 +65,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-15",
+      "id": "tpf-planned-22",
       "lines": [
         "9"
       ],
@@ -83,7 +83,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-26",
+      "id": "tpf-planned-21",
       "lines": [
         "336"
       ],
@@ -103,7 +103,7 @@
       ]
     },
     {
-      "id": "tpf-planned-25",
+      "id": "tpf-planned-38",
       "lines": [
         "2030"
       ],
@@ -121,25 +121,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-24",
-      "lines": [
-        "259"
-      ],
-      "start": "2026-09-28T07:00:00.000Z",
-      "end": "2026-12-01T16:00:00.000Z",
-      "cause": "Travaux",
-      "timing": "continuous",
-      "windows": [
-        {
-          "start": "2026-09-28T07:00:00.000Z",
-          "end": "2026-12-01T16:00:00.000Z"
-        }
-      ],
-      "summary": "Arrêt Boltigen, Reidenbach déplacé · direction Boltigen, Bahnhof",
-      "details": []
-    },
-    {
-      "id": "tpf-planned-23",
+      "id": "tpf-planned-37",
       "lines": [
         "9"
       ],
@@ -159,7 +141,7 @@
       ]
     },
     {
-      "id": "tpf-planned-44",
+      "id": "tpf-planned-18",
       "lines": [
         "RE2",
         "RE3"
@@ -173,7 +155,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-43",
+      "id": "tpf-planned-36",
       "lines": [
         "9"
       ],
@@ -191,7 +173,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-32",
+      "id": "tpf-planned-16",
       "lines": [
         "474"
       ],
@@ -209,7 +191,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-40",
+      "id": "tpf-planned-42",
       "lines": [
         "340",
         "361",
@@ -240,7 +222,7 @@
       ]
     },
     {
-      "id": "tpf-planned-34",
+      "id": "tpf-planned-12",
       "lines": [
         "496"
       ],
@@ -260,7 +242,7 @@
       ]
     },
     {
-      "id": "tpf-planned-35",
+      "id": "tpf-planned-13",
       "lines": [
         "496"
       ],
