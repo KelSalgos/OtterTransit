@@ -1,16 +1,17 @@
 import {requestXml,parseOjp,combineOjp} from './ojp.mjs';
 const json=(body,status=200)=>Response.json(body,{status,headers:{'Cache-Control':'no-store'}});
 import {swissStationId,cacheStation} from './station-id.mjs';
+import {validateExtra,extraRequest,parseLocations,parseJourneys} from './ojp-journey.mjs';
 const allowed=(env,stop)=>!!swissStationId(stop);
 export default {async fetch(request,env){
  const url=new URL(request.url),origin=request.headers.get('Origin');
  if(origin!==env.ALLOWED_ORIGIN)return json({error:'forbidden'},403);
  const cors={'Access-Control-Allow-Origin':env.ALLOWED_ORIGIN,'Vary':'Origin','Cache-Control':'no-store'};
- if(request.method!=='GET'||url.pathname!=='/board')return new Response(null,{status:405,headers:cors});
+ if(request.method!=='GET'||!['/board','/locations','/journeys'].includes(url.pathname))return new Response(null,{status:405,headers:cors});
  const station=url.searchParams.get('station')||'';
- if([...url.searchParams.keys()].some(k=>k!=='station')||!allowed(env,station))return new Response(null,{status:400,headers:cors});
+ if(url.pathname==='/board'?([...url.searchParams.keys()].some(k=>k!=='station')||!allowed(env,station)):!validateExtra(url.pathname,url.searchParams))return new Response(null,{status:400,headers:cors});
  try{
-  const result=await env.OJP_GATE.get(env.OJP_GATE.idFromName('global')).fetch('https://internal/board?station='+station);
+  const result=await env.OJP_GATE.get(env.OJP_GATE.idFromName('global')).fetch('https://internal'+url.pathname+url.search);
   return new Response(result.body,{status:result.status,headers:{...cors,'Content-Type':'application/json'}});
  }catch{return new Response(null,{status:503,headers:cors});}
 }};
@@ -49,8 +50,28 @@ export class OjpGate{
   cacheStation(this.cache,swissStationId(stop),body);
   return {status:200,body};
  }
+ async extra(q,now,key){
+  if(!this.env.OJP_API_KEY)return {status:503,body:{error:'not configured'}};
+  if(!this.reserve(1,now))return {status:429,body:{error:'quota guard'}};
+  const response=await fetch('https://api.opentransportdata.swiss/ojp20',{method:'POST',headers:{Authorization:'Bearer '+this.env.OJP_API_KEY,'Content-Type':'application/xml',Accept:'application/xml'},body:extraRequest(q,now),signal:AbortSignal.timeout(10000),redirect:'manual'});
+  if(!response.ok)return {status:502,body:{error:'upstream_http_'+response.status}};
+  const xml=await response.text();
+  const body={version:1,observedAt:now,...(q.kind==='locations'?{stations:parseLocations(xml)}:{connections:parseJourneys(xml)})};
+  cacheStation(this.cache,key,body);return {status:200,body};
+ }
  async fetch(request){
-  const stop=new URL(request.url).searchParams.get('station')||'';
+  const url=new URL(request.url);
+  if(url.pathname!=='/board'){
+   const now=Date.now(),q=validateExtra(url.pathname,url.searchParams,now);if(!q)return json({error:'invalid request'},400);
+   const key='extra:'+JSON.stringify(q),cached=this.cache.get(key),ttl=q.kind==='locations'?300000:30000;
+   if(cached&&now-cached.observedAt<ttl)return json(cached);
+   if(!this.pending.has(key)){
+    if(this.pending.size>=12)return json({error:'busy'},429);
+    const p=this.extra(q,now,key).catch(()=>({status:502,body:{error:'OJP extra unavailable'}})).finally(()=>this.pending.delete(key));this.pending.set(key,p);
+   }
+   const r=await this.pending.get(key);return json(r.body,r.status);
+  }
+  const stop=url.searchParams.get('station')||'';
   if(!allowed(this.env,stop))return json({error:'invalid stop'},400);
   const now=Date.now(),key=swissStationId(stop),cached=this.cache.get(key);
   if(cached&&now-cached.observedAt<30000)return json(cached);

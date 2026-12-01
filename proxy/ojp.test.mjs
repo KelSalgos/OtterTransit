@@ -61,3 +61,26 @@ test('native data wins even when legacy has no exact match, legacy fallback stil
  assert.equal(nativeBoard(null,[future],[],'bus',now).rows.length,1);
  assert.equal(nativeBoard({native:true,backfill:true,rows:[a]},[future],[],'bus',now).rows.length,2);
 });
+
+import {validateExtra,extraRequest,parseLocations,parseJourneys} from './ojp-journey.mjs';
+import {swissIso,filterMargin} from '../ojp-journey.mjs';
+import {normalizeConnection,filterJourneyLines} from '../journey-core.mjs';
+test('journey requests, safe location input, arrival and Swiss DST',()=>{
+ const q=validateExtra('/journeys',new URLSearchParams({from:'8504100',to:'8507000',when:'arrival',at:'2026-12-01T18:00:00Z',mode:'train'}),now);
+ assert.ok(q);const request=extraRequest(q,now);assert.match(request,/<Destination>.*<DepArrTime>2026-12-01T18:00:00Z<\/DepArrTime>/);
+ assert.match(request,/<PtMode>rail<\/PtMode>/);
+ assert.match(extraRequest({kind:'locations',q:'A & B'},now),/A &amp; B/);
+ assert.equal(validateExtra('/locations',new URLSearchParams('q=x&q=abc'),now),null);
+ assert.equal(validateExtra('/journeys',new URLSearchParams({from:'8504100',to:'8504100'}),now),null);
+ assert.equal(swissIso('2026-12-01','19:00'),'2026-12-01T18:00:00.000Z');
+ assert.equal(swissIso('2026-07-01','19:00'),'2026-07-01T17:00:00.000Z');
+ assert.equal(swissIso('2026-03-29','02:30'),null);
+});
+test('location and timed journey adaptation with real-time, stops and legacy line names',()=>{
+ const wrap=(tag,body)=>'<OJP><OJPResponse><ServiceDelivery><'+tag+'>'+body+'</'+tag+'></ServiceDelivery></OJPResponse></OJP>';
+ assert.deepEqual(parseLocations(wrap('OJPLocationInformationDelivery','<PlaceResult><Place><StopPlace><StopPlaceRef>ch:1:sloid:4100</StopPlaceRef><StopPlaceName><Text>Fribourg</Text></StopPlaceName></StopPlace></Place></PlaceResult>')),[{id:'8504100',name:'Fribourg'}]);
+ const p=(tag,name,time,kind)=>'<'+tag+'><StopPointName><Text>'+name+'</Text></StopPointName><Service'+kind+'><TimetabledTime>2026-12-01T'+time+':00Z</TimetabledTime><EstimatedTime>2026-12-01T'+time+':30Z</EstimatedTime></Service'+kind+'></'+tag+'>';
+ const leg=(a,b,start,end,line)=>'<Leg><TimedLeg>'+p('LegBoard',a,start,'Departure')+p('LegAlight',b,end,'Arrival')+'<Service><Mode><PtMode>bus</PtMode><ShortName><Text>B</Text></ShortName></Mode><PublishedServiceName><Text>'+line+'</Text></PublishedServiceName></Service></TimedLeg></Leg>';
+ const rows=parseJourneys(wrap('OJPTripDelivery','<TripResult><Trip><Transfers>1</Transfers>'+leg('A','B','18:00','18:10','2')+leg('B','C','18:15','18:30','6')+'</Trip></TripResult>')).map(normalizeConnection);
+ assert.equal(rows.length,1);assert.equal(rows[0].sections[0].line,'B 2');assert.equal(rows[0].from.delay,1);assert.equal(rows[0].transfers,1);assert.equal(filterMargin(rows,5).length,1);assert.equal(filterMargin(rows,10).length,0);assert.equal(filterJourneyLines(rows,['B 2','B 6']).length,1);
+});

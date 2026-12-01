@@ -13,3 +13,6 @@ Frontend enabled for all supported Swiss stop identifiers after the successful s
 
 ### Native board — v0.9.11
 Additive response fields: native:true, mode, railSubmode, operator, operatorRef, lineRef, noBoarding. Prefer full context stop names when available. Requests 80 results per call (upstream may return fewer). Native board can show departures without legacy course matching; current/previous legacy data are best-effort metadata and fallback. Verify deployed native smoke test after Cloudflare Ready. No new secret required.
+
+### v0.9.12
+GET /locations?q=... and /journeys?from=...&to=...&when=now|departure|arrival&mode=all|bus|train|tram[&at=UTC timestamp]. Strict input validation, one quota reservation per lookup, shared concurrency and bounded cache. No secrets in response. OJP TripRequest and LocationInformationRequest per official cookbook. Search cached 5 min, trip requests 30 s. Frontend falls back to legacy if unsupported or failed.
