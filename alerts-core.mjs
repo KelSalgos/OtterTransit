@@ -33,3 +33,28 @@ export function matchingPlanned(feed,{operator,line,destination,start,end=start}
 }
 
 export function matchingAlerts(feed,trip,now=Date.now()){return [...matchingCurrent(feed,trip,now),...matchingPlanned(feed,trip,now)]}
+
+export function trafficBrief(feed,now=Date.now()){
+ const state=feedState(feed,now),planned=plannedWithin(feed,now);
+ let headline;
+ if(state==='active'){
+  const notices=feed.alerts;
+  const keys=a=>Array.isArray(a.lines)?a.lines.map(lineKey).filter(Boolean):[];
+  const lines=[...new Set(notices.flatMap(keys))].sort((a,b)=>a.localeCompare(b,'fr',{numeric:true})).map(l=>l==='2030'?'F':l);
+  const unknown=!notices.length||notices.some(a=>!keys(a).length);
+  const plural=notices.length>1||lines.length>1;
+  const subject=plural?'Perturbations en cours':'Perturbation en cours';
+  const list=lines.length>1?lines.slice(0,-1).join(', ')+' et '+lines.at(-1):lines[0];
+  headline='⚠ '+subject+(lines.length?' sur '+(lines.length===1?'la ligne ':'les lignes ')+list:'')+(unknown?(lines.length?' · autres lignes non identifiées':' · lignes non identifiées'):'');
+ }else if(state==='clear')headline='Aucune perturbation en cours annoncée';
+ else if(state==='stale')headline='Info TPF : données anciennes';
+ else headline='Info TPF : état non confirmé';
+ const known=!['stale','unavailable'].includes(state)&&['available','partial'].includes(feed?.plannedStatus);
+ let count;
+ if(known||planned.length){
+  const n=planned.length;
+  count=n+' annonce'+(n===1?'':'s')+' planifiée'+(n===1?'':'s')+' sur 48 h';
+  if(feed?.plannedStatus!=='available')count+=' (collecte partielle)';
+ }else count='Annonces planifiées non confirmées';
+ return headline+' · Voir Trafic · '+count;
+}

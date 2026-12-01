@@ -1,4 +1,4 @@
-# OtterTransit v0.9.4 🦦
+# OtterTransit v0.9.5 🦦
 Page web statique, en français, pour les prochains départs en Suisse. Bus par défaut. Aucun compte ni clé API.
 
 ## Démarrer (Windows)
@@ -83,3 +83,6 @@ Les deux collecteurs (HTML et navigateur) transmettent les identifiants des pict
 
 ### Correctif funiculaire F / 2030
 Le pictogramme F est reconnu et normalisé vers 2030. Les mentions explicites de lignes concernées sont prioritaires sur les autres mentions de lignes, notamment les alternatives proposées aux voyageurs. Les interruptions du service de funiculaires sont résumées et les deux identifiants F/2030 correspondent à la même ligne. Tests sur l’annonce du 27 août au 5 décembre 2026.
+
+## v0.9.5 — Bandeau Trafic détaillé
+Le bandeau cliquable indique les lignes concernées par les perturbations en cours, triées et dédoublonnées, ainsi que le nombre d’annonces planifiées sur 48 h. Les lignes non identifiées, la collecte partielle et les données anciennes sont signalées explicitement. Le funiculaire est affiché F. Aucun changement des fréquences de collecte. Tests : `node alerts.test.mjs`.
