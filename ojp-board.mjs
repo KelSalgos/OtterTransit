@@ -1,4 +1,5 @@
 import {timestamp,normalize} from './core.mjs';
+import {isOjpStation} from './ojp-config.mjs';
 export function stationKey(value){
  const s=String(value??'');
  const sloid=s.match(/^ch:1:sloid:(\d+)(?::|$)/);
@@ -32,7 +33,7 @@ export function overlayOjp(current,previous,ojp){
  return {current:a,previous:b,matched};
 }
 export async function fetchOjpBoard(base,station,signal){
- if(!base||!/^85\d{5}$/.test(String(station)))return null;
+ if(!base||!isOjpStation(station))return null;
  const url=new URL('/board',base);
  if(url.protocol!=='https:')throw Error('Invalid proxy URL');
  url.searchParams.set('station',station);

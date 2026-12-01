@@ -7,3 +7,6 @@ Pilot overlays OJP predictions on uniquely matched Transport API timetable rows 
 
 ### National rollout — phase 1
 Server accepts Swiss 7-digit station IDs and explicit stop-place SLOIDs. No hand-maintained station allowlist. Equivalent identifiers share cache entries. Cache capped at 256 stops; up to 12 concurrent distinct lookups; rolling global quota unchanged. The origin check is not authentication; guessed IDs can consume quota, so monitor abuse and limit further if needed. Frontend remains on the three-stop pilot until the deployed national smoke test is checked. Station discovery still relies on Transport API; nonstandard IDs and unmatched trips may need separate handling. Rerun national smoke after Cloudflare deploy is Ready.
+
+### National rollout — phase 2
+Frontend enabled for all supported Swiss stop identifiers after the successful seven-stop live smoke test (run 46706099569, attempt 2). No manual station list. Quota, cache and concurrency controls unchanged. Departure overlay remains dependent on Transport API and unambiguous matching. Monitor quota and matching, especially busy interchange stops.

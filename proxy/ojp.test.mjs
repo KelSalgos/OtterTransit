@@ -33,3 +33,10 @@ test('national IDs, canonical cache keys and bounded cache',()=>{
  for(const bad of ['8500000','8700000','ch:1:sloid:3000:0:1','8503000&x=1','',null])assert.equal(swissStationId(bad),null);
  const cache=new Map();cacheStation(cache,'a',1,2);cacheStation(cache,'b',2,2);cacheStation(cache,'a',3,2);cacheStation(cache,'c',4,2);assert.deepEqual([...cache.keys()],['a','c']);
 });
+
+import {isOjpStation} from '../ojp-config.mjs';
+test('national frontend and Worker agree on Swiss stop identifiers',()=>{
+ for(const id of ['8587255','8504086','8591818','8587387','8576646','8591299','8505380','ch:1:sloid:3000','ch:1:sloid:1234567890','8500000','8700000','ch:1:sloid:3000:0:1','8503000&x=1','',null]){
+  assert.equal(isOjpStation(id),!!swissStationId(id),String(id));
+ }
+});

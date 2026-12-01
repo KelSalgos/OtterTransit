@@ -101,3 +101,6 @@ Maintenance notice and optional OJP departure overlay. See [proxy setup](proxy/R
 
 ### v0.9.9 — live OJP pilot
 Enabled for the three tested station IDs only. Other stops use the existing provider without contacting the proxy. The overlay uses a bounded 10-second request and falls back to Transport API if the proxy fails. Rollback: set OJP_PROXY_URL to an empty string and bump the service worker cache. Journey planning, radar and TPF collector are unchanged. This is an opt-in station pilot, not nationwide OJP coverage.
+
+### v0.9.10 — OJP Suisse
+The frontend now requests OJP for all compatible Swiss station identifiers (7-digit Swiss DiDok IDs and explicit stop-place SLOIDs), with no three-stop allowlist. Existing timetable, favorites, 30-second refresh, 35-minute horizon and 30-minute lookback remain unchanged. Unmatched departures or proxy failures retain Transport API data. The national proxy smoke test passed on 2026-12-01 for seven representative stops; Lausanne still needs improved matching. Nationwide eligibility is not a guarantee of prediction coverage at every stop. Journey, radar and the TPF collector are unchanged. Rollback: empty OJP_PROXY_URL and bump the service-worker cache.
