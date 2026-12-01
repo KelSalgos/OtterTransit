@@ -1,0 +1,25 @@
+import assert from 'node:assert/strict';
+import {test} from 'node:test';
+import {parseOjp,requestXml,combineOjp} from './ojp.mjs';
+import {overlayOjp,stationKey} from '../ojp-board.mjs';
+import {mergeBoards,routeVisible} from '../core.mjs';
+const now=Date.parse('2026-12-01T17:23:00+01:00');
+const xml='<OJP xmlns="http://www.vdv.de/ojp" xmlns:siri="http://www.siri.org.uk/siri"><OJPResponse><siri:ServiceDelivery><OJPStopEventDelivery><StopEventResult><StopEvent><ThisCall><CallAtStop><ServiceDeparture><TimetabledTime>2026-12-01T17:20:00+01:00</TimetabledTime><EstimatedTime>2026-12-01T17:30:00+01:00</EstimatedTime></ServiceDeparture><PlannedQuay><Text>A</Text></PlannedQuay><EstimatedQuay><Text>B</Text></EstimatedQuay></CallAtStop></ThisCall><Service><PublishedLineName><Text>2</Text></PublishedLineName><DestinationText><Text>Les Dailles</Text></DestinationText><DestinationStopPointRef>ch:1:sloid:89173::1</DestinationStopPointRef><JourneyRef>journey-1</JourneyRef><OperatingDayRef>2026-12-01</OperatingDayRef><Cancelled>false</Cancelled></Service></StopEvent></StopEventResult></OJPStopEventDelivery></siri:ServiceDelivery></OJPResponse></OJP>';
+const j={number:'2',to:'Villars-sur-Glâne, Les Dailles',operator:'TPF Auto',trip:{id:'t1',date:'2026-12-01'},stop:{departure:'2026-12-01T17:20:00+01:00',delay:null},passList:[{station:{id:'8589173'}}]};
+test('request, parsing, platform and stable favorite label',()=>{
+ assert.match(requestXml('8587255',now,now-1800000),/ch:1:sloid:87255/);
+ const a=parseOjp(xml);assert.equal(a.length,1);assert.equal(a[0].estimated,'2026-12-01T16:30:00.000Z');
+ const o=overlayOjp([], [j],a);
+ const rows=routeVisible(mergeBoards(o.current,o.previous,now),[{line:'2',direction:j.to}],now);
+ assert.equal(rows.length,1);assert.equal(rows[0].delay,10);assert.equal(rows[0].platformChanged,true);
+ assert.equal(rows[0].operator,'TPF Auto');
+});
+test('no guessed matching, current cancellation supersedes earlier estimate',()=>{
+ const a=parseOjp(xml);assert.equal(overlayOjp([j],[],[...a,...a]).matched,0);
+ assert.equal(overlayOjp([j],[],[{...a[0],destinationRef:'ch:1:sloid:42'}]).matched,0);
+ const c=combineOjp([{...a[0],cancelled:true}],a);
+ assert.equal(c.length,1);assert.equal(c[0].cancelled,true);
+ assert.equal(overlayOjp([j],[],c).current[0].cancelled,true);
+ assert.equal(stationKey('8504100'),'4100');
+ assert.throws(()=>parseOjp('<!DOCTYPE x><x/>'));
+});

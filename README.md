@@ -95,3 +95,6 @@ Extraction des causes courtes, des restrictions sur une ligne et des consignes f
 
 ## v0.9.8 — Recherche arrière des départs retardés
 Le tableau interroge en parallèle les 40 prochains départs et les 40 départs à partir de maintenant moins 30 minutes, via `datetime` en heure suisse. Seuls les anciens départs avec une prévision positive encore valable sont récupérés. Fusion des deux réponses, sans conserver les anciennes prévisions entre actualisations. Si la requête arrière échoue, le tableau principal reste disponible et indique la limitation. Horizon d’affichage 35 min et cadence 30 s inchangés. La couverture dépend de la limite de résultats et des prévisions disponibles chez le fournisseur. Tests : `node core.test.mjs`.
+
+### OJP pilot (not enabled)
+Maintenance notice and optional OJP departure overlay. See [proxy setup](proxy/README.md). Existing version remains 0.9.8 while testing; OJP_PROXY_URL is empty by default.

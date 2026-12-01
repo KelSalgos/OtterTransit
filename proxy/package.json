@@ -1,0 +1,15 @@
+{
+  "name": "ottertransit-ojp-proxy",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test ojp.test.mjs",
+    "deploy": "wrangler deploy"
+  },
+  "dependencies": {
+    "fast-xml-parser": "5.12.1"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}

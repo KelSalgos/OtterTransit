@@ -1,0 +1,24 @@
+name: OJP integration tests
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'proxy/**'
+      - 'ojp-*.mjs'
+      - 'app.mjs'
+      - 'core*.mjs'
+      - '.github/workflows/ojp-tests.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - run: node core.test.mjs && node alerts.test.mjs && node journey.test.mjs && node radar.test.mjs && node favorite-sort.test.mjs && node --check app.mjs
+      - run: npm install --ignore-scripts --no-audit --no-fund
+        working-directory: proxy
+      - run: npm test && node --check worker.mjs
+        working-directory: proxy
