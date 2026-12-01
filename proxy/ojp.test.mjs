@@ -83,4 +83,12 @@ test('location and timed journey adaptation with real-time, stops and legacy lin
  const leg=(a,b,start,end,line)=>'<Leg><TimedLeg>'+p('LegBoard',a,start,'Departure')+p('LegAlight',b,end,'Arrival')+'<Service><Mode><PtMode>bus</PtMode><ShortName><Text>B</Text></ShortName></Mode><PublishedServiceName><Text>'+line+'</Text></PublishedServiceName></Service></TimedLeg></Leg>';
  const rows=parseJourneys(wrap('OJPTripDelivery','<TripResult><Trip><Transfers>1</Transfers>'+leg('A','B','18:00','18:10','2')+leg('B','C','18:15','18:30','6')+'</Trip></TripResult>')).map(normalizeConnection);
  assert.equal(rows.length,1);assert.equal(rows[0].sections[0].line,'B 2');assert.equal(rows[0].from.delay,1);assert.equal(rows[0].transfers,1);assert.equal(filterMargin(rows,5).length,1);assert.equal(filterMargin(rows,10).length,0);assert.equal(filterJourneyLines(rows,['B 2','B 6']).length,1);
+ const rail=parseJourneys(wrap('OJPTripDelivery','<TripResult><Trip>'+leg('A','B','18:00','18:10','IR15').replace('<PtMode>bus</PtMode><ShortName><Text>B</Text>','<PtMode>rail</PtMode><ShortName><Text>IR</Text>')+'</Trip></TripResult>')).map(normalizeConnection);
+ assert.equal(rail[0].sections[0].line,'IR 15');
+});
+
+test('exact bilingual station ranked before suburban stops',()=>{
+ const place=(id,name)=>'<PlaceResult><Place><StopPlace><StopPlaceRef>ch:1:sloid:'+id+'</StopPlaceRef><StopPlaceName><Text>'+name+'</Text></StopPlaceName></StopPlace></Place></PlaceResult>';
+ const xml='<OJP><OJPResponse><ServiceDelivery><OJPLocationInformationDelivery>'+Array.from({length:15},(_,i)=>place(80000+i,'Fribourg, stop '+i)).join('')+place(4100,'Fribourg/Freiburg')+'</OJPLocationInformationDelivery></ServiceDelivery></OJPResponse></OJP>';
+ assert.equal(parseLocations(xml,'Fribourg')[0].id,'8504100');
 });

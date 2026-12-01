@@ -56,7 +56,7 @@ export class OjpGate{
   const response=await fetch('https://api.opentransportdata.swiss/ojp20',{method:'POST',headers:{Authorization:'Bearer '+this.env.OJP_API_KEY,'Content-Type':'application/xml',Accept:'application/xml'},body:extraRequest(q,now),signal:AbortSignal.timeout(10000),redirect:'manual'});
   if(!response.ok)return {status:502,body:{error:'upstream_http_'+response.status}};
   const xml=await response.text();
-  const body={version:1,observedAt:now,...(q.kind==='locations'?{stations:parseLocations(xml)}:{connections:parseJourneys(xml)})};
+  const body={version:1,observedAt:now,...(q.kind==='locations'?{stations:parseLocations(xml,q.q)}:{connections:parseJourneys(xml)})};
   cacheStation(this.cache,key,body);return {status:200,body};
  }
  async fetch(request){

@@ -25,7 +25,7 @@ export function validateExtra(path,params,now=Date.now()){
  return {kind:'journeys',from,to,when,mode,at:when==='now'?null:iso(at)};
 }
 export function extraRequest(q,now){
- if(q.kind==='locations')return envelope('OJPLocationInformationRequest','<InitialInput><Name>'+escape(q.q)+'</Name></InitialInput><Restrictions><Type>stop</Type><NumberOfResults>12</NumberOfResults></Restrictions>',now);
+ if(q.kind==='locations')return envelope('OJPLocationInformationRequest','<InitialInput><Name>'+escape(q.q)+'</Name></InitialInput><Restrictions><Type>stop</Type><NumberOfResults>40</NumberOfResults></Restrictions>',now);
  const at=stamp(q.at??now),place=(id,timed)=>'<PlaceRef><StopPlaceRef>'+escape(id)+'</StopPlaceRef><Name><Text>Stop '+escape(id)+'</Text></Name></PlaceRef>'+(timed?'<DepArrTime>'+at+'</DepArrTime>':'');
  const filter=q.mode==='all'?'':'<ModeAndModeOfOperationFilter><Exclude>false</Exclude><PtMode>'+({train:'rail',bus:'bus',tram:'tram'}[q.mode])+'</PtMode></ModeAndModeOfOperationFilter>';
  return envelope('OJPTripRequest','<Origin>'+place(q.from,q.when!=='arrival')+'</Origin><Destination>'+place(q.to,q.when==='arrival')+'</Destination><Params>'+filter+'<NumberOfResults>16</NumberOfResults><IncludeIntermediateStops>true</IncludeIntermediateStops><UseRealtimeData>explanatory</UseRealtimeData></Params>',now);
@@ -36,7 +36,7 @@ function delivery(xml,name){
  if(!d||d.Status==='false'||d.ErrorCondition)throw Error('invalid delivery');
  return d;
 }
-export function parseLocations(xml){
+export function parseLocations(xml,query=''){
  const d=delivery(xml,'OJPLocationInformationDelivery'),out=new Map();
  for(const r of list(d.PlaceResult)){
   const p=r.Place,ref=text(p?.StopPlace?.StopPlaceRef)||text(p?.StopPoint?.StopPointRef);
@@ -45,7 +45,10 @@ export function parseLocations(xml){
   const s=swissStationId(ref),n=Number(s.split(':').at(-1)),id=n<=99999?'85'+String(n).padStart(5,'0'):s;
   out.set(id,{id,name});
  }
- return [...out.values()].slice(0,12);
+ const norm=s=>s.normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase().trim();
+ const q=norm(query);
+ const score=s=>{const n=norm(s.name);if(!q)return 0;if(n===q||n.split('/').some(x=>x.trim()===q))return 3;if(n.startsWith(q+','))return 2;if(n.startsWith(q+' '))return 1;return 0;};
+ return [...out.values()].sort((a,b)=>score(b)-score(a)).slice(0,12);
 }
 function durationSeconds(s){
  const m=typeof s==='string'&&s.match(/^P(?:(\d+)D)?T(?:(\d+)H)?(?:(\d+)M)?(?:(\d+(?:\.\d+)?)S)?$/);
@@ -59,7 +62,7 @@ function lineParts(s={}){
  const mode=text(s.Mode?.PtMode),category=text(s.ProductCategory?.ShortName)||text(s.Mode?.ShortName)||({bus:'B',tram:'T',rail:'',metro:''}[mode]??'');
  let number=text(s.PublishedLineName)||text(s.PublishedServiceName)||text(s.PublicCode)||'';
  if(category&&number.toUpperCase().startsWith(category.toUpperCase()+' '))number=number.slice(category.length+1);
- if(mode==='rail'&&number===category)number='';
+ if(mode==='rail'&&category&&number.toUpperCase().startsWith(category.toUpperCase())){const suffix=number.slice(category.length).trim();if(!suffix||/^\d+[a-z]?$/i.test(suffix))number=suffix;}
  return {category,number,name:number||category||'Transport',mode};
 }
 const shift=(time,seconds)=>time&&Number.isFinite(seconds)?new Date(Date.parse(time)+seconds*1000).toISOString():null;
