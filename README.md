@@ -1,4 +1,4 @@
-# OtterTransit v0.9.3 🦦
+# OtterTransit v0.9.4 🦦
 Page web statique, en français, pour les prochains départs en Suisse. Bus par défaut. Aucun compte ni clé API.
 
 ## Démarrer (Windows)
@@ -71,3 +71,6 @@ Les déclenchements GitHub Actions sont décalés aux minutes 07, 22, 37 et 52 p
 
 ## v0.9.3 — Tableau et directions
 Le tableau des départs s’actualise toutes les 30 secondes (itinéraires : 45 s ; radar : 15 s ; lecture des alertes : 2 min). Les départs sont filtrés par minute estimée, avec un horizon de 35 minutes. Les alertes dont une direction unique est identifiable sont rapprochées de la destination du véhicule ; les alertes sans direction claire restent associées à la ligne. Les dates des perturbations incluent l’année. Le rapprochement textuel reste indicatif. Le collecteur conserve son cron de secours aux minutes 07, 22, 37 et 52 et accepte les déclenchements workflow_dispatch externes.
+
+## v0.9.4 — Ordre des favoris
+Les favoris de départs et d’itinéraires se réorganisent par glisser-déposer via leur poignée, à la souris ou au doigt. Les flèches du clavier et les touches Début/Fin déplacent également le favori sélectionné. L’ordre est enregistré immédiatement dans le stockage local existant ; aucune migration nécessaire. Modifier un favori conserve sa position. Tests : `node favorite-sort.test.mjs`.

@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';
+import {moveFavorite} from './favorite-sort.mjs';
+const a=[{id:1},{id:2},{id:3}];
+assert.deepEqual(moveFavorite(a,0,2),[a[1],a[2],a[0]]);
+assert.deepEqual(moveFavorite(a,2,0),[a[2],a[0],a[1]]);
+assert.deepEqual(moveFavorite(a,1,2),[a[0],a[2],a[1]]);
+assert.deepEqual(a.map(x=>x.id),[1,2,3]);
+for(const [from,to] of [[0,0],[-1,0],[0,3],[0,1.5]])assert.equal(moveFavorite(a,from,to),a);
+assert.equal(moveFavorite([],0,0).length,0);
+console.log('Favorite reorder tests OK');
