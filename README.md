@@ -98,3 +98,6 @@ Le tableau interroge en parallèle les 40 prochains départs et les 40 départs 
 
 ### OJP pilot (not enabled)
 Maintenance notice and optional OJP departure overlay. See [proxy setup](proxy/README.md). Existing version remains 0.9.8 while testing; OJP_PROXY_URL is empty by default.
+
+### v0.9.9 — live OJP pilot
+Enabled for the three tested station IDs only. Other stops use the existing provider without contacting the proxy. The overlay uses a bounded 10-second request and falls back to Transport API if the proxy fails. Rollback: set OJP_PROXY_URL to an empty string and bump the service worker cache. Journey planning, radar and TPF collector are unchanged. This is an opt-in station pilot, not nationwide OJP coverage.

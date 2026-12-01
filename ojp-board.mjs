@@ -36,9 +36,14 @@ export async function fetchOjpBoard(base,station,signal){
  const url=new URL('/board',base);
  if(url.protocol!=='https:')throw Error('Invalid proxy URL');
  url.searchParams.set('station',station);
- const r=await fetch(url,{signal,cache:'no-store'});
+ const ctrl=new AbortController(),abort=()=>ctrl.abort();
+ if(signal?.aborted)abort();else signal?.addEventListener('abort',abort,{once:true});
+ const timer=setTimeout(abort,10000);
+ try{
+ const r=await fetch(url,{signal:ctrl.signal,cache:'no-store'});
  if(!r.ok)throw Error('OJP proxy unavailable');
  const d=await r.json();
  if(d.version!==1||!Array.isArray(d.rows)||!Number.isFinite(d.observedAt)||Date.now()-d.observedAt>90000||d.observedAt>Date.now()+10000)throw Error('Invalid OJP feed');
  return d;
+ }finally{clearTimeout(timer);signal?.removeEventListener('abort',abort);}
 }
