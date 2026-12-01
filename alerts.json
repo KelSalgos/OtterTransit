@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "observedAt": "2026-12-01T14:15:41.956Z",
+  "observedAt": "2026-12-01T14:22:18.979Z",
   "status": "active",
   "alerts": [
     {
@@ -17,7 +17,7 @@
     }
   ],
   "coverage": "current-and-planned-48h",
-  "plannedStatus": "partial",
+  "plannedStatus": "available",
   "planned": [
     {
       "id": "tpf-planned-27",
@@ -108,7 +108,9 @@
     },
     {
       "id": "tpf-planned-40",
-      "lines": [],
+      "lines": [
+        "2030"
+      ],
       "start": "2026-08-27T05:00:00.000Z",
       "end": "2026-12-05T06:00:00.000Z",
       "cause": "Travaux",
@@ -119,7 +121,7 @@
           "end": "2026-12-05T06:00:00.000Z"
         }
       ],
-      "summary": null
+      "summary": "Interruption du funiculaire entre Fribourg-St-Pierre et Fribourg-Neuveville/Motta"
     },
     {
       "id": "tpf-planned-20",
