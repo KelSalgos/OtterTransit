@@ -117,3 +117,14 @@ for(const line of ['S20','S21'])assert.equal(matchingAlerts(rail,{operator:'TPF'
 assert.equal(matchingAlerts(rail,{operator:'TPF',line:'S22',start:Date.parse(railAt)+60000},Date.parse(railAt)).length,0);
 assert.deepEqual(parseTpfText(railFixture.replace('Cause:','Les lignes RE2 et RE3 sont concernées.\nCause:'),railAt).alerts[0].lines,['RE2','RE3']);
 console.log('TPF current rail badge regression OK');
+
+const badgePlanned='Info trafic\nAucune perturbation sur le réseau TPF\nTravaux et manifestations\nInformations détaillées\nOTTER_LINE_BADGE:999\nDu : 01.12.2026 - 04:00\nAu : 26.03.2027 - 17:00\nOTTER_LINE_BADGE:6\nOTTER_LINE_BADGE:6\nCause: travaux\nEn cours\nL’arrêt X est déplacé.\nLa restriction dure jusqu’au 26.03.2027, 17:00.\nDu : 02.12.2026 - 05:00\nAu : 02.12.2026 - 21:00\nOTTER_LINE_BADGE:S20 OTTER_LINE_BADGE:S21\nCause: une manifestation';
+const badgeData=parseTpfText(badgePlanned,railAt);
+assert.equal(badgeData.plannedStatus,'available');
+assert.deepEqual(badgeData.planned.map(x=>x.lines),[['6'],['S20','S21']]);
+assert.equal(badgeData.planned[0].timing,'continuous');
+assert.equal(matchingAlerts(badgeData,{operator:'TPF',line:'6',start:Date.parse(railAt)+60000},Date.parse(railAt)).length,1);
+assert.deepEqual(parseTpfText(badgePlanned.replace('Cause: travaux','Les lignes 2 et 3 sont concernées.\nCause: travaux'),railAt).planned[0].lines,['2','3']);
+assert.deepEqual(parseTpfText(badgePlanned.replace('Cause: travaux','Les lignes 2 et 3 sont concernées.\nLa ligne 4 est concernée.\nCause: travaux'),railAt).planned[0].lines,[]);
+assert.deepEqual(parseTpfText(badgePlanned.replaceAll('OTTER_LINE_BADGE:6',''),railAt).planned[0].lines,[]);
+console.log('TPF planned badge regression OK');

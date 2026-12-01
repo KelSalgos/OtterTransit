@@ -6,6 +6,12 @@ URL="https://www.tpf.ch/fr/horaires-et-reseaux/perturbations-et-travaux/info-tra
 SELECTOR='img[src*="/Images/Lines/" i]'
 EXTRACT=r"""() => {
  const root=document.body.cloneNode(true);
+ // Preserve line identifiers when flattening the rendered DOM, as in the HTML collector.
+ root.querySelectorAll('img[src]').forEach(img=>{
+  let path;try{path=decodeURIComponent(new URL(img.getAttribute('src'),document.baseURI).pathname)}catch{return}
+  const m=path.match(/\/Images\/Lines\/(?:[^/]+\/)*([A-Z]{0,3}\d{1,4})\.(?:gif|png|svg|webp|jpe?g)$/i);
+  if(m)img.replaceWith(document.createTextNode('\nOTTER_LINE_BADGE:'+m[1].toUpperCase()+'\n'));
+ });
  root.querySelectorAll('script,style,noscript,template,svg').forEach(x=>x.remove());
  root.querySelectorAll('h1,h2,h3,h4,h5,h6,div,section,article,p,li,br,td').forEach(x=>{x.prepend('\n');x.append('\n')});
  return root.textContent;

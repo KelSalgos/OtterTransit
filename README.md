@@ -77,3 +77,6 @@ Les favoris de départs et d’itinéraires se réorganisent par glisser-dépose
 
 ### Correctif du collecteur — pictogrammes de lignes
 Les annonces en cours peuvent identifier les lignes uniquement par des images. Le collecteur HTML lit leurs identifiants dans les chemins TPF `/Images/Lines/` ; le parseur les utilise dans les annonces datées lorsque les lignes ne sont pas précisées dans le texte. Les titres ferroviaires explicites peuvent être résumés même sans libellé « En cours ». Test de régression S20/S21 (Sugiez – Neuchâtel, 1er décembre 2026). La cadence et les workflows restent inchangés.
+
+### Extension aux travaux et manifestations
+Les deux collecteurs (HTML et navigateur) transmettent les identifiants des pictogrammes. Le parseur peut les utiliser aussi dans les fiches planifiées délimitées par Du/Au ; les mentions textuelles explicites restent prioritaires et les mentions contradictoires ne sont pas résolues par les images. Les pictogrammes placés avant la première fiche ne sont pas associés. Les périodes et l’horizon de 48 h restent inchangés. La disposition exacte des badges dans les fiches réelles reste à vérifier.

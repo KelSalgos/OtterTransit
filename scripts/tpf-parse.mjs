@@ -60,10 +60,11 @@ function notice(block,observedAt,i,current=false){
  const distinct=new Set(groups.map(g=>JSON.stringify([...new Set(g)])));
  // Different scopes in an unseparated notice are ambiguous: show only a general warning.
  let lines=distinct.size===1?[...new Set(groups[0])].sort((a,b)=>a.localeCompare(b,'fr',{numeric:true})):[];
- // Only use image identifiers inside a timestamp-delimited current notice.
+ // Use image identifiers only inside a bounded current or planned notice.
  // Explicit prose takes precedence; conflicting prose stays ambiguous.
- if(current&&distinct.size===0&&/dernière mise à jour\s*:/i.test(block)){
-  lines=[...new Set([...block.matchAll(/^OTTER_LINE_BADGE:([A-Z]{0,3}\d{1,4})$/gim)].map(m=>m[1].toUpperCase()))].sort((a,b)=>a.localeCompare(b,'fr',{numeric:true}));
+ if(distinct.size===0&&(current?/dernière mise à jour\s*:/i.test(block):/^\s*Du\s*:/i.test(block)&&/\bAu\s*:/i.test(block))){
+  // Planned blocks may be flattened by the browser collector.
+  lines=[...new Set([...block.matchAll(/(?:^|\s)OTTER_LINE_BADGE:([A-Z]{0,3}\d{1,4})(?=\s|$)/gi)].map(m=>m[1].toUpperCase()))].sort((a,b)=>a.localeCompare(b,'fr',{numeric:true}));
  }
  let summary=incidentSummary(block);
  if(current&&!summary){
