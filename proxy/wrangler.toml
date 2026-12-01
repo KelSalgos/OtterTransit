@@ -3,7 +3,6 @@ main = "worker.mjs"
 compatibility_date = "2026-12-01"
 [vars]
 ALLOWED_ORIGIN = "https://kelsalgos.github.io"
-ALLOWED_STATIONS = "8587255,8592374,8504100"
 [[durable_objects.bindings]]
 name = "OJP_GATE"
 class_name = "OjpGate"

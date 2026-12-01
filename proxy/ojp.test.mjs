@@ -24,3 +24,12 @@ test('no guessed matching, current cancellation supersedes earlier estimate',()=
  assert.equal(stationKey('8504100'),'4100');
  assert.throws(()=>parseOjp('<!DOCTYPE x><x/>'));
 });
+
+import {swissStationId,cacheStation} from './station-id.mjs';
+test('national IDs, canonical cache keys and bounded cache',()=>{
+ assert.equal(swissStationId('8503000'),'ch:1:sloid:3000');
+ assert.equal(swissStationId('ch:1:sloid:3000'),'ch:1:sloid:3000');
+ assert.match(requestXml('ch:1:sloid:3000',now,now),/ch:1:sloid:3000/);
+ for(const bad of ['8500000','8700000','ch:1:sloid:3000:0:1','8503000&x=1','',null])assert.equal(swissStationId(bad),null);
+ const cache=new Map();cacheStation(cache,'a',1,2);cacheStation(cache,'b',2,2);cacheStation(cache,'a',3,2);cacheStation(cache,'c',4,2);assert.deepEqual([...cache.keys()],['a','c']);
+});

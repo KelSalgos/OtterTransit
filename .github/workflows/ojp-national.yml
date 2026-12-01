@@ -1,0 +1,17 @@
+name: OJP national smoke test
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/test-ojp-national.mjs'
+      - '.github/workflows/ojp-national.yml'
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: node scripts/test-ojp-national.mjs

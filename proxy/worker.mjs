@@ -1,6 +1,7 @@
 import {requestXml,parseOjp,combineOjp} from './ojp.mjs';
 const json=(body,status=200)=>Response.json(body,{status,headers:{'Cache-Control':'no-store'}});
-const allowed=(env,stop)=>/^85\d{5}$/.test(stop)&&String(env.ALLOWED_STATIONS||'').split(',').map(x=>x.trim()).includes(stop);
+import {swissStationId,cacheStation} from './station-id.mjs';
+const allowed=(env,stop)=>!!swissStationId(stop);
 export default {async fetch(request,env){
  const url=new URL(request.url),origin=request.headers.get('Origin');
  if(origin!==env.ALLOWED_ORIGIN)return json({error:'forbidden'},403);
@@ -45,18 +46,19 @@ export class OjpGate{
    return {status:502,body:{error:code}};
   }
   const body={version:1,observedAt:now,backfill:b.status==='fulfilled',rows:combineOjp(a.value,b.status==='fulfilled'?b.value:[])};
-  if(body.backfill)this.cache.set(stop,body);
+  cacheStation(this.cache,swissStationId(stop),body);
   return {status:200,body};
  }
  async fetch(request){
   const stop=new URL(request.url).searchParams.get('station')||'';
   if(!allowed(this.env,stop))return json({error:'invalid stop'},400);
-  const now=Date.now(),cached=this.cache.get(stop);
+  const now=Date.now(),key=swissStationId(stop),cached=this.cache.get(key);
   if(cached&&now-cached.observedAt<30000)return json(cached);
-  if(!this.pending.has(stop)){
-   const p=this.collect(stop,now).catch(()=>({status:502,body:{error:'OJP unavailable'}})).finally(()=>this.pending.delete(stop));
-   this.pending.set(stop,p);
+  if(!this.pending.has(key)){
+   if(this.pending.size>=12)return json({error:'busy'},429);
+   const p=this.collect(stop,now).catch(()=>({status:502,body:{error:'OJP unavailable'}})).finally(()=>this.pending.delete(key));
+   this.pending.set(key,p);
   }
-  const r=await this.pending.get(stop);return json(r.body,r.status);
+  const r=await this.pending.get(key);return json(r.body,r.status);
  }
 }

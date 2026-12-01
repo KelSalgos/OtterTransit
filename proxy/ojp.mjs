@@ -1,11 +1,12 @@
 import {XMLParser,XMLValidator} from 'fast-xml-parser';
+import {swissStationId} from './station-id.mjs';
 const parser=new XMLParser({removeNSPrefix:true,parseTagValue:false,trimValues:true,ignoreAttributes:true});
 const list=v=>v===undefined?[]:Array.isArray(v)?v:[v];
 const txt=v=>typeof v==='string'?v:typeof v?.Text==='string'?v.Text:null;
 const date=v=>typeof v==='string'&&Number.isFinite(Date.parse(v))?new Date(v).toISOString():null;
 export function requestXml(stop,now,from){
- if(!/^85\d{5}$/.test(stop))throw Error('invalid stop');
- return '<OJP xmlns="http://www.vdv.de/ojp" xmlns:siri="http://www.siri.org.uk/siri" version="2.0"><OJPRequest><siri:ServiceRequest><siri:ServiceRequestContext><siri:Language>fr</siri:Language></siri:ServiceRequestContext><siri:RequestTimestamp>'+new Date(now).toISOString()+'</siri:RequestTimestamp><siri:RequestorRef>OtterTransit</siri:RequestorRef><OJPStopEventRequest><siri:RequestTimestamp>'+new Date(now).toISOString()+'</siri:RequestTimestamp><Location><PlaceRef><siri:StopPointRef>ch:1:sloid:'+Number(stop.slice(2))+'</siri:StopPointRef><Name><Text>Stop '+stop+'</Text></Name></PlaceRef><DepArrTime>'+new Date(from).toISOString()+'</DepArrTime></Location><Params><NumberOfResults>40</NumberOfResults><StopEventType>departure</StopEventType><IncludePreviousCalls>false</IncludePreviousCalls><IncludeOnwardCalls>false</IncludeOnwardCalls><UseRealtimeData>explanatory</UseRealtimeData></Params></OJPStopEventRequest></siri:ServiceRequest></OJPRequest></OJP>';
+ const sloid=swissStationId(stop);if(!sloid)throw Error('invalid stop');
+ return '<OJP xmlns="http://www.vdv.de/ojp" xmlns:siri="http://www.siri.org.uk/siri" version="2.0"><OJPRequest><siri:ServiceRequest><siri:ServiceRequestContext><siri:Language>fr</siri:Language></siri:ServiceRequestContext><siri:RequestTimestamp>'+new Date(now).toISOString()+'</siri:RequestTimestamp><siri:RequestorRef>OtterTransit</siri:RequestorRef><OJPStopEventRequest><siri:RequestTimestamp>'+new Date(now).toISOString()+'</siri:RequestTimestamp><Location><PlaceRef><siri:StopPointRef>'+sloid+'</siri:StopPointRef><Name><Text>Stop '+stop+'</Text></Name></PlaceRef><DepArrTime>'+new Date(from).toISOString()+'</DepArrTime></Location><Params><NumberOfResults>40</NumberOfResults><StopEventType>departure</StopEventType><IncludePreviousCalls>false</IncludePreviousCalls><IncludeOnwardCalls>false</IncludeOnwardCalls><UseRealtimeData>explanatory</UseRealtimeData></Params></OJPStopEventRequest></siri:ServiceRequest></OJPRequest></OJP>';
 }
 export function parseOjp(xml){
  if(typeof xml!=='string'||xml.length>4_000_000||/<!DOCTYPE|<!ENTITY/i.test(xml)||XMLValidator.validate(xml)!==true)throw Error('invalid XML');
