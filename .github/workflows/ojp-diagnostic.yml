@@ -1,0 +1,20 @@
+name: OJP 2.0 diagnostic
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/ojp-diagnostic.yml'
+      - 'scripts/ojp-diagnostic.py'
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compare departures (no credentials in output)
+        env:
+          OJP_API_KEY: ${{ secrets.OJP_API_KEY }}
+        run: python3 scripts/ojp-diagnostic.py
