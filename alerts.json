@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "observedAt": "2026-12-01T14:02:57.795Z",
+  "observedAt": "2026-12-01T14:09:31.768Z",
   "status": "active",
   "alerts": [
     {
@@ -12,7 +12,7 @@
       "title": "Perturbation signalée sur le réseau TPF",
       "summary": "Interruption entre Sugiez et Neuchâtel",
       "start": null,
-      "end": "2026-12-01T14:30:00.000Z",
+      "end": "2026-12-01T15:15:00.000Z",
       "approximate": true
     }
   ],
@@ -20,7 +20,7 @@
   "plannedStatus": "partial",
   "planned": [
     {
-      "id": "tpf-planned-23",
+      "id": "tpf-planned-27",
       "lines": [
         "336",
         "471",
@@ -39,7 +39,7 @@
       "summary": "Arrêt Vuippens, village déplacé"
     },
     {
-      "id": "tpf-planned-22",
+      "id": "tpf-planned-25",
       "lines": [
         "553"
       ],
@@ -56,7 +56,7 @@
       "summary": "Arrêt Font, village non desservi"
     },
     {
-      "id": "tpf-planned-21",
+      "id": "tpf-planned-42",
       "lines": [
         "6"
       ],
@@ -73,7 +73,7 @@
       "summary": "Arrêts non desservis : Fribourg, Route-de-Tavel | Vieux-Chênes | Musy 24 · direction Fribourg, Musy 24"
     },
     {
-      "id": "tpf-planned-20",
+      "id": "tpf-planned-23",
       "lines": [
         "9"
       ],
@@ -90,7 +90,7 @@
       "summary": "Arrêt Fribourg, Jardin botanique direction Villars-sur-Glâne,Petit-Moncor non desservi"
     },
     {
-      "id": "tpf-planned-19",
+      "id": "tpf-planned-22",
       "lines": [
         "336"
       ],
@@ -107,7 +107,7 @@
       "summary": "Arrêt Gumefens, village déplacé · direction Bulle, gare routière"
     },
     {
-      "id": "tpf-planned-18",
+      "id": "tpf-planned-40",
       "lines": [],
       "start": "2026-08-27T05:00:00.000Z",
       "end": "2026-12-05T06:00:00.000Z",
@@ -122,7 +122,7 @@
       "summary": null
     },
     {
-      "id": "tpf-planned-17",
+      "id": "tpf-planned-20",
       "lines": [
         "259"
       ],
@@ -139,7 +139,7 @@
       "summary": "Arrêt Boltigen, Reidenbach déplacé · direction Boltigen, Bahnhof"
     },
     {
-      "id": "tpf-planned-16",
+      "id": "tpf-planned-39",
       "lines": [
         "9"
       ],
@@ -156,7 +156,7 @@
       "summary": "Arrêt Granges-Paccot, Chantemerle déplacé"
     },
     {
-      "id": "tpf-planned-15",
+      "id": "tpf-planned-18",
       "lines": [
         "RE2",
         "RE3"
@@ -169,7 +169,7 @@
       "summary": "Service restreint entre Romont FR et Fribourg/Freiburg"
     },
     {
-      "id": "tpf-planned-14",
+      "id": "tpf-planned-37",
       "lines": [
         "9"
       ],
@@ -186,7 +186,7 @@
       "summary": "Interruption · ligne 9 entre Givisiez, rte des Fluides et Corminboeuf, Jo-Siffert"
     },
     {
-      "id": "tpf-planned-13",
+      "id": "tpf-planned-16",
       "lines": [
         "474"
       ],
@@ -203,7 +203,7 @@
       "summary": "Arrêt Moudon, Sorbiers non desservi"
     },
     {
-      "id": "tpf-planned-12",
+      "id": "tpf-planned-44",
       "lines": [
         "340",
         "361",
@@ -227,7 +227,7 @@
       "summary": "Arrêt Grolley, gare déplacé"
     },
     {
-      "id": "tpf-planned-10",
+      "id": "tpf-planned-12",
       "lines": [
         "496"
       ],
@@ -244,7 +244,7 @@
       "summary": "Arrêt Fiaugères, croisée déplacé"
     },
     {
-      "id": "tpf-planned-11",
+      "id": "tpf-planned-13",
       "lines": [
         "496"
       ],
