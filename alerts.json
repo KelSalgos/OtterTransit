@@ -1,10 +1,10 @@
 {
   "version": 1,
-  "observedAt": "2026-12-01T16:31:10.908Z",
+  "observedAt": "2026-12-01T16:45:44.380Z",
   "status": "clear",
   "alerts": [],
   "coverage": "current-and-planned-48h",
-  "plannedStatus": "available",
+  "plannedStatus": "partial",
   "planned": [
     {
       "id": "tpf-planned-40",
