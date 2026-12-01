@@ -160,3 +160,16 @@ assert.equal(trafficBriefTone(briefFeed,briefNow+31*60000),'neutral');
 assert.equal(trafficBriefTone({...briefFeed,status:'unknown'},briefNow),'neutral');
 assert.equal(trafficBriefTone(null,briefNow),'neutral');
 console.log('TPF banner colour regression OK');
+
+const slide496='Info trafic\nAucune perturbation sur le réseau TPF\nTravaux et manifestations\nInformations détaillées\nDu : 27.11.2026 - 05:00\nAu : 11.12.2026 - 20:00\nCause: glissement de terrain\nEn cours\nL’arrêt Fiaugères, croisée est déplacé.\nLa restriction dure du 27.11.2026, 05:00 au 11.12.2026, 20:00.\nLa ligne 496 est concernée.\nVeuillez vous rendre à l’arrêt provisoire Fiaugères, croisée 50 mètres plus loin de l’autre côté de la route\nDu : 27.11.2026 - 05:00\nAu : 11.12.2026 - 20:00\nCause: glissement de terrain\nEn cours\nLe service de bus est restreint sur la ligne 496.\nLa restriction dure du 27.11.2026, 05:00 au 11.12.2026, 20:00.\nIl n’est actuellement pas possible de voyager entre Fiaugères, En Saubaz et Fiaugères, croisée\nLigne 496: circule selon un horaire modifié\nHoraire valable du 27.11. au 11.12.2026';
+for(const input of [slide496,slide496.replace(/\n/g,' ').replace('Info trafic Aucune perturbation sur le réseau TPF Travaux et manifestations','Info trafic\nAucune perturbation sur le réseau TPF\nTravaux et manifestations\n')]){
+ const notices=parseTpfText(input,railAt).planned;
+ assert.equal(notices.length,2);
+ assert.deepEqual(notices.map(a=>a.lines),[['496'],['496']]);
+ assert.deepEqual(notices.map(a=>a.cause),['Glissement de terrain','Glissement de terrain']);
+ assert.equal(notices[0].summary,'Arrêt Fiaugères, croisée déplacé');
+ assert.equal(notices[1].summary,'Service de bus restreint sur la ligne 496');
+ assert.match(notices[0].details[0],/50 mètres/);
+ assert.deepEqual(notices[1].details,['Trajet impossible entre Fiaugères, En Saubaz et Fiaugères, croisée','Horaire modifié.']);
+}
+console.log('TPF line 496 landslide regression OK');

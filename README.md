@@ -1,4 +1,4 @@
-# OtterTransit v0.9.6 🦦
+# OtterTransit v0.9.7 🦦
 Page web statique, en français, pour les prochains départs en Suisse. Bus par défaut. Aucun compte ni clé API.
 
 ## Démarrer (Windows)
@@ -89,3 +89,6 @@ Le bandeau cliquable indique les lignes concernées par les perturbations en cou
 
 ## v0.9.6 — Couleurs du bandeau Trafic
 Vert et symbole ✓ quand la dernière collecte confirme l’absence de perturbation en cours ; orange et symbole ⚠ quand une perturbation est annoncée ; gris neutre si les données sont anciennes ou l’état non confirmé. Les annonces planifiées seules ne déclenchent plus le fond orange. Les informations textuelles et le lien vers Trafic restent accessibles.
+
+## v0.9.7 — Causes et restrictions de service
+Extraction des causes courtes, des restrictions sur une ligne et des consignes factuelles reconnues (arrêt provisoire, trajet impossible, horaire modifié). Les détails participent au dédoublonnage des annonces planifiées. Les autres consignes restent à consulter sur le site officiel. Régression ligne 496, Fiaugères, texte multiligne et aplati.
