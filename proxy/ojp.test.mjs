@@ -8,6 +8,7 @@ const xml='<OJP xmlns="http://www.vdv.de/ojp" xmlns:siri="http://www.siri.org.uk
 const j={number:'2',to:'Villars-sur-Glâne, Les Dailles',operator:'TPF Auto',trip:{id:'t1',date:'2026-12-01'},stop:{departure:'2026-12-01T17:20:00+01:00',delay:null},passList:[{station:{id:'8589173'}}]};
 test('request, parsing, platform and stable favorite label',()=>{
  assert.match(requestXml('8587255',now,now-1800000),/ch:1:sloid:87255/);
+ assert.match(requestXml('8587255',now,now-1800000),/<Name><Text>Stop 8587255<\/Text><\/Name>/);
  const a=parseOjp(xml);assert.equal(a.length,1);assert.equal(a[0].estimated,'2026-12-01T16:30:00.000Z');
  const o=overlayOjp([], [j],a);
  const rows=routeVisible(mergeBoards(o.current,o.previous,now),[{line:'2',direction:j.to}],now);

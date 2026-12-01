@@ -31,15 +31,19 @@ export class OjpGate{
  }
  async query(stop,now,from){
   const response=await fetch('https://api.opentransportdata.swiss/ojp20',{method:'POST',headers:{Authorization:'Bearer '+this.env.OJP_API_KEY,'Content-Type':'application/xml',Accept:'application/xml'},body:requestXml(stop,now,from),signal:AbortSignal.timeout(10000),redirect:'error'});
-  if(!response.ok)throw Error('upstream');
+  if(!response.ok)throw Error('upstream_http_'+response.status);
   const xml=await response.text();
-  return parseOjp(xml);
+  try{return parseOjp(xml)}catch{throw Error('upstream_xml_invalid');}
  }
  async collect(stop,now){
   if(!this.env.OJP_API_KEY)return {status:503,body:{error:'not configured'}};
   if(!this.reserve(2,now))return {status:429,body:{error:'quota guard'}};
   const [a,b]=await Promise.allSettled([this.query(stop,now,now),this.query(stop,now,now-30*60000)]);
-  if(a.status!=='fulfilled')return {status:502,body:{error:'OJP unavailable'}};
+  if(a.status!=='fulfilled'){
+   const message=a.reason?.message;
+   const code=typeof message==='string'&&/^(upstream_http_\d{3}|upstream_xml_invalid)$/.test(message)?message:'upstream_request_failed';
+   return {status:502,body:{error:code}};
+  }
   const body={version:1,observedAt:now,backfill:b.status==='fulfilled',rows:combineOjp(a.value,b.status==='fulfilled'?b.value:[])};
   if(body.backfill)this.cache.set(stop,body);
   return {status:200,body};

@@ -25,6 +25,7 @@ for(const [station,name] of stops){
   console.log('\n=== '+name+' '+clock.format(now)+' ===');
   const r=await request(station);
   console.log('Worker HTTP',r.status,'CORS',r.headers.get('access-control-allow-origin'));
+  if(!r.ok){const d=await r.json().catch(()=>null);const code=d?.error;console.log('Worker diagnostic:',typeof code==='string'&&/^(upstream_http_\d{3}|upstream_xml_invalid|upstream_request_failed|not configured|quota guard|OJP unavailable)$/.test(code)?code:'no classified error');}
   assert.equal(r.status,200);assert.equal(r.headers.get('access-control-allow-origin'),origin);
   const data=await r.json();
   assert.equal(data.version,1);assert.ok(Array.isArray(data.rows)&&data.rows.length>0);
