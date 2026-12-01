@@ -1,13 +1,13 @@
 {
   "version": 1,
-  "observedAt": "2026-12-01T14:31:05.775Z",
+  "observedAt": "2026-12-01T14:47:31.454Z",
   "status": "clear",
   "alerts": [],
   "coverage": "current-and-planned-48h",
   "plannedStatus": "available",
   "planned": [
     {
-      "id": "tpf-planned-27",
+      "id": "tpf-planned-42",
       "lines": [
         "336",
         "471",
@@ -23,10 +23,13 @@
           "end": "2026-12-18T16:00:00.000Z"
         }
       ],
-      "summary": "Arrêt Vuippens, village déplacé"
+      "summary": "Arrêt Vuippens, village déplacé",
+      "details": [
+        "Arrêt provisoire : Vuippens, village 100 mètres plus loin Rte de Saint-Ignace"
+      ]
     },
     {
-      "id": "tpf-planned-25",
+      "id": "tpf-planned-38",
       "lines": [
         "553"
       ],
@@ -40,10 +43,11 @@
           "end": "2027-06-18T15:00:00.000Z"
         }
       ],
-      "summary": "Arrêt Font, village non desservi"
+      "summary": "Arrêt Font, village non desservi",
+      "details": []
     },
     {
-      "id": "tpf-planned-42",
+      "id": "tpf-planned-37",
       "lines": [
         "6"
       ],
@@ -57,10 +61,11 @@
           "end": "2027-03-26T16:00:00.000Z"
         }
       ],
-      "summary": "Arrêts non desservis : Fribourg, Route-de-Tavel | Vieux-Chênes | Musy 24 · direction Fribourg, Musy 24"
+      "summary": "Arrêts non desservis : Fribourg, Route-de-Tavel | Vieux-Chênes | Musy 24 · direction Fribourg, Musy 24",
+      "details": []
     },
     {
-      "id": "tpf-planned-23",
+      "id": "tpf-planned-15",
       "lines": [
         "9"
       ],
@@ -74,10 +79,11 @@
           "end": "2026-12-31T04:00:00.000Z"
         }
       ],
-      "summary": "Arrêt Fribourg, Jardin botanique direction Villars-sur-Glâne,Petit-Moncor non desservi"
+      "summary": "Arrêt Fribourg, Jardin botanique direction Villars-sur-Glâne,Petit-Moncor non desservi",
+      "details": []
     },
     {
-      "id": "tpf-planned-22",
+      "id": "tpf-planned-26",
       "lines": [
         "336"
       ],
@@ -91,10 +97,13 @@
           "end": "2027-07-10T16:00:00.000Z"
         }
       ],
-      "summary": "Arrêt Gumefens, village déplacé · direction Bulle, gare routière"
+      "summary": "Arrêt Gumefens, village déplacé · direction Bulle, gare routière",
+      "details": [
+        "Arrêt provisoire : Gumefens, village 150 mètres plus loin Au Village"
+      ]
     },
     {
-      "id": "tpf-planned-40",
+      "id": "tpf-planned-25",
       "lines": [
         "2030"
       ],
@@ -108,10 +117,11 @@
           "end": "2026-12-05T06:00:00.000Z"
         }
       ],
-      "summary": "Interruption du funiculaire entre Fribourg-St-Pierre et Fribourg-Neuveville/Motta"
+      "summary": "Interruption du funiculaire entre Fribourg-St-Pierre et Fribourg-Neuveville/Motta",
+      "details": []
     },
     {
-      "id": "tpf-planned-20",
+      "id": "tpf-planned-24",
       "lines": [
         "259"
       ],
@@ -125,10 +135,11 @@
           "end": "2026-12-01T16:00:00.000Z"
         }
       ],
-      "summary": "Arrêt Boltigen, Reidenbach déplacé · direction Boltigen, Bahnhof"
+      "summary": "Arrêt Boltigen, Reidenbach déplacé · direction Boltigen, Bahnhof",
+      "details": []
     },
     {
-      "id": "tpf-planned-39",
+      "id": "tpf-planned-23",
       "lines": [
         "9"
       ],
@@ -142,10 +153,13 @@
           "end": "2026-12-18T04:00:00.000Z"
         }
       ],
-      "summary": "Arrêt Granges-Paccot, Chantemerle déplacé"
+      "summary": "Arrêt Granges-Paccot, Chantemerle déplacé",
+      "details": [
+        "Arrêt provisoire : Granges-Paccot, Chantemerle 50 mètres plus loin Rte de Chantemerle"
+      ]
     },
     {
-      "id": "tpf-planned-18",
+      "id": "tpf-planned-44",
       "lines": [
         "RE2",
         "RE3"
@@ -155,10 +169,11 @@
       "cause": "Travaux",
       "timing": "unconfirmed",
       "windows": [],
-      "summary": "Service restreint entre Romont FR et Fribourg/Freiburg"
+      "summary": "Service restreint entre Romont FR et Fribourg/Freiburg",
+      "details": []
     },
     {
-      "id": "tpf-planned-37",
+      "id": "tpf-planned-43",
       "lines": [
         "9"
       ],
@@ -172,10 +187,11 @@
           "end": "2026-12-31T16:00:00.000Z"
         }
       ],
-      "summary": "Interruption · ligne 9 entre Givisiez, rte des Fluides et Corminboeuf, Jo-Siffert"
+      "summary": "Interruption · ligne 9 entre Givisiez, rte des Fluides et Corminboeuf, Jo-Siffert",
+      "details": []
     },
     {
-      "id": "tpf-planned-16",
+      "id": "tpf-planned-32",
       "lines": [
         "474"
       ],
@@ -189,10 +205,11 @@
           "end": "2027-10-21T03:00:00.000Z"
         }
       ],
-      "summary": "Arrêt Moudon, Sorbiers non desservi"
+      "summary": "Arrêt Moudon, Sorbiers non desservi",
+      "details": []
     },
     {
-      "id": "tpf-planned-44",
+      "id": "tpf-planned-40",
       "lines": [
         "340",
         "361",
@@ -213,16 +230,19 @@
           "end": "2026-12-03T04:30:00.000Z"
         }
       ],
-      "summary": "Arrêt Grolley, gare déplacé"
+      "summary": "Arrêt Grolley, gare déplacé",
+      "details": [
+        "Arrêt provisoire : Grolley, gare 100 mètres plus loin Rue du Ctre / Rte du Château"
+      ]
     },
     {
-      "id": "tpf-planned-12",
+      "id": "tpf-planned-34",
       "lines": [
         "496"
       ],
       "start": "2026-11-27T04:00:00.000Z",
       "end": "2026-12-11T19:00:00.000Z",
-      "cause": "Perturbation annoncée",
+      "cause": "Glissement de terrain",
       "timing": "continuous",
       "windows": [
         {
@@ -230,16 +250,19 @@
           "end": "2026-12-11T19:00:00.000Z"
         }
       ],
-      "summary": "Arrêt Fiaugères, croisée déplacé"
+      "summary": "Arrêt Fiaugères, croisée déplacé",
+      "details": [
+        "Arrêt provisoire : Fiaugères, croisée 50 mètres plus loin de l'autre côté de la route"
+      ]
     },
     {
-      "id": "tpf-planned-13",
+      "id": "tpf-planned-35",
       "lines": [
         "496"
       ],
       "start": "2026-11-27T04:00:00.000Z",
       "end": "2026-12-11T19:00:00.000Z",
-      "cause": "Perturbation annoncée",
+      "cause": "Glissement de terrain",
       "timing": "continuous",
       "windows": [
         {
@@ -247,7 +270,11 @@
           "end": "2026-12-11T19:00:00.000Z"
         }
       ],
-      "summary": null
+      "summary": "Service de bus restreint sur la ligne 496",
+      "details": [
+        "Trajet impossible entre Fiaugères, En Saubaz et Fiaugères, croisée",
+        "Horaire modifié."
+      ]
     }
   ]
 }
