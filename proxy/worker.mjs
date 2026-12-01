@@ -30,7 +30,7 @@ export class OjpGate{
   });
  }
  async query(stop,now,from){
-  const response=await fetch('https://api.opentransportdata.swiss/ojp20',{method:'POST',headers:{Authorization:'Bearer '+this.env.OJP_API_KEY,'Content-Type':'application/xml',Accept:'application/xml'},body:requestXml(stop,now,from),signal:AbortSignal.timeout(10000),redirect:'error'});
+  const response=await fetch('https://api.opentransportdata.swiss/ojp20',{method:'POST',headers:{Authorization:'Bearer '+this.env.OJP_API_KEY,'Content-Type':'application/xml',Accept:'application/xml'},body:requestXml(stop,now,from),signal:AbortSignal.timeout(10000),redirect:'manual'});
   if(!response.ok)throw Error('upstream_http_'+response.status);
   const xml=await response.text();
   try{return parseOjp(xml)}catch{throw Error('upstream_xml_invalid');}
