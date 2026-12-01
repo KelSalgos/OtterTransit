@@ -1,13 +1,16 @@
 {
   "version": 1,
-  "observedAt": "2026-12-01T13:45:42.967Z",
+  "observedAt": "2026-12-01T14:01:12.925Z",
   "status": "active",
   "alerts": [
     {
       "id": "tpf-current-0",
-      "lines": [],
+      "lines": [
+        "S20",
+        "S21"
+      ],
       "title": "Perturbation signalée sur le réseau TPF",
-      "summary": null,
+      "summary": "Interruption entre Sugiez et Neuchâtel",
       "start": null,
       "end": "2026-12-01T14:30:00.000Z",
       "approximate": true
