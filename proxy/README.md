@@ -10,3 +10,6 @@ Server accepts Swiss 7-digit station IDs and explicit stop-place SLOIDs. No hand
 
 ### National rollout — phase 2
 Frontend enabled for all supported Swiss stop identifiers after the successful seven-stop live smoke test (run 46706099569, attempt 2). No manual station list. Quota, cache and concurrency controls unchanged. Departure overlay remains dependent on Transport API and unambiguous matching. Monitor quota and matching, especially busy interchange stops.
+
+### Native board — v0.9.11
+Additive response fields: native:true, mode, railSubmode, operator, operatorRef, lineRef, noBoarding. Prefer full context stop names when available. Requests 80 results per call (upstream may return fewer). Native board can show departures without legacy course matching; current/previous legacy data are best-effort metadata and fallback. Verify deployed native smoke test after Cloudflare Ready. No new secret required.

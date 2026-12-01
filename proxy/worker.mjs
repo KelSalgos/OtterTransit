@@ -45,7 +45,7 @@ export class OjpGate{
    const code=typeof message==='string'&&/^(upstream_http_\d{3}|upstream_xml_invalid)$/.test(message)?message:'upstream_request_failed';
    return {status:502,body:{error:code}};
   }
-  const body={version:1,observedAt:now,backfill:b.status==='fulfilled',rows:combineOjp(a.value,b.status==='fulfilled'?b.value:[])};
+  const body={version:1,native:true,observedAt:now,backfill:b.status==='fulfilled',rows:combineOjp(a.value,b.status==='fulfilled'?b.value:[])};
   cacheStation(this.cache,swissStationId(stop),body);
   return {status:200,body};
  }

@@ -40,3 +40,24 @@ test('national frontend and Worker agree on Swiss stop identifiers',()=>{
   assert.equal(isOjpStation(id),!!swissStationId(id),String(id));
  }
 });
+
+import {nativeBoard} from '../ojp-board.mjs';
+test('native OJP without Transport API; mode, retarded trips and no boarding',()=>{
+ const a=parseOjp(xml.replace('<Service>','<Service><Mode><PtMode>bus</PtMode></Mode><OperatorRef>op</OperatorRef>'))[0];
+ const m={...a,line:'m2',mode:'metro',destination:'Ouchy',destinationRef:'ch:1:sloid:1111',planned:'2026-12-01T17:25:00+01:00',estimated:'2026-12-01T17:26:00+01:00'};
+ const b=nativeBoard({native:true,backfill:true,rows:[a,m,{...m,planned:'2026-12-01T17:27:00+01:00',noBoarding:true}]},[],[],'all',now);
+ assert.equal(b.native,true);assert.equal(routeVisible(b.rows,[],now).length,2);
+ assert.equal(routeVisible(nativeBoard({native:true,backfill:true,rows:[a,m]},[],[],'bus',now).rows,[],now).length,1);
+ assert.equal(routeVisible(b.rows,[],now).find(r=>r.line==='m2').delay,1);
+ const f=nativeBoard({native:true,backfill:true,rows:[a]},[],[j],'bus',now);
+ const favorite=routeVisible(f.rows,[{line:'2',direction:j.to}],now);
+ assert.equal(favorite.length,1);assert.equal(favorite[0].operator,'TPF Auto');
+});
+test('native data wins even when legacy has no exact match, legacy fallback still available',()=>{
+ const a={...parseOjp(xml)[0],mode:'bus',planned:'2026-12-01T17:26:00+01:00',estimated:'2026-12-01T17:28:00+01:00'};
+ const b=nativeBoard({native:true,backfill:true,rows:[a]},[],[j],'bus',now);
+ assert.equal(b.rows[0].to,j.to);assert.equal(b.rows[0].delay,2);assert.equal(b.matched,0);
+ const future={...j,stop:{departure:'2026-12-01T17:32:00+01:00'}};
+ assert.equal(nativeBoard(null,[future],[],'bus',now).rows.length,1);
+ assert.equal(nativeBoard({native:true,backfill:true,rows:[a]},[future],[],'bus',now).rows.length,2);
+});
