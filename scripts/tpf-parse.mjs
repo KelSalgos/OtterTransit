@@ -29,7 +29,7 @@ function period(block,observedAt){
 }
 // Extract a bounded headline from the flattened card, then reformulate known facts.
 export function incidentSummary(block){
- const text=String(block).replace(/\s+/g,' ').trim();
+ const text=String(block).replace(/\bOTTER_LINE_BADGE:[A-Z0-9]+\b/gi,' ').replace(/\s+/g,' ').trim();
  const m=text.match(/(?:^|\s)(?:En cours|À venir|A venir|Prochainement)\s+(.{1,220}?)\s+(?=La restriction\b|(?:La ligne|Les lignes)\s+[A-Z]{0,3}\d{1,4}(?:\s*(?:[,;/]|\bet\b|\bou\b)\s*[A-Z]{0,3}\d{1,4})*\s+(?:est concernée|sont concernées)\b|Dernière mise à jour\b|Veuillez\b|Horaire en ligne\b)/i);
  let headline=m?.[1]?.trim();
  if(!headline)return null;
@@ -43,10 +43,10 @@ export function incidentSummary(block){
  if(plural)return 'Arrêts non desservis : '+plural[1]+(plural[2]?' · direction '+plural[2]:'');
  const movedPlural=headline.match(/^Les arrêts\s+(.+?)\s+sont\s+déplacés$/i);
  if(movedPlural)return 'Arrêts déplacés : '+movedPlural[1];
- const service=headline.match(/^(?:Le service (?:de bus|ferroviaire|de train|de tram)|La circulation (?:des bus|des trains|des trams)|Le trafic (?:ferroviaire|des bus|routier))\s*(?:de la ligne\s+([A-Z]{0,3}\d{1,4})\s+)?(?:entre\s+(.+?)\s+)?(?:est|sera)\s+(interrompu[e]?|restreint[e]?|perturbé[e]?|suspendu[e]?)\s*$/i);
+ const service=headline.match(/^(?:Le service (?:de bus|ferroviaire|de train|de tram|de funiculaires?)|La circulation (?:des bus|des trains|des trams)|Le trafic (?:ferroviaire|des bus|routier))\s*(?:de la ligne\s+([A-Z]{0,3}\d{1,4})\s+)?(?:entre\s+(.+?)\s+)?(?:est|sera)\s+(interrompu[e]?|restreint[e]?|perturbé[e]?|suspendu[e]?)\s*$/i);
  if(service){const state=service[3].toLowerCase();const kind=/^(?:interrompu|suspendu)/.test(state)?'Interruption':state.startsWith('restreint')?'Service restreint':'Trafic perturbé';return kind+(service[1]?' · ligne '+service[1]:'')+(service[2]?' entre '+service[2]:'');}
- const serviceAfter=headline.match(/^(?:Le trafic ferroviaire|Le service (?:de bus|ferroviaire|de train|de tram)|La circulation (?:des bus|des trains|des trams))\s+(?:est|sera)\s+(interrompu[e]?|restreint[e]?|perturbé[e]?|suspendu[e]?)\s+entre\s+(.+)$/i);
- if(serviceAfter){const state=serviceAfter[1].toLowerCase();const kind=/^(?:interrompu|suspendu)/.test(state)?'Interruption':state.startsWith('restreint')?'Service restreint':'Trafic perturbé';return kind+' entre '+serviceAfter[2];}
+ const serviceAfter=headline.match(/^(?:Le trafic ferroviaire|Le service (?:de bus|ferroviaire|de train|de tram|de funiculaires?)|La circulation (?:des bus|des trains|des trams))\s+(?:est|sera)\s+(interrompu[e]?|restreint[e]?|perturbé[e]?|suspendu[e]?)\s+entre\s+(.+)$/i);
+ if(serviceAfter){const funicular=/^Le service de funiculaires?\b/i.test(headline);const state=serviceAfter[1].toLowerCase();const kind=/^(?:interrompu|suspendu)/.test(state)?'Interruption':state.startsWith('restreint')?'Service restreint':'Trafic perturbé';return kind+(funicular?' du funiculaire':'')+' entre '+serviceAfter[2];}
  const diversion=headline.match(/^(?:La ligne|Les lignes)\s+(.+?)\s+(?:est déviée|sont déviées|est dévié|sont déviés)(.*)$/i);
  if(diversion)return 'Déviation · '+diversion[1]+(diversion[2]||'');
  if(/^(?:Déviation|Suppression|Interruption|Service restreint|Trafic perturbé|Arrêt déplacé|Arrêt non desservi|Circulation interrompue|Travaux|Retards|Bus de remplacement|Remplacement par bus)\b/i.test(headline)&&!/\b(?:veuillez|cliquez|consultez|merci)\b/i.test(headline))return headline;
@@ -54,9 +54,13 @@ export function incidentSummary(block){
 }
 
 function notice(block,observedAt,i,current=false){
- const token='(?:[A-Z]{0,3}\\d{1,4})';
+ const token='(?:[A-Z]{0,3}\\d{1,4}|F)';
  const pattern=new RegExp('\\blignes?\\s*(?:n(?:°|º|o)\\s*)?('+token+'(?:(?:\\s*[,;/]\\s*|\\s+(?:et|ou)\\s+|[ \\t]+)'+token+')*)(?![\\w:])','gi');
- const groups=[...block.matchAll(pattern)].map(m=>m[1].split(/\s*[,;/]\s*|\s+(?:et|ou)\s+|[ \t]+/i).map(s=>s.toUpperCase()).filter(s=>/^[A-Z]{0,3}\d{1,4}$/.test(s)).sort());
+ const canonical=s=>s.toUpperCase()==='F'?'2030':s.toUpperCase();
+ const allMatches=[...block.matchAll(pattern)];
+ // An explicit affected-line statement is stronger than incidental route advice.
+ const affected=allMatches.filter(m=>/^\s+(?:est concernée|sont concernées|est concerné|sont concernés)\b/i.test(block.slice(m.index+m[0].length)));
+ const groups=(affected.length?affected:allMatches).map(m=>m[1].split(/\s*[,;/]\s*|\s+(?:et|ou)\s+|[ \t]+/i).map(canonical).filter(s=>/^[A-Z]{0,3}\d{1,4}$/.test(s)).sort());
  const distinct=new Set(groups.map(g=>JSON.stringify([...new Set(g)])));
  // Different scopes in an unseparated notice are ambiguous: show only a general warning.
  let lines=distinct.size===1?[...new Set(groups[0])].sort((a,b)=>a.localeCompare(b,'fr',{numeric:true})):[];
@@ -64,12 +68,12 @@ function notice(block,observedAt,i,current=false){
  // Explicit prose takes precedence; conflicting prose stays ambiguous.
  if(distinct.size===0&&(current?/dernière mise à jour\s*:/i.test(block):/^\s*Du\s*:/i.test(block)&&/\bAu\s*:/i.test(block))){
   // Planned blocks may be flattened by the browser collector.
-  lines=[...new Set([...block.matchAll(/(?:^|\s)OTTER_LINE_BADGE:([A-Z]{0,3}\d{1,4})(?=\s|$)/gi)].map(m=>m[1].toUpperCase()))].sort((a,b)=>a.localeCompare(b,'fr',{numeric:true}));
+  lines=[...new Set([...block.matchAll(/(?:^|\s)OTTER_LINE_BADGE:([A-Z]{0,3}\d{1,4}|F)(?=\s|$)/gi)].map(m=>canonical(m[1])))].sort((a,b)=>a.localeCompare(b,'fr',{numeric:true}));
  }
  let summary=incidentSummary(block);
  if(current&&!summary){
   // Current incidents may omit the planned-notice status heading.
-  const heading=block.match(/(?:^|\n)\s*((?:Le trafic ferroviaire|Le service (?:de bus|ferroviaire|de train|de tram)|La circulation (?:des bus|des trains|des trams))\s+[^.\n]{1,180}\.)/i);
+  const heading=block.match(/(?:^|\n)\s*((?:Le trafic ferroviaire|Le service (?:de bus|ferroviaire|de train|de tram|de funiculaires?)|La circulation (?:des bus|des trains|des trams))\s+[^.\n]{1,180}\.)/i);
   if(heading)summary=incidentSummary('En cours '+heading[1]+' La restriction dure');
  }
  return {id:'tpf-current-'+i,lines,title:'Perturbation signalée sur le réseau TPF',summary,...period(block,observedAt)};

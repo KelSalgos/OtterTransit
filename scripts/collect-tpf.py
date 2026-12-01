@@ -21,7 +21,7 @@ class Text(HTMLParser):
             # and a strictly bounded line identifier, never arbitrary image alt text.
             src = dict(attrs).get("src") or ""
             path = unquote(urlparse(src).path)
-            m = re.search(r"/Images/Lines/(?:[^/]+/)*([A-Z]{0,3}\d{1,4})\.(?:gif|png|svg|webp|jpe?g)$", path, re.I)
+            m = re.search(r"/Images/Lines/(?:[^/]+/)*([A-Z]{0,3}\d{1,4}|F)\.(?:gif|png|svg|webp|jpe?g)$", path, re.I)
             if m:
                 self.parts.append("\nOTTER_LINE_BADGE:" + m.group(1).upper() + "\n")
         if not self.ignored and tag in BLOCK:

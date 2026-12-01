@@ -80,3 +80,6 @@ Les annonces en cours peuvent identifier les lignes uniquement par des images. L
 
 ### Extension aux travaux et manifestations
 Les deux collecteurs (HTML et navigateur) transmettent les identifiants des pictogrammes. Le parseur peut les utiliser aussi dans les fiches planifiées délimitées par Du/Au ; les mentions textuelles explicites restent prioritaires et les mentions contradictoires ne sont pas résolues par les images. Les pictogrammes placés avant la première fiche ne sont pas associés. Les périodes et l’horizon de 48 h restent inchangés. La disposition exacte des badges dans les fiches réelles reste à vérifier.
+
+### Correctif funiculaire F / 2030
+Le pictogramme F est reconnu et normalisé vers 2030. Les mentions explicites de lignes concernées sont prioritaires sur les autres mentions de lignes, notamment les alternatives proposées aux voyageurs. Les interruptions du service de funiculaires sont résumées et les deux identifiants F/2030 correspondent à la même ligne. Tests sur l’annonce du 27 août au 5 décembre 2026.

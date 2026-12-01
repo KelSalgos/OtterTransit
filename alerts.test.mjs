@@ -128,3 +128,13 @@ assert.deepEqual(parseTpfText(badgePlanned.replace('Cause: travaux','Les lignes 
 assert.deepEqual(parseTpfText(badgePlanned.replace('Cause: travaux','Les lignes 2 et 3 sont concernées.\nLa ligne 4 est concernée.\nCause: travaux'),railAt).planned[0].lines,[]);
 assert.deepEqual(parseTpfText(badgePlanned.replaceAll('OTTER_LINE_BADGE:6',''),railAt).planned[0].lines,[]);
 console.log('TPF planned badge regression OK');
+
+const funicularFixture='Info trafic\nAucune perturbation sur le réseau TPF\nTravaux et manifestations\nInformations détaillées\nDu : 27.08.2026 - 07:00\nAu : 05.12.2026 - 07:00\nOTTER_LINE_BADGE:F\nCause: travaux\nEn cours\nLe service de funiculaires est interrompu entre Fribourg-St-Pierre et Fribourg-Neuveville/Motta.\nLa restriction dure du 27.08.2026, 07:00 au 05.12.2026, 07:00.\nLa ligne 2030 est concernée.\nVoyageurs Fribourg-St-Pierre-Fribourg-Neuveville/Motta: Ligne 1, 2, 3, 5 ou 6 Fribourg, St-Pierre-Fribourg/Freiburg, Pl. Gare et ligne 4 Fribourg/Freiburg, gare rout.-Fribourg, Neuveville/Motta\nHoraire en ligne adapté';
+const funicularData=parseTpfText(funicularFixture,railAt);
+assert.deepEqual(funicularData.planned[0].lines,['2030']);
+assert.equal(funicularData.planned[0].summary,'Interruption du funiculaire entre Fribourg-St-Pierre et Fribourg-Neuveville/Motta');
+for(const line of ['F','2030'])assert.equal(matchingAlerts(funicularData,{operator:'TPF',line,start:Date.parse(railAt)+60000},Date.parse(railAt)).length,1);
+for(const line of ['1','2','3','4','5','6'])assert.equal(matchingAlerts(funicularData,{operator:'TPF',line,start:Date.parse(railAt)+60000},Date.parse(railAt)).length,0);
+const onlyBadge=funicularFixture.split('La ligne 2030 est concernée.')[0];
+assert.deepEqual(parseTpfText(onlyBadge,railAt).planned[0].lines,['2030']);
+console.log('TPF funicular and alternative routes regression OK');

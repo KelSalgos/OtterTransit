@@ -9,7 +9,7 @@ EXTRACT=r"""() => {
  // Preserve line identifiers when flattening the rendered DOM, as in the HTML collector.
  root.querySelectorAll('img[src]').forEach(img=>{
   let path;try{path=decodeURIComponent(new URL(img.getAttribute('src'),document.baseURI).pathname)}catch{return}
-  const m=path.match(/\/Images\/Lines\/(?:[^/]+\/)*([A-Z]{0,3}\d{1,4})\.(?:gif|png|svg|webp|jpe?g)$/i);
+  const m=path.match(/\/Images\/Lines\/(?:[^/]+\/)*([A-Z]{0,3}\d{1,4}|F)\.(?:gif|png|svg|webp|jpe?g)$/i);
   if(m)img.replaceWith(document.createTextNode('\nOTTER_LINE_BADGE:'+m[1].toUpperCase()+'\n'));
  });
  root.querySelectorAll('script,style,noscript,template,svg').forEach(x=>x.remove());

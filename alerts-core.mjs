@@ -1,7 +1,7 @@
 export const SOURCE='https://www.tpf.ch/fr/horaires-et-reseaux/perturbations-et-travaux/info-trafic';
 export const MAX_AGE=30*60000;
 export function isTPF(operator){return /^(?:tpf(?:\s|$|[-–])|transports publics fribourgeois(?:\s|$))/i.test(String(operator||'').trim())}
-export function lineKey(line){return String(line||'').trim().toUpperCase().replace(/^(?:B|BUS|TRAM)\s+/, '').replace(/\s+/g,'')}
+export function lineKey(line){const key=String(line||'').trim().toUpperCase().replace(/^(?:B|BUS|TRAM)\s+/, '').replace(/\s+/g,'');return key==='F'?'2030':key}
 export function feedState(feed,now=Date.now()){const at=Date.parse(feed?.observedAt);if(!feed||feed.version!==1||!Array.isArray(feed.alerts)||!Number.isFinite(at)||at>now+60000)return 'unavailable';if(now-at>MAX_AGE)return 'stale';return ['active','clear','unknown'].includes(feed.status)?feed.status:'unavailable'}
 // Only use a clearly identified, single direction; ambiguous notices remain visible.
 function directionKey(value){return String(value||'').normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim()}
