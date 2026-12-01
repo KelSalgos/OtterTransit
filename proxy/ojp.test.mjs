@@ -92,3 +92,36 @@ test('exact bilingual station ranked before suburban stops',()=>{
  const xml='<OJP><OJPResponse><ServiceDelivery><OJPLocationInformationDelivery>'+Array.from({length:15},(_,i)=>place(80000+i,'Fribourg, stop '+i)).join('')+place(4100,'Fribourg/Freiburg')+'</OJPLocationInformationDelivery></ServiceDelivery></OJPResponse></OJP>';
  assert.equal(parseLocations(xml,'Fribourg')[0].id,'8504100');
 });
+
+import {OjpGate} from './worker.mjs';
+test('shared quota guard: rolling minute/day and atomic reservations',()=>{
+ let rows=[];
+ const sql={exec(q,...args){
+  if(q.startsWith('CREATE'))return {};
+  if(q.startsWith('DELETE')){rows=rows.filter(t=>t>args[0]);return {};}
+  if(q.startsWith('INSERT')){rows.push(args[0]);return {};}
+  if(q.startsWith('SELECT'))return {one:()=>({n:q.includes('WHERE')?rows.filter(t=>t>args[0]).length:rows.length})};
+  throw Error(q);
+ }};
+ const gate=new OjpGate({storage:{sql,transactionSync:fn=>fn()}},{});
+ for(let i=0;i<20;i++)assert.equal(gate.reserve(2,now),true);
+ assert.equal(gate.reserve(1,now),false);
+ assert.equal(rows.length,40);
+ assert.equal(gate.reserve(1,now+60000),true);
+ rows=Array(17999).fill(now-120000);
+ assert.equal(gate.reserve(2,now),false);
+ assert.equal(rows.length,17999);
+ assert.equal(gate.reserve(1,now),true);
+ assert.equal(gate.reserve(1,now),false);
+ assert.equal(gate.reserve(2,now+86400000),true);
+});
+test('shared cache prevents repeated calls and coalesces identical pending requests',async()=>{
+ const sql={exec:()=>({})};
+ const gate=new OjpGate({storage:{sql}},{});
+ let n=0;
+ gate.collect=async(stop,now)=>{n++;await Promise.resolve();const body={version:1,observedAt:now,rows:[]};cacheStation(gate.cache,swissStationId(stop),body);return {status:200,body};};
+ const req=()=>new Request('https://internal/board?station=8504100');
+ const [a,b]=await Promise.all([gate.fetch(req()),gate.fetch(req())]);
+ assert.equal(a.status,200);assert.equal(b.status,200);assert.equal(n,1);
+ assert.equal((await gate.fetch(req())).status,200);assert.equal(n,1);
+});
