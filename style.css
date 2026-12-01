@@ -20,3 +20,5 @@
 .favorite-sorting .favorite-handle{cursor:grabbing}
 .favorite-dragging{opacity:.55}
 .favorite-drop{outline:2px dashed var(--cyan);outline-offset:2px;border-radius:10px}
+
+.maintenance-notice{background:#172c40;border:1px solid #315c80;border-radius:12px;padding:12px 14px;margin:0 0 10px;color:#c1d9ed;font-size:13px}.maintenance-notice strong{color:#8ccaff}.maintenance-notice p{margin:4px 0 0;line-height:1.5}
