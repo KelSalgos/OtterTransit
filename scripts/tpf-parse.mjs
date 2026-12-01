@@ -53,14 +53,25 @@ export function incidentSummary(block){
  return null;
 }
 
-function notice(block,observedAt,i){
+function notice(block,observedAt,i,current=false){
  const token='(?:[A-Z]{0,3}\\d{1,4})';
  const pattern=new RegExp('\\blignes?\\s*(?:n(?:°|º|o)\\s*)?('+token+'(?:(?:\\s*[,;/]\\s*|\\s+(?:et|ou)\\s+|[ \\t]+)'+token+')*)(?![\\w:])','gi');
  const groups=[...block.matchAll(pattern)].map(m=>m[1].split(/\s*[,;/]\s*|\s+(?:et|ou)\s+|[ \t]+/i).map(s=>s.toUpperCase()).filter(s=>/^[A-Z]{0,3}\d{1,4}$/.test(s)).sort());
  const distinct=new Set(groups.map(g=>JSON.stringify([...new Set(g)])));
  // Different scopes in an unseparated notice are ambiguous: show only a general warning.
- const lines=distinct.size===1?[...new Set(groups[0])].sort((a,b)=>a.localeCompare(b,'fr',{numeric:true})):[];
- return {id:'tpf-current-'+i,lines,title:'Perturbation signalée sur le réseau TPF',summary:incidentSummary(block),...period(block,observedAt)};
+ let lines=distinct.size===1?[...new Set(groups[0])].sort((a,b)=>a.localeCompare(b,'fr',{numeric:true})):[];
+ // Only use image identifiers inside a timestamp-delimited current notice.
+ // Explicit prose takes precedence; conflicting prose stays ambiguous.
+ if(current&&distinct.size===0&&/dernière mise à jour\s*:/i.test(block)){
+  lines=[...new Set([...block.matchAll(/^OTTER_LINE_BADGE:([A-Z]{0,3}\d{1,4})$/gim)].map(m=>m[1].toUpperCase()))].sort((a,b)=>a.localeCompare(b,'fr',{numeric:true}));
+ }
+ let summary=incidentSummary(block);
+ if(current&&!summary){
+  // Current incidents may omit the planned-notice status heading.
+  const heading=block.match(/(?:^|\n)\s*((?:Le trafic ferroviaire|Le service (?:de bus|ferroviaire|de train|de tram)|La circulation (?:des bus|des trains|des trams))\s+[^.\n]{1,180}\.)/i);
+  if(heading)summary=incidentSummary('En cours '+heading[1]+' La restriction dure');
+ }
+ return {id:'tpf-current-'+i,lines,title:'Perturbation signalée sur le réseau TPF',summary,...period(block,observedAt)};
 }
 function parseCurrent(text,observedAt=new Date().toISOString()){
  const clean=String(text).split(/\r?\n/).map(s=>s.replace(/\s+/g,' ').trim()).filter(Boolean);
@@ -79,7 +90,7 @@ function parseCurrent(text,observedAt=new Date().toISOString()){
   const end=m.index+m[0].length;blocks.push(section.slice(offset,end));offset=end;
  }
  const rest=section.slice(offset).trim();if(rest)blocks.push(rest);
- return {...base,status:'active',alerts:(blocks.length?blocks:[section]).map((b,i)=>notice(b,observedAt,i))};
+ return {...base,status:'active',alerts:(blocks.length?blocks:[section]).map((b,i)=>notice(b,observedAt,i,true))};
 }
 
 const dateField='(\\d{2})[./](\\d{2})[./](\\d{4})\\s*[-–—,]\\s*(\\d{1,2})[:h](\\d{2})';

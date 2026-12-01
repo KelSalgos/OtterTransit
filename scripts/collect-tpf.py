@@ -3,6 +3,8 @@ from html.parser import HTMLParser
 from urllib.request import Request, urlopen
 from urllib.parse import urlparse
 import sys
+import re
+from urllib.parse import unquote
 URL = "https://www.tpf.ch/fr/horaires-et-reseaux/perturbations-et-travaux/info-trafic"
 BLOCK = {"h1","h2","h3","h4","h5","h6","div","section","article","p","li","br","main","header","footer","tr","td","ul","ol"}
 IGNORE = {"script","style","noscript","template","svg"}
@@ -14,6 +16,14 @@ class Text(HTMLParser):
     def handle_starttag(self, tag, attrs):
         if tag in IGNORE:
             self.ignored.append(tag)
+        if not self.ignored and tag == "img":
+            # The TPF line badges are images, not text. Accept only their known path
+            # and a strictly bounded line identifier, never arbitrary image alt text.
+            src = dict(attrs).get("src") or ""
+            path = unquote(urlparse(src).path)
+            m = re.search(r"/Images/Lines/(?:[^/]+/)*([A-Z]{0,3}\d{1,4})\.(?:gif|png|svg|webp|jpe?g)$", path, re.I)
+            if m:
+                self.parts.append("\nOTTER_LINE_BADGE:" + m.group(1).upper() + "\n")
         if not self.ignored and tag in BLOCK:
             self.parts.append("\n")
     def handle_endtag(self, tag):

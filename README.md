@@ -74,3 +74,6 @@ Le tableau des départs s’actualise toutes les 30 secondes (itinéraires : 45 
 
 ## v0.9.4 — Ordre des favoris
 Les favoris de départs et d’itinéraires se réorganisent par glisser-déposer via leur poignée, à la souris ou au doigt. Les flèches du clavier et les touches Début/Fin déplacent également le favori sélectionné. L’ordre est enregistré immédiatement dans le stockage local existant ; aucune migration nécessaire. Modifier un favori conserve sa position. Tests : `node favorite-sort.test.mjs`.
+
+### Correctif du collecteur — pictogrammes de lignes
+Les annonces en cours peuvent identifier les lignes uniquement par des images. Le collecteur HTML lit leurs identifiants dans les chemins TPF `/Images/Lines/` ; le parseur les utilise dans les annonces datées lorsque les lignes ne sont pas précisées dans le texte. Les titres ferroviaires explicites peuvent être résumés même sans libellé « En cours ». Test de régression S20/S21 (Sugiez – Neuchâtel, 1er décembre 2026). La cadence et les workflows restent inchangés.

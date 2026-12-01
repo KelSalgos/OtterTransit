@@ -104,3 +104,16 @@ assert.equal(matchesDirection({summary:'Arrêt Fribourg, Jardin botanique direct
 assert.equal(matchesDirection({summary:'Arrêt X déplacé · direction Y et Z'},'Autre'),true);
 assert.equal(matchesDirection({summary:'Arrêt X déplacé'},'Autre'),true);
 console.log('TPF direction tests OK');
+
+ // Current TPF notices can carry line numbers only in image badges.
+const railAt='2026-12-01T13:45:42.967Z';
+const railFixture='Info trafic\nPerturbations en cours sur le réseau TPF\nLe trafic ferroviaire est interrompu entre Sugiez et Neuchâtel.\nOTTER_LINE_BADGE:S20\nOTTER_LINE_BADGE:S21\nLe trafic ferroviaire est interrompu entre Sugiez et Neuchâtel.\nOTTER_LINE_BADGE:S20\nOTTER_LINE_BADGE:S21\nCause: dérangement technique aux installations ferroviaires\nRetards et suppressions à prévoir\nLa restriction dure jusqu’à 15:30 environ.\nDernière mise à jour : 01.12.2026 14:30:08\nTravaux et manifestations';
+const rail=parseTpfText(railFixture,railAt);
+assert.deepEqual(rail.alerts[0].lines,['S20','S21']);
+assert.equal(rail.alerts[0].summary,'Interruption entre Sugiez et Neuchâtel');
+assert.equal(rail.alerts[0].end,'2026-12-01T14:30:00.000Z');
+assert.equal(rail.alerts[0].approximate,true);
+for(const line of ['S20','S21'])assert.equal(matchingAlerts(rail,{operator:'TPF',line,start:Date.parse(railAt)+60000},Date.parse(railAt)).length,1);
+assert.equal(matchingAlerts(rail,{operator:'TPF',line:'S22',start:Date.parse(railAt)+60000},Date.parse(railAt)).length,0);
+assert.deepEqual(parseTpfText(railFixture.replace('Cause:','Les lignes RE2 et RE3 sont concernées.\nCause:'),railAt).alerts[0].lines,['RE2','RE3']);
+console.log('TPF current rail badge regression OK');
