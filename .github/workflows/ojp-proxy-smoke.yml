@@ -1,0 +1,17 @@
+name: OJP deployed proxy smoke test
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/test-ojp-proxy.mjs'
+      - '.github/workflows/ojp-proxy-smoke.yml'
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: node scripts/test-ojp-proxy.mjs
