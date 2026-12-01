@@ -1,4 +1,4 @@
-# OtterTransit v0.9.7 🦦
+# OtterTransit v0.9.8 🦦
 Page web statique, en français, pour les prochains départs en Suisse. Bus par défaut. Aucun compte ni clé API.
 
 ## Démarrer (Windows)
@@ -92,3 +92,6 @@ Vert et symbole ✓ quand la dernière collecte confirme l’absence de perturba
 
 ## v0.9.7 — Causes et restrictions de service
 Extraction des causes courtes, des restrictions sur une ligne et des consignes factuelles reconnues (arrêt provisoire, trajet impossible, horaire modifié). Les détails participent au dédoublonnage des annonces planifiées. Les autres consignes restent à consulter sur le site officiel. Régression ligne 496, Fiaugères, texte multiligne et aplati.
+
+## v0.9.8 — Recherche arrière des départs retardés
+Le tableau interroge en parallèle les 40 prochains départs et les 40 départs à partir de maintenant moins 30 minutes, via `datetime` en heure suisse. Seuls les anciens départs avec une prévision positive encore valable sont récupérés. Fusion des deux réponses, sans conserver les anciennes prévisions entre actualisations. Si la requête arrière échoue, le tableau principal reste disponible et indique la limitation. Horizon d’affichage 35 min et cadence 30 s inchangés. La couverture dépend de la limite de résultats et des prévisions disponibles chez le fournisseur. Tests : `node core.test.mjs`.

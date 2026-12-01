@@ -25,3 +25,28 @@ export function toggleLine(selections,line){const selected=normalizeSelections(s
 export function setDirection(selections,line,direction){return normalizeSelections([...normalizeSelections(selections).filter(s=>s.line!==line),{line,direction}]);}
 export function routeKey(r){return JSON.stringify([String(r.id),r.mode||'bus',selectionsFromRoute(r)]);}
 export function migrateFavorites(items){return Array.isArray(items)?items.filter(r=>r&&r.id&&r.name).map(r=>({id:String(r.id),name:String(r.name),mode:['bus','all','train','tram'].includes(r.mode)?r.mode:'bus',selections:selectionsFromRoute(r),label:String(r.label||'')})):[];}
+
+export const BOARD_LOOKBACK_MINUTES=30;
+// The API accepts local Swiss wall time, not UTC.
+export function boardDateTime(ms){
+ const p=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Zurich',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date(ms)).map(x=>[x.type,x.value]));
+ return p.year+'-'+p.month+'-'+p.day+' '+p.hour+':'+p.minute;
+}
+// Deduplicate only across the two queries, preferring the current board's
+// explicit real-time data and cancellation state. Never carry old snapshots.
+export function mergeBoards(current,previous,now){
+ const key=j=>{const r=normalize(j);return JSON.stringify([j.trip?.id??null,j.trip?.date??null,r.line,r.to,r.operator,r.planned??r.effective]);};
+ const result=new Map();
+ for(const j of previous){
+  const r=normalize(j);
+  if(r.planned===null||Math.floor(r.planned/60000)>=Math.floor(now/60000)||r.planned<Math.floor(now/60000)*60000-BOARD_LOOKBACK_MINUTES*60000||!r.live||r.cancelled||r.effective<=r.planned||Math.floor(r.effective/60000)<Math.floor(now/60000))continue;
+  result.set(key(j),r);
+ }
+ for(const j of current){
+  const r=normalize(j),k=key(j),old=result.get(k);
+  // A current cancellation or explicit prediction supersedes the backfill.
+  if(old&&!r.live&&!r.cancelled)continue;
+  result.set(k,r);
+ }
+ return [...result.values()];
+}
