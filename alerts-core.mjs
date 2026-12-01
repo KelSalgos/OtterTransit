@@ -46,7 +46,7 @@ export function trafficBrief(feed,now=Date.now()){
   const subject=plural?'Perturbations en cours':'Perturbation en cours';
   const list=lines.length>1?lines.slice(0,-1).join(', ')+' et '+lines.at(-1):lines[0];
   headline='⚠ '+subject+(lines.length?' sur '+(lines.length===1?'la ligne ':'les lignes ')+list:'')+(unknown?(lines.length?' · autres lignes non identifiées':' · lignes non identifiées'):'');
- }else if(state==='clear')headline='Aucune perturbation en cours annoncée';
+ }else if(state==='clear')headline='✓ Aucune perturbation en cours annoncée';
  else if(state==='stale')headline='Info TPF : données anciennes';
  else headline='Info TPF : état non confirmé';
  const known=!['stale','unavailable'].includes(state)&&['available','partial'].includes(feed?.plannedStatus);
@@ -57,4 +57,10 @@ export function trafficBrief(feed,now=Date.now()){
   if(feed?.plannedStatus!=='available')count+=' (collecte partielle)';
  }else count='Annonces planifiées non confirmées';
  return headline+' · Voir Trafic · '+count;
+}
+
+// Planned notices do not determine the live network colour.
+export function trafficBriefTone(feed,now=Date.now()){
+ const state=feedState(feed,now);
+ return state==='active'?'active':state==='clear'?'clear':'neutral';
 }

@@ -1,4 +1,4 @@
-# OtterTransit v0.9.5 🦦
+# OtterTransit v0.9.6 🦦
 Page web statique, en français, pour les prochains départs en Suisse. Bus par défaut. Aucun compte ni clé API.
 
 ## Démarrer (Windows)
@@ -86,3 +86,6 @@ Le pictogramme F est reconnu et normalisé vers 2030. Les mentions explicites de
 
 ## v0.9.5 — Bandeau Trafic détaillé
 Le bandeau cliquable indique les lignes concernées par les perturbations en cours, triées et dédoublonnées, ainsi que le nombre d’annonces planifiées sur 48 h. Les lignes non identifiées, la collecte partielle et les données anciennes sont signalées explicitement. Le funiculaire est affiché F. Aucun changement des fréquences de collecte. Tests : `node alerts.test.mjs`.
+
+## v0.9.6 — Couleurs du bandeau Trafic
+Vert et symbole ✓ quand la dernière collecte confirme l’absence de perturbation en cours ; orange et symbole ⚠ quand une perturbation est annoncée ; gris neutre si les données sont anciennes ou l’état non confirmé. Les annonces planifiées seules ne déclenchent plus le fond orange. Les informations textuelles et le lien vers Trafic restent accessibles.

@@ -1,4 +1,4 @@
-import {SOURCE,feedState,matchingAlerts,plannedWithin,trafficBrief} from './alerts-core.mjs';
+import {SOURCE,feedState,matchingAlerts,plannedWithin,trafficBrief,trafficBriefTone} from './alerts-core.mjs';
 const DATA='https://raw.githubusercontent.com/KelSalgos/OtterTransit/traffic-data/alerts.json';
 let feed=null,loading=false,failed=false;
 const $=id=>document.getElementById(id);
@@ -12,7 +12,9 @@ if(loading&&!feed)message='Chargement des infos TPF…';
 if(failed)message+=' Dernière actualisation impossible.';
 status.textContent=message+(feed?.observedAt&&Number.isFinite(Date.parse(feed.observedAt))?' · Collecte '+when(feed.observedAt):'');
 brief.textContent=trafficBrief(feed);
-brief.classList.toggle('traffic-active',state==='active'||planned.length>0);
+const tone=trafficBriefTone(feed);
+brief.classList.toggle('traffic-active',tone==='active');
+brief.classList.toggle('traffic-clear',tone==='clear');
 if(state==='active')for(const a of feed.alerts){const card=el('article','', 'traffic-card');card.append(el('strong',a.summary||'Perturbation en cours — TPF'),el('p',a.lines?.length?'Lignes explicitement citées : '+a.lines.join(', '):'Lignes non identifiées automatiquement.','meta'),el('p',periodLabel(a),'meta'),el('p','Consulte l’annonce officielle pour confirmer la période, les directions et les arrêts.','meta'));root.append(card)}
 root.append(el('h3','Travaux et manifestations · 48 prochaines heures'));if(['stale','unavailable'].includes(state)||!['available','partial'].includes(feed?.plannedStatus))root.append(el('p','Collecte des annonces planifiées non confirmée. Consulte le site TPF.','meta'));else if(feed.plannedStatus==='partial')root.append(el('p','Collecte partielle : certaines annonces restent à vérifier.','meta'));if(!planned.length&&feed?.plannedStatus==='available'&&!['stale','unavailable'].includes(state))root.append(el('p','Aucune annonce identifiée dans les prochaines 48 heures.','meta'));for(const a of planned){const card=el('article','','traffic-card');card.append(el('strong',a.summary||a.cause),el('p',a.summary?a.cause:'','meta'),el('p',a.lines?.length?'Lignes : '+a.lines.join(', '):'Lignes non identifiées','meta'),el('p',periodLabel(a),'meta'));if(a.timing==='daily')for(const w of a.windows.filter(w=>Date.parse(w.end)>Date.now()&&Date.parse(w.start)<=Date.now()+48*3600000))card.append(el('p',when(w.start)+' – '+when(w.end),'meta'));if(a.timing==='unconfirmed')card.append(el('p','Jours ou plages exactes à confirmer sur le site officiel. Pas d’association automatique.','meta'));root.append(card)}
 }

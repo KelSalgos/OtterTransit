@@ -139,7 +139,7 @@ const onlyBadge=funicularFixture.split('La ligne 2030 est concernée.')[0];
 assert.deepEqual(parseTpfText(onlyBadge,railAt).planned[0].lines,['2030']);
 console.log('TPF funicular and alternative routes regression OK');
 
-import {trafficBrief} from './alerts-core.mjs';
+import {trafficBrief,trafficBriefTone} from './alerts-core.mjs';
 const briefFeed={version:1,observedAt:railAt,status:'active',alerts:[{lines:['S21','6','2','S20']},{lines:['6']}],plannedStatus:'available',planned:[]};
 const briefNow=Date.parse(railAt);
 assert.equal(trafficBrief(briefFeed,briefNow),'⚠ Perturbations en cours sur les lignes 2, 6, S20 et S21 · Voir Trafic · 0 annonces planifiées sur 48 h');
@@ -147,8 +147,16 @@ assert.equal(trafficBrief({...briefFeed,alerts:[{lines:['6']}]},briefNow),'⚠ P
 assert.match(trafficBrief({...briefFeed,alerts:[{lines:['F','2030']}]},briefNow),/sur la ligne F ·/);
 assert.match(trafficBrief({...briefFeed,alerts:[{lines:[]}]},briefNow),/lignes non identifiées/);
 assert.match(trafficBrief({...briefFeed,alerts:[{lines:['6']},{lines:[]}]},briefNow),/autres lignes non identifiées/);
-assert.match(trafficBrief({...briefFeed,status:'clear',alerts:[]},briefNow),/^Aucune perturbation en cours annoncée/);
+assert.match(trafficBrief({...briefFeed,status:'clear',alerts:[]},briefNow),/^✓ Aucune perturbation en cours annoncée/);
 assert.match(trafficBrief(briefFeed,briefNow+31*60000),/données anciennes.*non confirmées/);
 assert.match(trafficBrief({...briefFeed,plannedStatus:'partial',planned:funicularData.planned},briefNow),/1 annonce planifiée sur 48 h \(collecte partielle\)/);
 assert.match(trafficBrief(null,briefNow),/état non confirmé/);
 console.log('TPF traffic brief regression OK');
+
+assert.equal(trafficBriefTone(briefFeed,briefNow),'active');
+assert.equal(trafficBriefTone({...briefFeed,status:'clear',alerts:[],plannedStatus:'partial',planned:funicularData.planned},briefNow),'clear');
+assert.equal(trafficBriefTone({...briefFeed,status:'clear',alerts:[],planned:[]},briefNow),'clear');
+assert.equal(trafficBriefTone(briefFeed,briefNow+31*60000),'neutral');
+assert.equal(trafficBriefTone({...briefFeed,status:'unknown'},briefNow),'neutral');
+assert.equal(trafficBriefTone(null,briefNow),'neutral');
+console.log('TPF banner colour regression OK');
