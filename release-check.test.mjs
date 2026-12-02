@@ -62,3 +62,28 @@ test('PWA manifest and every local module are included in the application shell'
  }
  assert.ok(assets.includes('source-fallback.mjs'));
 });
+
+test('board disclosures persist independently and tolerate old shells',async()=>{
+ const {initBoardPanels,filterSummary}=await import('./board-panels.mjs');
+ class Panel extends EventTarget{open=true;toggle(){this.open=!this.open;this.dispatchEvent(new Event('toggle'));}}
+ const ids=['boardSearchPanel','boardFavoritesPanel','boardFiltersPanel'];
+ const panels=Object.fromEntries(ids.map(id=>[id,new Panel()]));
+ const root={getElementById:id=>panels[id]};
+ const saved=new Map(),read=(key,fallback)=>saved.has(key)?saved.get(key):fallback,write=(key,v)=>saved.set(key,v);
+ initBoardPanels(root,read,write,false);
+ assert.deepEqual(ids.map(id=>panels[id].open),[true,false,false]);
+ panels.boardSearchPanel.toggle();panels.boardFiltersPanel.toggle();
+ assert.deepEqual(ids.map(id=>panels[id].open),[false,false,true]);
+ const next=Object.fromEntries(ids.map(id=>[id,new Panel()]));
+ initBoardPanels({getElementById:id=>next[id]},read,write,true);
+ assert.deepEqual(ids.map(id=>next[id].open),[false,false,true]);
+ initBoardPanels({getElementById:()=>null},read,write,true);
+ const fresh=Object.fromEntries(ids.map(id=>[id,new Panel()]));
+ initBoardPanels({getElementById:id=>fresh[id]},(key,fallback)=>fallback,write,true);
+ assert.deepEqual(ids.map(id=>fresh[id].open),[false,false,false]);
+ assert.deepEqual(filterSummary('bus',[{line:'2',direction:'Les Dailles'},{line:'6',direction:'Guintzet'}]),{text:'Bus · 2, 6',title:'Bus · 2 · 6 · 2 → Les Dailles · 6 → Guintzet'});
+ assert.equal(filterSummary('all',[]).text,'Tous · Toutes les lignes');
+ const html=readFileSync('index.html','utf8');
+ for(const id of ids)assert.match(html,new RegExp('<details id="'+id+'"[^>]*><summary>'));
+ assert.match(html,/<\/details><p id="status"[^>]*>[^<]*<\/p><div id="departures">/);
+});

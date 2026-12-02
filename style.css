@@ -22,3 +22,22 @@
 .favorite-drop{outline:2px dashed var(--cyan);outline-offset:2px;border-radius:10px}
 
 .maintenance-notice{background:#172c40;border:1px solid #315c80;border-radius:12px;padding:12px 14px;margin:0 0 10px;color:#c1d9ed;font-size:13px}.maintenance-notice strong{color:#8ccaff}.maintenance-notice p{margin:4px 0 0;line-height:1.5}
+
+/* Board-only disclosures; native summary provides keyboard/touch activation. */
+.board-tools{padding-top:8px;padding-bottom:8px}
+.board-fold{min-width:0}
+.board-tools .board-fold+.board-fold{border-top:1px solid var(--line)}
+.board-fold>summary{display:flex;align-items:center;gap:8px;min-height:44px;cursor:pointer;list-style:none;font-weight:700;color:var(--cyan);border-radius:8px}
+.board-fold>summary::-webkit-details-marker{display:none}
+.board-fold>summary::after{content:"";width:8px;height:8px;flex:none;border-right:2px solid var(--cyan);border-bottom:2px solid var(--cyan);transform:rotate(45deg);margin:0 4px 4px 6px}
+.board-fold[open]>summary::after{transform:rotate(225deg);margin-bottom:0;margin-top:4px}
+.board-fold>summary:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.board-fold>summary>span:first-child{flex:none}
+#boardFavoritesPanel>summary>span:first-child{font-size:11px;letter-spacing:1.5px}
+.fold-summary{min-width:0;flex:1;text-align:right;color:var(--muted);font-size:12px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.board-fold-content{padding:0 0 10px}
+.board-fold-content>p.meta:last-child{margin-bottom:0}
+.board-filter-fold{border:1px solid var(--line);border-radius:10px;padding:0 10px;margin-top:12px;background:#101b28}
+.board-filter-fold .filters{margin-top:4px}
+.board-fold-content .search input{min-width:0}
+@media(max-width:380px){.board-fold>summary{gap:5px}.fold-summary{font-size:11px}}
