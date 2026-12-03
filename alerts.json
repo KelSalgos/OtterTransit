@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "observedAt": "2026-12-03T03:15:47.721Z",
+  "observedAt": "2026-12-03T03:30:54.814Z",
   "status": "clear",
   "alerts": [],
   "coverage": "current-and-planned-48h",
@@ -292,6 +292,66 @@
         }
       ],
       "summary": "Arrêts non desservis : Fribourg, Neuveville/Court-Ch. | Neuveville/Motta | Bd Pérolles/gare",
+      "details": []
+    },
+    {
+      "id": "tpf-planned-8",
+      "lines": [
+        "2",
+        "6"
+      ],
+      "start": "2026-12-05T04:00:00.000Z",
+      "end": "2026-12-05T20:00:00.000Z",
+      "cause": "Manifestation",
+      "timing": "continuous",
+      "windows": [
+        {
+          "start": "2026-12-05T04:00:00.000Z",
+          "end": "2026-12-05T20:00:00.000Z"
+        }
+      ],
+      "summary": "Service de bus restreint sur les lignes 2 et 6",
+      "details": []
+    },
+    {
+      "id": "tpf-planned-32",
+      "lines": [
+        "1"
+      ],
+      "start": "2026-12-05T04:00:00.000Z",
+      "end": "2026-12-05T20:00:00.000Z",
+      "cause": "Manifestation",
+      "timing": "continuous",
+      "windows": [
+        {
+          "start": "2026-12-05T04:00:00.000Z",
+          "end": "2026-12-05T20:00:00.000Z"
+        }
+      ],
+      "summary": "Service de bus restreint sur la ligne 1",
+      "details": []
+    },
+    {
+      "id": "tpf-planned-11",
+      "lines": [
+        "123",
+        "124",
+        "127",
+        "181",
+        "182",
+        "N17"
+      ],
+      "start": "2026-12-05T04:00:00.000Z",
+      "end": "2026-12-05T20:00:00.000Z",
+      "cause": "Manifestation",
+      "timing": "continuous",
+      "windows": [
+        {
+          "start": "2026-12-05T04:00:00.000Z",
+          "end": "2026-12-05T20:00:00.000Z"
+        }
+      ],
+      "summary": "Arrêt Fribourg, Tilleul/Cathédrale non desservi",
       "details": []
     }
   ]
