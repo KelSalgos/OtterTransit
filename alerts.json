@@ -1,23 +1,8 @@
 {
   "version": 1,
-  "observedAt": "2026-12-03T10:31:09.941Z",
-  "status": "active",
-  "alerts": [
-    {
-      "id": "tpf-current-0",
-      "lines": [
-        "S20",
-        "S21"
-      ],
-      "title": "Perturbation signalée sur le réseau TPF",
-      "summary": "Service restreint entre Belfaux-Village et Givisiez",
-      "cause": "Dérangement technique à l'infrastructure",
-      "details": [],
-      "start": null,
-      "end": "2026-12-03T10:15:00.000Z",
-      "approximate": true
-    }
-  ],
+  "observedAt": "2026-12-03T10:45:49.920Z",
+  "status": "clear",
+  "alerts": [],
   "coverage": "current-and-planned-48h",
   "plannedStatus": "available",
   "planned": [
