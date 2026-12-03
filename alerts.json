@@ -1,8 +1,22 @@
 {
   "version": 1,
-  "observedAt": "2026-12-03T16:30:58.356Z",
-  "status": "clear",
-  "alerts": [],
+  "observedAt": "2026-12-03T16:45:49.912Z",
+  "status": "active",
+  "alerts": [
+    {
+      "id": "tpf-current-0",
+      "lines": [
+        "473"
+      ],
+      "title": "Perturbation signalée sur le réseau TPF",
+      "summary": "Service de bus restreint sur la ligne 473",
+      "cause": "Dérangement au véhicule",
+      "details": [],
+      "start": null,
+      "end": "2026-12-03T17:45:00.000Z",
+      "approximate": true
+    }
+  ],
   "coverage": "current-and-planned-48h",
   "plannedStatus": "available",
   "planned": [
