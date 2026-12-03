@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "observedAt": "2026-12-03T09:45:51.845Z",
+  "observedAt": "2026-12-03T10:01:12.391Z",
   "status": "active",
   "alerts": [
     {
@@ -14,7 +14,7 @@
       "cause": "Dérangement technique à l'infrastructure",
       "details": [],
       "start": null,
-      "end": "2026-12-03T09:55:00.000Z",
+      "end": "2026-12-03T10:15:00.000Z",
       "approximate": true
     }
   ],
