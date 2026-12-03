@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "observedAt": "2026-12-03T13:45:47.790Z",
+  "observedAt": "2026-12-03T14:01:17.822Z",
   "status": "clear",
   "alerts": [],
   "coverage": "current-and-planned-48h",
@@ -348,6 +348,25 @@
         }
       ],
       "summary": "Arrêt Fribourg, Tilleul/Cathédrale non desservi",
+      "details": []
+    },
+    {
+      "id": "tpf-planned-7",
+      "lines": [
+        "3",
+        "5"
+      ],
+      "start": "2026-12-05T14:30:00.000Z",
+      "end": "2026-12-05T17:30:00.000Z",
+      "cause": "Manifestation",
+      "timing": "continuous",
+      "windows": [
+        {
+          "start": "2026-12-05T14:30:00.000Z",
+          "end": "2026-12-05T17:30:00.000Z"
+        }
+      ],
+      "summary": "Service de bus restreint sur les lignes 3 et 5",
       "details": []
     }
   ]
