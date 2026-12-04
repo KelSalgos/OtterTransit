@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "observedAt": "2026-12-04T18:45:45.797Z",
+  "observedAt": "2026-12-04T19:01:08.597Z",
   "status": "clear",
   "alerts": [],
   "coverage": "current-and-planned-48h",
@@ -230,42 +230,6 @@
         "Trajet impossible entre Fiaugères, En Saubaz et Fiaugères, croisée",
         "Horaire modifié."
       ]
-    },
-    {
-      "id": "tpf-planned-35",
-      "lines": [
-        "8"
-      ],
-      "start": "2026-12-04T17:00:00.000Z",
-      "end": "2026-12-04T19:00:00.000Z",
-      "cause": "Manifestation",
-      "timing": "continuous",
-      "windows": [
-        {
-          "start": "2026-12-04T17:00:00.000Z",
-          "end": "2026-12-04T19:00:00.000Z"
-        }
-      ],
-      "summary": "Service restreint entre Givisiez, Mont Carmel et Corminboeuf, Montaubert",
-      "details": []
-    },
-    {
-      "id": "tpf-planned-11",
-      "lines": [
-        "4"
-      ],
-      "start": "2026-12-04T17:50:00.000Z",
-      "end": "2026-12-04T18:50:00.000Z",
-      "cause": "Manifestation",
-      "timing": "continuous",
-      "windows": [
-        {
-          "start": "2026-12-04T17:50:00.000Z",
-          "end": "2026-12-04T18:50:00.000Z"
-        }
-      ],
-      "summary": "Arrêts non desservis : Fribourg, Neuveville/Court-Ch. | Neuveville/Motta | Bd Pérolles/gare",
-      "details": []
     },
     {
       "id": "tpf-planned-25",
