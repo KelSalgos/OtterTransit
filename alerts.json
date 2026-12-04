@@ -1,37 +1,8 @@
 {
   "version": 1,
-  "observedAt": "2026-12-04T18:15:43.123Z",
-  "status": "active",
-  "alerts": [
-    {
-      "id": "tpf-current-0",
-      "lines": [
-        "RE2",
-        "RE3"
-      ],
-      "title": "Perturbation signalée sur le réseau TPF",
-      "summary": "Trafic ferroviaire restreint sur les lignes RE2 et RE3",
-      "cause": "Dérangement au véhicule",
-      "details": [],
-      "start": null,
-      "end": "2026-12-04T17:45:00.000Z",
-      "approximate": true
-    },
-    {
-      "id": "tpf-current-1",
-      "lines": [
-        "S20",
-        "S21"
-      ],
-      "title": "Perturbation signalée sur le réseau TPF",
-      "summary": "Trafic ferroviaire restreint sur les lignes S20 et S21",
-      "cause": "Dérangement au véhicule",
-      "details": [],
-      "start": null,
-      "end": "2026-12-04T17:45:00.000Z",
-      "approximate": true
-    }
-  ],
+  "observedAt": "2026-12-04T18:30:57.567Z",
+  "status": "clear",
+  "alerts": [],
   "coverage": "current-and-planned-48h",
   "plannedStatus": "available",
   "planned": [
