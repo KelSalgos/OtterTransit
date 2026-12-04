@@ -1,13 +1,13 @@
 {
   "version": 1,
-  "observedAt": "2026-12-04T04:15:41.813Z",
+  "observedAt": "2026-12-04T04:30:57.231Z",
   "status": "clear",
   "alerts": [],
   "coverage": "current-and-planned-48h",
   "plannedStatus": "available",
   "planned": [
     {
-      "id": "tpf-planned-28",
+      "id": "tpf-planned-26",
       "lines": [
         "336",
         "471",
@@ -29,7 +29,7 @@
       ]
     },
     {
-      "id": "tpf-planned-26",
+      "id": "tpf-planned-24",
       "lines": [
         "553"
       ],
@@ -47,7 +47,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-42",
+      "id": "tpf-planned-40",
       "lines": [
         "6"
       ],
@@ -65,7 +65,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-24",
+      "id": "tpf-planned-22",
       "lines": [
         "9"
       ],
@@ -83,7 +83,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-23",
+      "id": "tpf-planned-21",
       "lines": [
         "336"
       ],
@@ -103,7 +103,7 @@
       ]
     },
     {
-      "id": "tpf-planned-40",
+      "id": "tpf-planned-38",
       "lines": [
         "2030"
       ],
@@ -121,7 +121,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-39",
+      "id": "tpf-planned-37",
       "lines": [
         "9"
       ],
@@ -141,7 +141,7 @@
       ]
     },
     {
-      "id": "tpf-planned-20",
+      "id": "tpf-planned-18",
       "lines": [
         "RE2",
         "RE3"
@@ -155,7 +155,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-38",
+      "id": "tpf-planned-36",
       "lines": [
         "9"
       ],
@@ -173,7 +173,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-18",
+      "id": "tpf-planned-16",
       "lines": [
         "474"
       ],
@@ -189,29 +189,6 @@
       ],
       "summary": "Arrêt Moudon, Sorbiers non desservi",
       "details": []
-    },
-    {
-      "id": "tpf-planned-44",
-      "lines": [
-        "340",
-        "361",
-        "EV5",
-        "N13"
-      ],
-      "start": "2026-11-26T16:00:00.000Z",
-      "end": "2026-12-04T04:30:00.000Z",
-      "cause": "Travaux",
-      "timing": "daily",
-      "windows": [
-        {
-          "start": "2026-12-03T16:00:00.000Z",
-          "end": "2026-12-04T04:30:00.000Z"
-        }
-      ],
-      "summary": "Arrêt Grolley, gare déplacé",
-      "details": [
-        "Arrêt provisoire : Grolley, gare 100 mètres plus loin Rue du Ctre / Rte du Château"
-      ]
     },
     {
       "id": "tpf-planned-14",
@@ -255,7 +232,7 @@
       ]
     },
     {
-      "id": "tpf-planned-43",
+      "id": "tpf-planned-41",
       "lines": [
         "8"
       ],
@@ -273,7 +250,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-34",
+      "id": "tpf-planned-32",
       "lines": [
         "4"
       ],
@@ -310,7 +287,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-32",
+      "id": "tpf-planned-30",
       "lines": [
         "1"
       ],
