@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "observedAt": "2026-12-04T14:15:53.435Z",
+  "observedAt": "2026-12-04T14:31:08.766Z",
   "status": "clear",
   "alerts": [],
   "coverage": "current-and-planned-48h",
@@ -364,6 +364,29 @@
       ],
       "summary": "Arrêt Fribourg, cimetière non desservi",
       "details": []
+    },
+    {
+      "id": "tpf-planned-22",
+      "lines": [
+        "123",
+        "125",
+        "127",
+        "129"
+      ],
+      "start": "2026-12-06T15:00:00.000Z",
+      "end": "2026-12-06T20:00:00.000Z",
+      "cause": "Manifestation",
+      "timing": "continuous",
+      "windows": [
+        {
+          "start": "2026-12-06T15:00:00.000Z",
+          "end": "2026-12-06T20:00:00.000Z"
+        }
+      ],
+      "summary": "Arrêt Plaffeien, Dorf déplacé",
+      "details": [
+        "Arrêt provisoire : Plaffeien, Dorf 250 mètres plus loin"
+      ]
     }
   ]
 }
