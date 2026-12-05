@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "observedAt": "2026-12-05T02:15:40.494Z",
+  "observedAt": "2026-12-05T02:31:01.633Z",
   "status": "clear",
   "alerts": [],
   "coverage": "current-and-planned-48h",
@@ -47,7 +47,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-41",
+      "id": "tpf-planned-40",
       "lines": [
         "6"
       ],
@@ -103,7 +103,7 @@
       ]
     },
     {
-      "id": "tpf-planned-37",
+      "id": "tpf-planned-36",
       "lines": [
         "2030"
       ],
@@ -121,7 +121,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-36",
+      "id": "tpf-planned-35",
       "lines": [
         "9"
       ],
@@ -155,7 +155,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-35",
+      "id": "tpf-planned-34",
       "lines": [
         "9"
       ],
@@ -232,26 +232,6 @@
       ]
     },
     {
-      "id": "tpf-planned-14",
-      "lines": [
-        "N17"
-      ],
-      "start": "2026-12-05T01:30:00.000Z",
-      "end": "2026-12-05T02:30:00.000Z",
-      "cause": "Accident de personne",
-      "timing": "continuous",
-      "windows": [
-        {
-          "start": "2026-12-05T01:30:00.000Z",
-          "end": "2026-12-05T02:30:00.000Z"
-        }
-      ],
-      "summary": "Service de bus restreint sur la ligne N17",
-      "details": [
-        "Horaire modifié."
-      ]
-    },
-    {
       "id": "tpf-planned-11",
       "lines": [
         "2",
@@ -271,7 +251,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-34",
+      "id": "tpf-planned-33",
       "lines": [
         "1"
       ],
@@ -289,7 +269,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-44",
+      "id": "tpf-planned-42",
       "lines": [
         "123",
         "124",
@@ -331,7 +311,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-31",
+      "id": "tpf-planned-29",
       "lines": [
         "1",
         "N1"
