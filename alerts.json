@@ -1,13 +1,28 @@
 {
   "version": 1,
-  "observedAt": "2026-12-05T19:15:56.856Z",
-  "status": "clear",
-  "alerts": [],
+  "observedAt": "2026-12-05T19:31:06.597Z",
+  "status": "active",
+  "alerts": [
+    {
+      "id": "tpf-current-0",
+      "lines": [
+        "RE2",
+        "RE3"
+      ],
+      "title": "Perturbation signalée sur le réseau TPF",
+      "summary": "Service restreint entre Bulle et Broc-Chocolaterie",
+      "cause": "Dérangement au véhicule",
+      "details": [],
+      "start": null,
+      "end": "2026-12-05T20:00:00.000Z",
+      "approximate": true
+    }
+  ],
   "coverage": "current-and-planned-48h",
   "plannedStatus": "available",
   "planned": [
     {
-      "id": "tpf-planned-39",
+      "id": "tpf-planned-27",
       "lines": [
         "336",
         "471",
@@ -29,7 +44,7 @@
       ]
     },
     {
-      "id": "tpf-planned-35",
+      "id": "tpf-planned-25",
       "lines": [
         "553"
       ],
@@ -47,7 +62,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-34",
+      "id": "tpf-planned-41",
       "lines": [
         "6"
       ],
@@ -65,7 +80,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-12",
+      "id": "tpf-planned-23",
       "lines": [
         "9"
       ],
@@ -103,7 +118,7 @@
       ]
     },
     {
-      "id": "tpf-planned-21",
+      "id": "tpf-planned-37",
       "lines": [
         "9"
       ],
@@ -123,7 +138,7 @@
       ]
     },
     {
-      "id": "tpf-planned-43",
+      "id": "tpf-planned-20",
       "lines": [
         "RE2",
         "RE3"
@@ -137,7 +152,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-42",
+      "id": "tpf-planned-36",
       "lines": [
         "9"
       ],
@@ -155,7 +170,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-28",
+      "id": "tpf-planned-18",
       "lines": [
         "474"
       ],
@@ -173,7 +188,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-30",
+      "id": "tpf-planned-16",
       "lines": [
         "496"
       ],
@@ -193,7 +208,7 @@
       ]
     },
     {
-      "id": "tpf-planned-31",
+      "id": "tpf-planned-17",
       "lines": [
         "496"
       ],
@@ -214,25 +229,7 @@
       ]
     },
     {
-      "id": "tpf-planned-19",
-      "lines": [
-        "1"
-      ],
-      "start": "2026-12-05T04:00:00.000Z",
-      "end": "2026-12-05T20:00:00.000Z",
-      "cause": "Manifestation",
-      "timing": "continuous",
-      "windows": [
-        {
-          "start": "2026-12-05T04:00:00.000Z",
-          "end": "2026-12-05T20:00:00.000Z"
-        }
-      ],
-      "summary": "Service de bus restreint sur la ligne 1",
-      "details": []
-    },
-    {
-      "id": "tpf-planned-4",
+      "id": "tpf-planned-12",
       "lines": [
         "2",
         "6"
@@ -251,7 +248,25 @@
       "details": []
     },
     {
-      "id": "tpf-planned-38",
+      "id": "tpf-planned-35",
+      "lines": [
+        "1"
+      ],
+      "start": "2026-12-05T04:00:00.000Z",
+      "end": "2026-12-05T20:00:00.000Z",
+      "cause": "Manifestation",
+      "timing": "continuous",
+      "windows": [
+        {
+          "start": "2026-12-05T04:00:00.000Z",
+          "end": "2026-12-05T20:00:00.000Z"
+        }
+      ],
+      "summary": "Service de bus restreint sur la ligne 1",
+      "details": []
+    },
+    {
+      "id": "tpf-planned-43",
       "lines": [
         "123",
         "124",
@@ -274,7 +289,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-41",
+      "id": "tpf-planned-11",
       "lines": [
         "RE2"
       ],
@@ -292,7 +307,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-40",
+      "id": "tpf-planned-32",
       "lines": [
         "3",
         "5"
@@ -311,7 +326,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-37",
+      "id": "tpf-planned-31",
       "lines": [
         "1",
         "N1"
@@ -330,7 +345,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-18",
+      "id": "tpf-planned-7",
       "lines": [
         "123",
         "125",
