@@ -1,13 +1,13 @@
 {
   "version": 1,
-  "observedAt": "2026-12-05T05:45:44.628Z",
+  "observedAt": "2026-12-05T06:01:13.254Z",
   "status": "clear",
   "alerts": [],
   "coverage": "current-and-planned-48h",
   "plannedStatus": "available",
   "planned": [
     {
-      "id": "tpf-planned-41",
+      "id": "tpf-planned-39",
       "lines": [
         "336",
         "471",
@@ -29,7 +29,7 @@
       ]
     },
     {
-      "id": "tpf-planned-37",
+      "id": "tpf-planned-35",
       "lines": [
         "553"
       ],
@@ -47,7 +47,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-36",
+      "id": "tpf-planned-34",
       "lines": [
         "6"
       ],
@@ -83,7 +83,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-24",
+      "id": "tpf-planned-22",
       "lines": [
         "336"
       ],
@@ -103,25 +103,7 @@
       ]
     },
     {
-      "id": "tpf-planned-23",
-      "lines": [
-        "2030"
-      ],
-      "start": "2026-08-27T05:00:00.000Z",
-      "end": "2026-12-05T06:00:00.000Z",
-      "cause": "Travaux",
-      "timing": "continuous",
-      "windows": [
-        {
-          "start": "2026-08-27T05:00:00.000Z",
-          "end": "2026-12-05T06:00:00.000Z"
-        }
-      ],
-      "summary": "Interruption du funiculaire entre Fribourg-St-Pierre et Fribourg-Neuveville/Motta",
-      "details": []
-    },
-    {
-      "id": "tpf-planned-13",
+      "id": "tpf-planned-21",
       "lines": [
         "9"
       ],
@@ -141,7 +123,7 @@
       ]
     },
     {
-      "id": "tpf-planned-45",
+      "id": "tpf-planned-43",
       "lines": [
         "RE2",
         "RE3"
@@ -155,7 +137,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-44",
+      "id": "tpf-planned-42",
       "lines": [
         "9"
       ],
@@ -173,7 +155,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-30",
+      "id": "tpf-planned-28",
       "lines": [
         "474"
       ],
@@ -191,7 +173,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-32",
+      "id": "tpf-planned-30",
       "lines": [
         "496"
       ],
@@ -211,7 +193,7 @@
       ]
     },
     {
-      "id": "tpf-planned-33",
+      "id": "tpf-planned-31",
       "lines": [
         "496"
       ],
@@ -232,7 +214,7 @@
       ]
     },
     {
-      "id": "tpf-planned-21",
+      "id": "tpf-planned-19",
       "lines": [
         "1"
       ],
@@ -269,7 +251,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-40",
+      "id": "tpf-planned-38",
       "lines": [
         "123",
         "124",
@@ -292,7 +274,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-43",
+      "id": "tpf-planned-41",
       "lines": [
         "RE2"
       ],
@@ -310,7 +292,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-42",
+      "id": "tpf-planned-40",
       "lines": [
         "3",
         "5"
@@ -329,7 +311,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-39",
+      "id": "tpf-planned-37",
       "lines": [
         "1",
         "N1"
@@ -348,7 +330,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-20",
+      "id": "tpf-planned-18",
       "lines": [
         "123",
         "125",
