@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "observedAt": "2026-12-05T17:01:17.375Z",
+  "observedAt": "2026-12-05T17:13:33.222Z",
   "status": "active",
   "alerts": [
     {
@@ -14,12 +14,12 @@
       "cause": "Dérangement au véhicule",
       "details": [],
       "start": null,
-      "end": "2026-12-05T16:35:00.000Z",
-      "approximate": true
+      "end": null,
+      "approximate": false
     }
   ],
   "coverage": "current-and-planned-48h",
-  "plannedStatus": "partial",
+  "plannedStatus": "available",
   "planned": [
     {
       "id": "tpf-planned-27",
@@ -62,7 +62,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-24",
+      "id": "tpf-planned-41",
       "lines": [
         "6"
       ],
@@ -118,7 +118,7 @@
       ]
     },
     {
-      "id": "tpf-planned-21",
+      "id": "tpf-planned-37",
       "lines": [
         "9"
       ],
@@ -152,7 +152,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-19",
+      "id": "tpf-planned-36",
       "lines": [
         "9"
       ],
@@ -248,7 +248,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-13",
+      "id": "tpf-planned-35",
       "lines": [
         "1"
       ],
@@ -266,7 +266,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-15",
+      "id": "tpf-planned-43",
       "lines": [
         "123",
         "124",
@@ -307,7 +307,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-10",
+      "id": "tpf-planned-32",
       "lines": [
         "3",
         "5"
@@ -326,7 +326,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-9",
+      "id": "tpf-planned-31",
       "lines": [
         "1",
         "N1"
