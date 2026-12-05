@@ -1,13 +1,13 @@
 {
   "version": 1,
-  "observedAt": "2026-12-05T20:15:52.662Z",
+  "observedAt": "2026-12-05T20:31:01.374Z",
   "status": "clear",
   "alerts": [],
   "coverage": "current-and-planned-48h",
   "plannedStatus": "available",
   "planned": [
     {
-      "id": "tpf-planned-39",
+      "id": "tpf-planned-31",
       "lines": [
         "336",
         "471",
@@ -29,7 +29,7 @@
       ]
     },
     {
-      "id": "tpf-planned-35",
+      "id": "tpf-planned-28",
       "lines": [
         "553"
       ],
@@ -47,7 +47,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-34",
+      "id": "tpf-planned-27",
       "lines": [
         "6"
       ],
@@ -65,7 +65,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-12",
+      "id": "tpf-planned-7",
       "lines": [
         "9"
       ],
@@ -83,7 +83,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-22",
+      "id": "tpf-planned-15",
       "lines": [
         "336"
       ],
@@ -103,7 +103,7 @@
       ]
     },
     {
-      "id": "tpf-planned-21",
+      "id": "tpf-planned-14",
       "lines": [
         "9"
       ],
@@ -123,7 +123,7 @@
       ]
     },
     {
-      "id": "tpf-planned-43",
+      "id": "tpf-planned-35",
       "lines": [
         "RE2",
         "RE3"
@@ -137,7 +137,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-42",
+      "id": "tpf-planned-34",
       "lines": [
         "9"
       ],
@@ -155,7 +155,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-28",
+      "id": "tpf-planned-21",
       "lines": [
         "474"
       ],
@@ -173,7 +173,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-30",
+      "id": "tpf-planned-23",
       "lines": [
         "496"
       ],
@@ -193,7 +193,7 @@
       ]
     },
     {
-      "id": "tpf-planned-31",
+      "id": "tpf-planned-24",
       "lines": [
         "496"
       ],
@@ -214,7 +214,7 @@
       ]
     },
     {
-      "id": "tpf-planned-41",
+      "id": "tpf-planned-33",
       "lines": [
         "RE2"
       ],
@@ -232,26 +232,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-40",
-      "lines": [
-        "3",
-        "5"
-      ],
-      "start": "2026-12-05T14:30:00.000Z",
-      "end": "2026-12-05T20:30:00.000Z",
-      "cause": "Manifestation",
-      "timing": "continuous",
-      "windows": [
-        {
-          "start": "2026-12-05T14:30:00.000Z",
-          "end": "2026-12-05T20:30:00.000Z"
-        }
-      ],
-      "summary": "Service de bus restreint sur les lignes 3 et 5",
-      "details": []
-    },
-    {
-      "id": "tpf-planned-37",
+      "id": "tpf-planned-32",
       "lines": [
         "1",
         "N1"
@@ -270,7 +251,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-18",
+      "id": "tpf-planned-13",
       "lines": [
         "123",
         "125",
