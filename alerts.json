@@ -1,23 +1,8 @@
 {
   "version": 1,
-  "observedAt": "2026-12-05T19:45:43.940Z",
-  "status": "active",
-  "alerts": [
-    {
-      "id": "tpf-current-0",
-      "lines": [
-        "RE2",
-        "RE3"
-      ],
-      "title": "Perturbation signalée sur le réseau TPF",
-      "summary": "Service restreint entre Bulle et Broc-Chocolaterie",
-      "cause": "Dérangement au véhicule",
-      "details": [],
-      "start": null,
-      "end": "2026-12-05T20:00:00.000Z",
-      "approximate": true
-    }
-  ],
+  "observedAt": "2026-12-05T20:01:08.600Z",
+  "status": "clear",
+  "alerts": [],
   "coverage": "current-and-planned-48h",
   "plannedStatus": "available",
   "planned": [
@@ -227,66 +212,6 @@
         "Trajet impossible entre Fiaugères, En Saubaz et Fiaugères, croisée",
         "Horaire modifié."
       ]
-    },
-    {
-      "id": "tpf-planned-12",
-      "lines": [
-        "2",
-        "6"
-      ],
-      "start": "2026-12-05T04:00:00.000Z",
-      "end": "2026-12-05T20:00:00.000Z",
-      "cause": "Manifestation",
-      "timing": "continuous",
-      "windows": [
-        {
-          "start": "2026-12-05T04:00:00.000Z",
-          "end": "2026-12-05T20:00:00.000Z"
-        }
-      ],
-      "summary": "Service de bus restreint sur les lignes 2 et 6",
-      "details": []
-    },
-    {
-      "id": "tpf-planned-35",
-      "lines": [
-        "1"
-      ],
-      "start": "2026-12-05T04:00:00.000Z",
-      "end": "2026-12-05T20:00:00.000Z",
-      "cause": "Manifestation",
-      "timing": "continuous",
-      "windows": [
-        {
-          "start": "2026-12-05T04:00:00.000Z",
-          "end": "2026-12-05T20:00:00.000Z"
-        }
-      ],
-      "summary": "Service de bus restreint sur la ligne 1",
-      "details": []
-    },
-    {
-      "id": "tpf-planned-43",
-      "lines": [
-        "123",
-        "124",
-        "127",
-        "181",
-        "182",
-        "N17"
-      ],
-      "start": "2026-12-05T04:00:00.000Z",
-      "end": "2026-12-05T20:00:00.000Z",
-      "cause": "Manifestation",
-      "timing": "continuous",
-      "windows": [
-        {
-          "start": "2026-12-05T04:00:00.000Z",
-          "end": "2026-12-05T20:00:00.000Z"
-        }
-      ],
-      "summary": "Arrêt Fribourg, Tilleul/Cathédrale non desservi",
-      "details": []
     },
     {
       "id": "tpf-planned-11",
