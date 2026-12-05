@@ -1,13 +1,13 @@
 {
   "version": 1,
-  "observedAt": "2026-12-05T02:45:49.934Z",
+  "observedAt": "2026-12-05T03:01:19.071Z",
   "status": "clear",
   "alerts": [],
   "coverage": "current-and-planned-48h",
   "plannedStatus": "available",
   "planned": [
     {
-      "id": "tpf-planned-27",
+      "id": "tpf-planned-41",
       "lines": [
         "336",
         "471",
@@ -29,7 +29,7 @@
       ]
     },
     {
-      "id": "tpf-planned-25",
+      "id": "tpf-planned-37",
       "lines": [
         "553"
       ],
@@ -47,7 +47,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-40",
+      "id": "tpf-planned-36",
       "lines": [
         "6"
       ],
@@ -65,7 +65,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-23",
+      "id": "tpf-planned-12",
       "lines": [
         "9"
       ],
@@ -83,7 +83,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-22",
+      "id": "tpf-planned-24",
       "lines": [
         "336"
       ],
@@ -103,7 +103,7 @@
       ]
     },
     {
-      "id": "tpf-planned-36",
+      "id": "tpf-planned-23",
       "lines": [
         "2030"
       ],
@@ -121,7 +121,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-35",
+      "id": "tpf-planned-13",
       "lines": [
         "9"
       ],
@@ -141,7 +141,7 @@
       ]
     },
     {
-      "id": "tpf-planned-19",
+      "id": "tpf-planned-43",
       "lines": [
         "RE2",
         "RE3"
@@ -155,7 +155,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-34",
+      "id": "tpf-planned-42",
       "lines": [
         "9"
       ],
@@ -173,7 +173,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-17",
+      "id": "tpf-planned-30",
       "lines": [
         "474"
       ],
@@ -191,7 +191,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-15",
+      "id": "tpf-planned-32",
       "lines": [
         "496"
       ],
@@ -211,7 +211,7 @@
       ]
     },
     {
-      "id": "tpf-planned-16",
+      "id": "tpf-planned-33",
       "lines": [
         "496"
       ],
@@ -232,7 +232,25 @@
       ]
     },
     {
-      "id": "tpf-planned-11",
+      "id": "tpf-planned-21",
+      "lines": [
+        "1"
+      ],
+      "start": "2026-12-05T04:00:00.000Z",
+      "end": "2026-12-05T20:00:00.000Z",
+      "cause": "Manifestation",
+      "timing": "continuous",
+      "windows": [
+        {
+          "start": "2026-12-05T04:00:00.000Z",
+          "end": "2026-12-05T20:00:00.000Z"
+        }
+      ],
+      "summary": "Service de bus restreint sur la ligne 1",
+      "details": []
+    },
+    {
+      "id": "tpf-planned-4",
       "lines": [
         "2",
         "6"
@@ -251,25 +269,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-33",
-      "lines": [
-        "1"
-      ],
-      "start": "2026-12-05T04:00:00.000Z",
-      "end": "2026-12-05T20:00:00.000Z",
-      "cause": "Manifestation",
-      "timing": "continuous",
-      "windows": [
-        {
-          "start": "2026-12-05T04:00:00.000Z",
-          "end": "2026-12-05T20:00:00.000Z"
-        }
-      ],
-      "summary": "Service de bus restreint sur la ligne 1",
-      "details": []
-    },
-    {
-      "id": "tpf-planned-42",
+      "id": "tpf-planned-40",
       "lines": [
         "123",
         "124",
@@ -292,7 +292,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-10",
+      "id": "tpf-planned-6",
       "lines": [
         "3",
         "5"
@@ -311,7 +311,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-29",
+      "id": "tpf-planned-39",
       "lines": [
         "1",
         "N1"
@@ -330,7 +330,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-7",
+      "id": "tpf-planned-20",
       "lines": [
         "123",
         "125",
