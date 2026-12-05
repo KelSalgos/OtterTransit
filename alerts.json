@@ -1,13 +1,13 @@
 {
   "version": 1,
-  "observedAt": "2026-12-05T01:15:50.269Z",
+  "observedAt": "2026-12-05T01:30:56.730Z",
   "status": "clear",
   "alerts": [],
   "coverage": "current-and-planned-48h",
-  "plannedStatus": "available",
+  "plannedStatus": "partial",
   "planned": [
     {
-      "id": "tpf-planned-27",
+      "id": "tpf-planned-30",
       "lines": [
         "336",
         "471",
@@ -29,7 +29,7 @@
       ]
     },
     {
-      "id": "tpf-planned-25",
+      "id": "tpf-planned-28",
       "lines": [
         "553"
       ],
@@ -65,7 +65,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-23",
+      "id": "tpf-planned-26",
       "lines": [
         "9"
       ],
@@ -83,7 +83,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-22",
+      "id": "tpf-planned-25",
       "lines": [
         "336"
       ],
@@ -141,7 +141,7 @@
       ]
     },
     {
-      "id": "tpf-planned-19",
+      "id": "tpf-planned-22",
       "lines": [
         "RE2",
         "RE3"
@@ -173,7 +173,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-17",
+      "id": "tpf-planned-20",
       "lines": [
         "474"
       ],
@@ -191,7 +191,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-15",
+      "id": "tpf-planned-18",
       "lines": [
         "496"
       ],
@@ -211,7 +211,7 @@
       ]
     },
     {
-      "id": "tpf-planned-16",
+      "id": "tpf-planned-19",
       "lines": [
         "496"
       ],
@@ -232,25 +232,6 @@
       ]
     },
     {
-      "id": "tpf-planned-11",
-      "lines": [
-        "2",
-        "6"
-      ],
-      "start": "2026-12-05T04:00:00.000Z",
-      "end": "2026-12-05T20:00:00.000Z",
-      "cause": "Manifestation",
-      "timing": "continuous",
-      "windows": [
-        {
-          "start": "2026-12-05T04:00:00.000Z",
-          "end": "2026-12-05T20:00:00.000Z"
-        }
-      ],
-      "summary": "Service de bus restreint sur les lignes 2 et 6",
-      "details": []
-    },
-    {
       "id": "tpf-planned-33",
       "lines": [
         "1"
@@ -266,6 +247,25 @@
         }
       ],
       "summary": "Service de bus restreint sur la ligne 1",
+      "details": []
+    },
+    {
+      "id": "tpf-planned-14",
+      "lines": [
+        "2",
+        "6"
+      ],
+      "start": "2026-12-05T04:00:00.000Z",
+      "end": "2026-12-05T20:00:00.000Z",
+      "cause": "Manifestation",
+      "timing": "continuous",
+      "windows": [
+        {
+          "start": "2026-12-05T04:00:00.000Z",
+          "end": "2026-12-05T20:00:00.000Z"
+        }
+      ],
+      "summary": "Service de bus restreint sur les lignes 2 et 6",
       "details": []
     },
     {
@@ -292,7 +292,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-10",
+      "id": "tpf-planned-13",
       "lines": [
         "3",
         "5"
@@ -311,7 +311,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-29",
+      "id": "tpf-planned-12",
       "lines": [
         "1",
         "N1"
@@ -330,7 +330,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-7",
+      "id": "tpf-planned-10",
       "lines": [
         "123",
         "125",
