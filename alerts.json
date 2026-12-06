@@ -1,13 +1,13 @@
 {
   "version": 1,
-  "observedAt": "2026-12-06T19:45:40.402Z",
+  "observedAt": "2026-12-06T20:01:05.944Z",
   "status": "clear",
   "alerts": [],
   "coverage": "current-and-planned-48h",
   "plannedStatus": "available",
   "planned": [
     {
-      "id": "tpf-planned-29",
+      "id": "tpf-planned-19",
       "lines": [
         "336",
         "471",
@@ -29,7 +29,7 @@
       ]
     },
     {
-      "id": "tpf-planned-27",
+      "id": "tpf-planned-17",
       "lines": [
         "553"
       ],
@@ -47,7 +47,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-26",
+      "id": "tpf-planned-29",
       "lines": [
         "6"
       ],
@@ -65,7 +65,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-6",
+      "id": "tpf-planned-15",
       "lines": [
         "9"
       ],
@@ -103,7 +103,7 @@
       ]
     },
     {
-      "id": "tpf-planned-13",
+      "id": "tpf-planned-25",
       "lines": [
         "9"
       ],
@@ -123,7 +123,7 @@
       ]
     },
     {
-      "id": "tpf-planned-31",
+      "id": "tpf-planned-12",
       "lines": [
         "RE2",
         "RE3"
@@ -137,7 +137,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-30",
+      "id": "tpf-planned-24",
       "lines": [
         "9"
       ],
@@ -155,7 +155,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-20",
+      "id": "tpf-planned-10",
       "lines": [
         "474"
       ],
@@ -173,7 +173,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-22",
+      "id": "tpf-planned-8",
       "lines": [
         "496"
       ],
@@ -193,7 +193,7 @@
       ]
     },
     {
-      "id": "tpf-planned-23",
+      "id": "tpf-planned-9",
       "lines": [
         "496"
       ],
@@ -211,29 +211,6 @@
       "details": [
         "Trajet impossible entre Fiaugères, En Saubaz et Fiaugères, croisée",
         "Horaire modifié."
-      ]
-    },
-    {
-      "id": "tpf-planned-21",
-      "lines": [
-        "123",
-        "125",
-        "127",
-        "129"
-      ],
-      "start": "2026-12-06T15:00:00.000Z",
-      "end": "2026-12-06T20:00:00.000Z",
-      "cause": "Manifestation",
-      "timing": "continuous",
-      "windows": [
-        {
-          "start": "2026-12-06T15:00:00.000Z",
-          "end": "2026-12-06T20:00:00.000Z"
-        }
-      ],
-      "summary": "Arrêt Plaffeien, Dorf déplacé",
-      "details": [
-        "Arrêt provisoire : Plaffeien, Dorf 250 mètres plus loin"
       ]
     }
   ]
