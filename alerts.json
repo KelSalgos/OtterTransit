@@ -1,13 +1,28 @@
 {
   "version": 1,
-  "observedAt": "2026-12-06T08:01:13.018Z",
-  "status": "clear",
-  "alerts": [],
+  "observedAt": "2026-12-06T08:15:43.862Z",
+  "status": "active",
+  "alerts": [
+    {
+      "id": "tpf-current-0",
+      "lines": [
+        "RE2",
+        "RE3"
+      ],
+      "title": "Perturbation signalée sur le réseau TPF",
+      "summary": "Service restreint entre Bulle et Broc-Chocolaterie",
+      "cause": "Dérangement au véhicule",
+      "details": [],
+      "start": null,
+      "end": "2026-12-06T09:15:00.000Z",
+      "approximate": true
+    }
+  ],
   "coverage": "current-and-planned-48h",
   "plannedStatus": "available",
   "planned": [
     {
-      "id": "tpf-planned-31",
+      "id": "tpf-planned-22",
       "lines": [
         "336",
         "471",
@@ -29,7 +44,7 @@
       ]
     },
     {
-      "id": "tpf-planned-28",
+      "id": "tpf-planned-20",
       "lines": [
         "553"
       ],
@@ -47,7 +62,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-27",
+      "id": "tpf-planned-32",
       "lines": [
         "6"
       ],
@@ -65,7 +80,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-7",
+      "id": "tpf-planned-18",
       "lines": [
         "9"
       ],
@@ -83,7 +98,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-15",
+      "id": "tpf-planned-17",
       "lines": [
         "336"
       ],
@@ -103,7 +118,7 @@
       ]
     },
     {
-      "id": "tpf-planned-14",
+      "id": "tpf-planned-29",
       "lines": [
         "9"
       ],
@@ -123,7 +138,7 @@
       ]
     },
     {
-      "id": "tpf-planned-35",
+      "id": "tpf-planned-15",
       "lines": [
         "RE2",
         "RE3"
@@ -137,7 +152,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-34",
+      "id": "tpf-planned-28",
       "lines": [
         "9"
       ],
@@ -155,7 +170,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-21",
+      "id": "tpf-planned-13",
       "lines": [
         "474"
       ],
@@ -173,7 +188,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-23",
+      "id": "tpf-planned-11",
       "lines": [
         "496"
       ],
@@ -193,7 +208,7 @@
       ]
     },
     {
-      "id": "tpf-planned-24",
+      "id": "tpf-planned-12",
       "lines": [
         "496"
       ],
@@ -214,7 +229,7 @@
       ]
     },
     {
-      "id": "tpf-planned-33",
+      "id": "tpf-planned-10",
       "lines": [
         "RE2"
       ],
@@ -232,7 +247,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-32",
+      "id": "tpf-planned-35",
       "lines": [
         "1",
         "N1"
@@ -251,7 +266,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-13",
+      "id": "tpf-planned-7",
       "lines": [
         "123",
         "125",
