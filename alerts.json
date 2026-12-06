@@ -1,13 +1,13 @@
 {
   "version": 1,
-  "observedAt": "2026-12-06T16:45:49.742Z",
+  "observedAt": "2026-12-06T17:01:20.406Z",
   "status": "clear",
   "alerts": [],
   "coverage": "current-and-planned-48h",
   "plannedStatus": "available",
   "planned": [
     {
-      "id": "tpf-planned-23",
+      "id": "tpf-planned-33",
       "lines": [
         "336",
         "471",
@@ -29,7 +29,7 @@
       ]
     },
     {
-      "id": "tpf-planned-21",
+      "id": "tpf-planned-30",
       "lines": [
         "553"
       ],
@@ -47,7 +47,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-33",
+      "id": "tpf-planned-29",
       "lines": [
         "6"
       ],
@@ -65,7 +65,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-19",
+      "id": "tpf-planned-7",
       "lines": [
         "9"
       ],
@@ -83,7 +83,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-18",
+      "id": "tpf-planned-17",
       "lines": [
         "336"
       ],
@@ -103,7 +103,7 @@
       ]
     },
     {
-      "id": "tpf-planned-29",
+      "id": "tpf-planned-16",
       "lines": [
         "9"
       ],
@@ -123,7 +123,7 @@
       ]
     },
     {
-      "id": "tpf-planned-16",
+      "id": "tpf-planned-37",
       "lines": [
         "RE2",
         "RE3"
@@ -137,7 +137,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-28",
+      "id": "tpf-planned-36",
       "lines": [
         "9"
       ],
@@ -155,7 +155,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-14",
+      "id": "tpf-planned-23",
       "lines": [
         "474"
       ],
@@ -173,7 +173,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-12",
+      "id": "tpf-planned-25",
       "lines": [
         "496"
       ],
@@ -193,7 +193,7 @@
       ]
     },
     {
-      "id": "tpf-planned-13",
+      "id": "tpf-planned-26",
       "lines": [
         "496"
       ],
@@ -214,7 +214,7 @@
       ]
     },
     {
-      "id": "tpf-planned-11",
+      "id": "tpf-planned-35",
       "lines": [
         "RE2"
       ],
@@ -232,44 +232,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-36",
-      "lines": [
-        "267"
-      ],
-      "start": "2026-12-06T12:00:00.000Z",
-      "end": "2026-12-06T17:00:00.000Z",
-      "cause": "Mauvaises conditions climatiques",
-      "timing": "continuous",
-      "windows": [
-        {
-          "start": "2026-12-06T12:00:00.000Z",
-          "end": "2026-12-06T17:00:00.000Z"
-        }
-      ],
-      "summary": "Interruption · ligne 267 entre Charmey (Gruyère),La Fulateyre et Charmey (Gruyère), Le Chêne",
-      "details": []
-    },
-    {
-      "id": "tpf-planned-27",
-      "lines": [
-        "1",
-        "N1"
-      ],
-      "start": "2026-12-06T12:45:00.000Z",
-      "end": "2026-12-06T17:00:00.000Z",
-      "cause": "Manifestation",
-      "timing": "continuous",
-      "windows": [
-        {
-          "start": "2026-12-06T12:45:00.000Z",
-          "end": "2026-12-06T17:00:00.000Z"
-        }
-      ],
-      "summary": "Arrêt Fribourg, cimetière non desservi",
-      "details": []
-    },
-    {
-      "id": "tpf-planned-7",
+      "id": "tpf-planned-13",
       "lines": [
         "123",
         "125",
