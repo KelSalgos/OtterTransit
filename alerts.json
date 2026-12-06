@@ -1,8 +1,23 @@
 {
   "version": 1,
-  "observedAt": "2026-12-06T18:30:55.148Z",
-  "status": "clear",
-  "alerts": [],
+  "observedAt": "2026-12-06T18:45:48.975Z",
+  "status": "active",
+  "alerts": [
+    {
+      "id": "tpf-current-0",
+      "lines": [
+        "RE2",
+        "RE3"
+      ],
+      "title": "Perturbation signalée sur le réseau TPF",
+      "summary": "Service restreint entre Broc-Chocolaterie et Bulle",
+      "cause": "Dérangement au véhicule",
+      "details": [],
+      "start": null,
+      "end": "2026-12-06T19:10:00.000Z",
+      "approximate": true
+    }
+  ],
   "coverage": "current-and-planned-48h",
   "plannedStatus": "available",
   "planned": [
