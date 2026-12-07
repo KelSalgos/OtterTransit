@@ -1,16 +1,15 @@
 {
   "version": 1,
-  "observedAt": "2026-12-07T16:15:54.174Z",
+  "observedAt": "2026-12-07T16:31:02.631Z",
   "status": "active",
   "alerts": [
     {
       "id": "tpf-current-0",
       "lines": [
-        "1",
-        "9"
+        "1"
       ],
       "title": "Perturbation signalée sur le réseau TPF",
-      "summary": "Service de bus restreint sur les lignes 1 et 9",
+      "summary": "Service de bus restreint sur la ligne 1",
       "cause": "Un trafic routier important",
       "details": [],
       "start": null,
@@ -28,7 +27,7 @@
       "cause": "Personnes aux abords des voies",
       "details": [],
       "start": null,
-      "end": "2026-12-07T16:30:00.000Z",
+      "end": "2026-12-07T16:45:00.000Z",
       "approximate": true
     }
   ],
@@ -112,7 +111,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-27",
+      "id": "tpf-planned-16",
       "lines": [
         "336"
       ],
@@ -132,7 +131,7 @@
       ]
     },
     {
-      "id": "tpf-planned-15",
+      "id": "tpf-planned-24",
       "lines": [
         "9"
       ],
@@ -152,7 +151,7 @@
       ]
     },
     {
-      "id": "tpf-planned-32",
+      "id": "tpf-planned-14",
       "lines": [
         "RE2",
         "RE3"
@@ -166,7 +165,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-13",
+      "id": "tpf-planned-23",
       "lines": [
         "9"
       ],
@@ -184,7 +183,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-31",
+      "id": "tpf-planned-12",
       "lines": [
         "474"
       ],
@@ -261,27 +260,9 @@
       "details": []
     },
     {
-      "id": "tpf-planned-24",
-      "lines": [
-        "6"
-      ],
-      "start": "2026-12-09T06:30:00.000Z",
-      "end": "2026-12-09T16:00:00.000Z",
-      "cause": "Travaux",
-      "timing": "continuous",
-      "windows": [
-        {
-          "start": "2026-12-09T06:30:00.000Z",
-          "end": "2026-12-09T16:00:00.000Z"
-        }
-      ],
-      "summary": "Arrêt Bulle, Pré-Vert déplacé · direction Morlon, Eglise",
-      "details": []
-    },
-    {
       "id": "tpf-planned-26",
       "lines": [
-        "336"
+        "9"
       ],
       "start": "2026-12-09T06:30:00.000Z",
       "end": "2026-12-09T16:00:00.000Z",
