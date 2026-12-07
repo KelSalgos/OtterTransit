@@ -1,8 +1,37 @@
 {
   "version": 1,
-  "observedAt": "2026-12-07T15:45:41.993Z",
-  "status": "clear",
-  "alerts": [],
+  "observedAt": "2026-12-07T16:01:09.973Z",
+  "status": "active",
+  "alerts": [
+    {
+      "id": "tpf-current-0",
+      "lines": [
+        "1",
+        "9"
+      ],
+      "title": "Perturbation signalée sur le réseau TPF",
+      "summary": "Service de bus restreint sur les lignes 1 et 9",
+      "cause": "Un trafic routier important",
+      "details": [],
+      "start": null,
+      "end": "2026-12-07T17:00:00.000Z",
+      "approximate": true
+    },
+    {
+      "id": "tpf-current-1",
+      "lines": [
+        "S50",
+        "S51"
+      ],
+      "title": "Perturbation signalée sur le réseau TPF",
+      "summary": null,
+      "cause": "Personnes aux abords des voies",
+      "details": [],
+      "start": null,
+      "end": "2026-12-07T16:30:00.000Z",
+      "approximate": true
+    }
+  ],
   "coverage": "current-and-planned-48h",
   "plannedStatus": "available",
   "planned": [
@@ -47,7 +76,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-33",
+      "id": "tpf-planned-28",
       "lines": [
         "6"
       ],
@@ -83,7 +112,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-16",
+      "id": "tpf-planned-27",
       "lines": [
         "336"
       ],
@@ -103,7 +132,7 @@
       ]
     },
     {
-      "id": "tpf-planned-28",
+      "id": "tpf-planned-15",
       "lines": [
         "9"
       ],
@@ -123,7 +152,7 @@
       ]
     },
     {
-      "id": "tpf-planned-14",
+      "id": "tpf-planned-32",
       "lines": [
         "RE2",
         "RE3"
@@ -137,7 +166,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-27",
+      "id": "tpf-planned-13",
       "lines": [
         "9"
       ],
@@ -155,7 +184,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-12",
+      "id": "tpf-planned-31",
       "lines": [
         "474"
       ],
@@ -232,9 +261,9 @@
       "details": []
     },
     {
-      "id": "tpf-planned-30",
+      "id": "tpf-planned-24",
       "lines": [
-        "9"
+        "6"
       ],
       "start": "2026-12-09T06:30:00.000Z",
       "end": "2026-12-09T16:00:00.000Z",
@@ -250,7 +279,25 @@
       "details": []
     },
     {
-      "id": "tpf-planned-34",
+      "id": "tpf-planned-26",
+      "lines": [
+        "336"
+      ],
+      "start": "2026-12-09T06:30:00.000Z",
+      "end": "2026-12-09T16:00:00.000Z",
+      "cause": "Travaux",
+      "timing": "continuous",
+      "windows": [
+        {
+          "start": "2026-12-09T06:30:00.000Z",
+          "end": "2026-12-09T16:00:00.000Z"
+        }
+      ],
+      "summary": "Arrêt Bulle, Pré-Vert déplacé · direction Morlon, Eglise",
+      "details": []
+    },
+    {
+      "id": "tpf-planned-29",
       "lines": [
         "474"
       ],
@@ -268,7 +315,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-26",
+      "id": "tpf-planned-8",
       "lines": [
         "1"
       ],
