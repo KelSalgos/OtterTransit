@@ -1,13 +1,13 @@
 {
   "version": 1,
-  "observedAt": "2026-12-07T15:01:25.378Z",
+  "observedAt": "2026-12-07T15:15:49.768Z",
   "status": "clear",
   "alerts": [],
   "coverage": "current-and-planned-48h",
   "plannedStatus": "available",
   "planned": [
     {
-      "id": "tpf-planned-32",
+      "id": "tpf-planned-21",
       "lines": [
         "336",
         "471",
@@ -29,7 +29,7 @@
       ]
     },
     {
-      "id": "tpf-planned-29",
+      "id": "tpf-planned-19",
       "lines": [
         "553"
       ],
@@ -47,7 +47,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-28",
+      "id": "tpf-planned-33",
       "lines": [
         "6"
       ],
@@ -65,7 +65,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-7",
+      "id": "tpf-planned-17",
       "lines": [
         "9"
       ],
@@ -103,7 +103,7 @@
       ]
     },
     {
-      "id": "tpf-planned-15",
+      "id": "tpf-planned-28",
       "lines": [
         "9"
       ],
@@ -123,7 +123,7 @@
       ]
     },
     {
-      "id": "tpf-planned-34",
+      "id": "tpf-planned-14",
       "lines": [
         "RE2",
         "RE3"
@@ -137,7 +137,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-33",
+      "id": "tpf-planned-27",
       "lines": [
         "9"
       ],
@@ -155,7 +155,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-22",
+      "id": "tpf-planned-12",
       "lines": [
         "474"
       ],
@@ -173,7 +173,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-24",
+      "id": "tpf-planned-10",
       "lines": [
         "496"
       ],
@@ -193,7 +193,7 @@
       ]
     },
     {
-      "id": "tpf-planned-25",
+      "id": "tpf-planned-11",
       "lines": [
         "496"
       ],
@@ -214,43 +214,7 @@
       ]
     },
     {
-      "id": "tpf-planned-12",
-      "lines": [
-        "9"
-      ],
-      "start": "2026-12-09T06:30:00.000Z",
-      "end": "2026-12-09T16:00:00.000Z",
-      "cause": "Travaux",
-      "timing": "continuous",
-      "windows": [
-        {
-          "start": "2026-12-09T06:30:00.000Z",
-          "end": "2026-12-09T16:00:00.000Z"
-        }
-      ],
-      "summary": "Arrêt Bulle, Pré-Vert déplacé · direction Morlon, Eglise",
-      "details": []
-    },
-    {
-      "id": "tpf-planned-21",
-      "lines": [
-        "474"
-      ],
-      "start": "2026-12-09T06:30:00.000Z",
-      "end": "2026-12-09T16:00:00.000Z",
-      "cause": "Travaux",
-      "timing": "continuous",
-      "windows": [
-        {
-          "start": "2026-12-09T06:30:00.000Z",
-          "end": "2026-12-09T16:00:00.000Z"
-        }
-      ],
-      "summary": "Arrêt Bulle, Pré-Vert déplacé · direction Morlon, Eglise",
-      "details": []
-    },
-    {
-      "id": "tpf-planned-23",
+      "id": "tpf-planned-9",
       "lines": [
         "496"
       ],
@@ -268,7 +232,43 @@
       "details": []
     },
     {
-      "id": "tpf-planned-11",
+      "id": "tpf-planned-30",
+      "lines": [
+        "9"
+      ],
+      "start": "2026-12-09T06:30:00.000Z",
+      "end": "2026-12-09T16:00:00.000Z",
+      "cause": "Travaux",
+      "timing": "continuous",
+      "windows": [
+        {
+          "start": "2026-12-09T06:30:00.000Z",
+          "end": "2026-12-09T16:00:00.000Z"
+        }
+      ],
+      "summary": "Arrêt Bulle, Pré-Vert déplacé · direction Morlon, Eglise",
+      "details": []
+    },
+    {
+      "id": "tpf-planned-34",
+      "lines": [
+        "474"
+      ],
+      "start": "2026-12-09T06:30:00.000Z",
+      "end": "2026-12-09T16:00:00.000Z",
+      "cause": "Travaux",
+      "timing": "continuous",
+      "windows": [
+        {
+          "start": "2026-12-09T06:30:00.000Z",
+          "end": "2026-12-09T16:00:00.000Z"
+        }
+      ],
+      "summary": "Arrêt Bulle, Pré-Vert déplacé · direction Morlon, Eglise",
+      "details": []
+    },
+    {
+      "id": "tpf-planned-26",
       "lines": [
         "1"
       ],
