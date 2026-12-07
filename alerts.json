@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "observedAt": "2026-12-07T16:31:02.631Z",
+  "observedAt": "2026-12-07T16:45:41.290Z",
   "status": "active",
   "alerts": [
     {
@@ -27,7 +27,7 @@
       "cause": "Personnes aux abords des voies",
       "details": [],
       "start": null,
-      "end": "2026-12-07T16:45:00.000Z",
+      "end": "2026-12-07T17:15:00.000Z",
       "approximate": true
     }
   ],
