@@ -1,27 +1,13 @@
 {
   "version": 1,
-  "observedAt": "2026-12-07T06:45:48.704Z",
-  "status": "active",
-  "alerts": [
-    {
-      "id": "tpf-current-0",
-      "lines": [
-        "125"
-      ],
-      "title": "Perturbation signalée sur le réseau TPF",
-      "summary": "Service restreint entre Schwarzsee, Campus et Düdingen, Bahnhof",
-      "cause": "Modification à court terme dans l'affectation du personnel",
-      "details": [],
-      "start": null,
-      "end": "2026-12-07T07:00:00.000Z",
-      "approximate": true
-    }
-  ],
+  "observedAt": "2026-12-07T07:01:14.912Z",
+  "status": "clear",
+  "alerts": [],
   "coverage": "current-and-planned-48h",
   "plannedStatus": "available",
   "planned": [
     {
-      "id": "tpf-planned-20",
+      "id": "tpf-planned-30",
       "lines": [
         "336",
         "471",
@@ -43,7 +29,7 @@
       ]
     },
     {
-      "id": "tpf-planned-18",
+      "id": "tpf-planned-27",
       "lines": [
         "553"
       ],
@@ -61,7 +47,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-31",
+      "id": "tpf-planned-26",
       "lines": [
         "6"
       ],
@@ -79,7 +65,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-16",
+      "id": "tpf-planned-6",
       "lines": [
         "9"
       ],
@@ -97,7 +83,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-15",
+      "id": "tpf-planned-14",
       "lines": [
         "336"
       ],
@@ -117,7 +103,7 @@
       ]
     },
     {
-      "id": "tpf-planned-26",
+      "id": "tpf-planned-13",
       "lines": [
         "9"
       ],
@@ -137,7 +123,7 @@
       ]
     },
     {
-      "id": "tpf-planned-13",
+      "id": "tpf-planned-32",
       "lines": [
         "RE2",
         "RE3"
@@ -151,7 +137,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-25",
+      "id": "tpf-planned-31",
       "lines": [
         "9"
       ],
@@ -169,7 +155,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-11",
+      "id": "tpf-planned-20",
       "lines": [
         "474"
       ],
@@ -187,7 +173,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-9",
+      "id": "tpf-planned-22",
       "lines": [
         "496"
       ],
@@ -207,7 +193,7 @@
       ]
     },
     {
-      "id": "tpf-planned-10",
+      "id": "tpf-planned-23",
       "lines": [
         "496"
       ],
@@ -228,25 +214,7 @@
       ]
     },
     {
-      "id": "tpf-planned-8",
-      "lines": [
-        "496"
-      ],
-      "start": "2026-12-09T06:30:00.000Z",
-      "end": "2026-12-09T16:00:00.000Z",
-      "cause": "Travaux",
-      "timing": "continuous",
-      "windows": [
-        {
-          "start": "2026-12-09T06:30:00.000Z",
-          "end": "2026-12-09T16:00:00.000Z"
-        }
-      ],
-      "summary": "Arrêt Bulle, Pré-Vert déplacé · direction Morlon, Eglise",
-      "details": []
-    },
-    {
-      "id": "tpf-planned-28",
+      "id": "tpf-planned-10",
       "lines": [
         "9"
       ],
@@ -264,9 +232,27 @@
       "details": []
     },
     {
-      "id": "tpf-planned-32",
+      "id": "tpf-planned-19",
       "lines": [
         "474"
+      ],
+      "start": "2026-12-09T06:30:00.000Z",
+      "end": "2026-12-09T16:00:00.000Z",
+      "cause": "Travaux",
+      "timing": "continuous",
+      "windows": [
+        {
+          "start": "2026-12-09T06:30:00.000Z",
+          "end": "2026-12-09T16:00:00.000Z"
+        }
+      ],
+      "summary": "Arrêt Bulle, Pré-Vert déplacé · direction Morlon, Eglise",
+      "details": []
+    },
+    {
+      "id": "tpf-planned-21",
+      "lines": [
+        "496"
       ],
       "start": "2026-12-09T06:30:00.000Z",
       "end": "2026-12-09T16:00:00.000Z",
