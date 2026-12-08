@@ -1,13 +1,13 @@
 {
   "version": 1,
-  "observedAt": "2026-12-08T16:15:43.944Z",
+  "observedAt": "2026-12-08T16:30:56.785Z",
   "status": "clear",
   "alerts": [],
   "coverage": "current-and-planned-48h",
   "plannedStatus": "available",
   "planned": [
     {
-      "id": "tpf-planned-34",
+      "id": "tpf-planned-23",
       "lines": [
         "336",
         "471",
@@ -29,7 +29,7 @@
       ]
     },
     {
-      "id": "tpf-planned-30",
+      "id": "tpf-planned-21",
       "lines": [
         "553"
       ],
@@ -47,7 +47,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-29",
+      "id": "tpf-planned-34",
       "lines": [
         "6"
       ],
@@ -65,7 +65,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-8",
+      "id": "tpf-planned-19",
       "lines": [
         "9"
       ],
@@ -83,7 +83,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-17",
+      "id": "tpf-planned-18",
       "lines": [
         "336"
       ],
@@ -103,7 +103,7 @@
       ]
     },
     {
-      "id": "tpf-planned-16",
+      "id": "tpf-planned-29",
       "lines": [
         "9"
       ],
@@ -123,7 +123,7 @@
       ]
     },
     {
-      "id": "tpf-planned-36",
+      "id": "tpf-planned-16",
       "lines": [
         "RE2",
         "RE3"
@@ -137,7 +137,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-35",
+      "id": "tpf-planned-28",
       "lines": [
         "9"
       ],
@@ -155,7 +155,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-23",
+      "id": "tpf-planned-14",
       "lines": [
         "474"
       ],
@@ -173,7 +173,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-25",
+      "id": "tpf-planned-12",
       "lines": [
         "496"
       ],
@@ -193,7 +193,7 @@
       ]
     },
     {
-      "id": "tpf-planned-26",
+      "id": "tpf-planned-13",
       "lines": [
         "496"
       ],
@@ -214,43 +214,7 @@
       ]
     },
     {
-      "id": "tpf-planned-13",
-      "lines": [
-        "9"
-      ],
-      "start": "2026-12-09T06:30:00.000Z",
-      "end": "2026-12-09T16:00:00.000Z",
-      "cause": "Travaux",
-      "timing": "continuous",
-      "windows": [
-        {
-          "start": "2026-12-09T06:30:00.000Z",
-          "end": "2026-12-09T16:00:00.000Z"
-        }
-      ],
-      "summary": "Arrêt Bulle, Pré-Vert déplacé · direction Morlon, Eglise",
-      "details": []
-    },
-    {
-      "id": "tpf-planned-22",
-      "lines": [
-        "474"
-      ],
-      "start": "2026-12-09T06:30:00.000Z",
-      "end": "2026-12-09T16:00:00.000Z",
-      "cause": "Travaux",
-      "timing": "continuous",
-      "windows": [
-        {
-          "start": "2026-12-09T06:30:00.000Z",
-          "end": "2026-12-09T16:00:00.000Z"
-        }
-      ],
-      "summary": "Arrêt Bulle, Pré-Vert déplacé · direction Morlon, Eglise",
-      "details": []
-    },
-    {
-      "id": "tpf-planned-24",
+      "id": "tpf-planned-11",
       "lines": [
         "496"
       ],
@@ -268,7 +232,43 @@
       "details": []
     },
     {
-      "id": "tpf-planned-12",
+      "id": "tpf-planned-31",
+      "lines": [
+        "9"
+      ],
+      "start": "2026-12-09T06:30:00.000Z",
+      "end": "2026-12-09T16:00:00.000Z",
+      "cause": "Travaux",
+      "timing": "continuous",
+      "windows": [
+        {
+          "start": "2026-12-09T06:30:00.000Z",
+          "end": "2026-12-09T16:00:00.000Z"
+        }
+      ],
+      "summary": "Arrêt Bulle, Pré-Vert déplacé · direction Morlon, Eglise",
+      "details": []
+    },
+    {
+      "id": "tpf-planned-35",
+      "lines": [
+        "474"
+      ],
+      "start": "2026-12-09T06:30:00.000Z",
+      "end": "2026-12-09T16:00:00.000Z",
+      "cause": "Travaux",
+      "timing": "continuous",
+      "windows": [
+        {
+          "start": "2026-12-09T06:30:00.000Z",
+          "end": "2026-12-09T16:00:00.000Z"
+        }
+      ],
+      "summary": "Arrêt Bulle, Pré-Vert déplacé · direction Morlon, Eglise",
+      "details": []
+    },
+    {
+      "id": "tpf-planned-27",
       "lines": [
         "1"
       ],
@@ -286,7 +286,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-11",
+      "id": "tpf-planned-9",
       "lines": [
         "1"
       ],
