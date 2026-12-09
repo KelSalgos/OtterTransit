@@ -1,22 +1,8 @@
 {
   "version": 1,
-  "observedAt": "2026-12-09T19:15:45.728Z",
-  "status": "active",
-  "alerts": [
-    {
-      "id": "tpf-current-0",
-      "lines": [
-        "11"
-      ],
-      "title": "Perturbation signalée sur le réseau TPF",
-      "summary": "Service de bus restreint sur la ligne 11",
-      "cause": "Un trafic routier important",
-      "details": [],
-      "start": null,
-      "end": "2026-12-09T19:15:00.000Z",
-      "approximate": true
-    }
-  ],
+  "observedAt": "2026-12-09T19:31:02.936Z",
+  "status": "clear",
+  "alerts": [],
   "coverage": "current-and-planned-48h",
   "plannedStatus": "available",
   "planned": [
