@@ -1,10 +1,10 @@
 {
   "version": 1,
-  "observedAt": "2026-12-10T01:30:59.668Z",
+  "observedAt": "2026-12-10T01:45:50.507Z",
   "status": "clear",
   "alerts": [],
   "coverage": "current-and-planned-48h",
-  "plannedStatus": "available",
+  "plannedStatus": "partial",
   "planned": [
     {
       "id": "tpf-planned-34",
@@ -29,7 +29,7 @@
       ]
     },
     {
-      "id": "tpf-planned-30",
+      "id": "tpf-planned-32",
       "lines": [
         "553"
       ],
@@ -47,7 +47,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-29",
+      "id": "tpf-planned-31",
       "lines": [
         "6"
       ],
