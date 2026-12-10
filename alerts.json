@@ -1,28 +1,13 @@
 {
   "version": 1,
-  "observedAt": "2026-12-10T05:15:47.168Z",
-  "status": "active",
-  "alerts": [
-    {
-      "id": "tpf-current-0",
-      "lines": [
-        "S20",
-        "S21"
-      ],
-      "title": "Perturbation signalée sur le réseau TPF",
-      "summary": "Service restreint entre Neuchâtel et Fribourg/Freiburg",
-      "cause": "Dérangement technique aux installations ferroviaires",
-      "details": [],
-      "start": null,
-      "end": "2026-12-10T05:20:00.000Z",
-      "approximate": true
-    }
-  ],
+  "observedAt": "2026-12-10T05:31:09.737Z",
+  "status": "clear",
+  "alerts": [],
   "coverage": "current-and-planned-48h",
   "plannedStatus": "available",
   "planned": [
     {
-      "id": "tpf-planned-23",
+      "id": "tpf-planned-34",
       "lines": [
         "336",
         "471",
@@ -44,7 +29,7 @@
       ]
     },
     {
-      "id": "tpf-planned-21",
+      "id": "tpf-planned-30",
       "lines": [
         "553"
       ],
@@ -62,7 +47,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-35",
+      "id": "tpf-planned-29",
       "lines": [
         "6"
       ],
@@ -80,7 +65,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-19",
+      "id": "tpf-planned-8",
       "lines": [
         "9"
       ],
@@ -98,7 +83,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-18",
+      "id": "tpf-planned-17",
       "lines": [
         "336"
       ],
@@ -118,7 +103,7 @@
       ]
     },
     {
-      "id": "tpf-planned-30",
+      "id": "tpf-planned-16",
       "lines": [
         "9"
       ],
@@ -138,7 +123,7 @@
       ]
     },
     {
-      "id": "tpf-planned-16",
+      "id": "tpf-planned-36",
       "lines": [
         "RE2",
         "RE3"
@@ -152,7 +137,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-29",
+      "id": "tpf-planned-35",
       "lines": [
         "9"
       ],
@@ -170,7 +155,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-14",
+      "id": "tpf-planned-23",
       "lines": [
         "474"
       ],
@@ -188,7 +173,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-12",
+      "id": "tpf-planned-25",
       "lines": [
         "496"
       ],
@@ -208,7 +193,7 @@
       ]
     },
     {
-      "id": "tpf-planned-13",
+      "id": "tpf-planned-26",
       "lines": [
         "496"
       ],
@@ -229,7 +214,7 @@
       ]
     },
     {
-      "id": "tpf-planned-36",
+      "id": "tpf-planned-24",
       "lines": [
         "1"
       ],
@@ -247,7 +232,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-10",
+      "id": "tpf-planned-13",
       "lines": [
         "1"
       ],
@@ -265,7 +250,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-9",
+      "id": "tpf-planned-12",
       "lines": [
         "202"
       ],
@@ -281,6 +266,27 @@
       ],
       "summary": "Arrêt Bulle, Pré-Vert déplacé · direction Vuadens, Le Maupas",
       "details": []
+    },
+    {
+      "id": "tpf-planned-21",
+      "lines": [
+        "472",
+        "473"
+      ],
+      "start": "2026-12-12T06:00:00.000Z",
+      "end": "2026-12-12T15:00:00.000Z",
+      "cause": "Manifestation",
+      "timing": "continuous",
+      "windows": [
+        {
+          "start": "2026-12-12T06:00:00.000Z",
+          "end": "2026-12-12T15:00:00.000Z"
+        }
+      ],
+      "summary": "Arrêt Oron-la-Ville, centre déplacé",
+      "details": [
+        "Arrêt provisoire : Oron-la-Ville, centre 100 mètres plus loin Rte de Bulle"
+      ]
     }
   ]
 }
