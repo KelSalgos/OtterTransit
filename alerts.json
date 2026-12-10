@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "observedAt": "2026-12-10T15:45:43.238Z",
+  "observedAt": "2026-12-10T16:01:14.833Z",
   "status": "clear",
   "alerts": [],
   "coverage": "current-and-planned-48h",
@@ -229,24 +229,6 @@
         }
       ],
       "summary": "Arrêt Fribourg, cimetière non desservi",
-      "details": []
-    },
-    {
-      "id": "tpf-planned-10",
-      "lines": [
-        "1"
-      ],
-      "start": "2026-12-10T06:30:00.000Z",
-      "end": "2026-12-10T16:00:00.000Z",
-      "cause": "Travaux",
-      "timing": "continuous",
-      "windows": [
-        {
-          "start": "2026-12-10T06:30:00.000Z",
-          "end": "2026-12-10T16:00:00.000Z"
-        }
-      ],
-      "summary": "Arrêt Bulle, Pré-Vert déplacé · direction Morlon, Eglise",
       "details": []
     },
     {
