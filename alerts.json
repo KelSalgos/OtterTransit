@@ -1,13 +1,13 @@
 {
   "version": 1,
-  "observedAt": "2026-12-10T01:45:50.507Z",
+  "observedAt": "2026-12-10T02:01:10.892Z",
   "status": "clear",
   "alerts": [],
   "coverage": "current-and-planned-48h",
-  "plannedStatus": "partial",
+  "plannedStatus": "available",
   "planned": [
     {
-      "id": "tpf-planned-34",
+      "id": "tpf-planned-23",
       "lines": [
         "336",
         "471",
@@ -29,7 +29,7 @@
       ]
     },
     {
-      "id": "tpf-planned-32",
+      "id": "tpf-planned-21",
       "lines": [
         "553"
       ],
@@ -47,7 +47,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-31",
+      "id": "tpf-planned-35",
       "lines": [
         "6"
       ],
@@ -65,7 +65,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-8",
+      "id": "tpf-planned-19",
       "lines": [
         "9"
       ],
@@ -83,7 +83,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-17",
+      "id": "tpf-planned-18",
       "lines": [
         "336"
       ],
@@ -103,7 +103,7 @@
       ]
     },
     {
-      "id": "tpf-planned-16",
+      "id": "tpf-planned-30",
       "lines": [
         "9"
       ],
@@ -123,7 +123,7 @@
       ]
     },
     {
-      "id": "tpf-planned-36",
+      "id": "tpf-planned-16",
       "lines": [
         "RE2",
         "RE3"
@@ -137,7 +137,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-35",
+      "id": "tpf-planned-29",
       "lines": [
         "9"
       ],
@@ -155,7 +155,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-23",
+      "id": "tpf-planned-14",
       "lines": [
         "474"
       ],
@@ -173,7 +173,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-25",
+      "id": "tpf-planned-12",
       "lines": [
         "496"
       ],
@@ -193,7 +193,7 @@
       ]
     },
     {
-      "id": "tpf-planned-26",
+      "id": "tpf-planned-13",
       "lines": [
         "496"
       ],
@@ -214,7 +214,7 @@
       ]
     },
     {
-      "id": "tpf-planned-24",
+      "id": "tpf-planned-36",
       "lines": [
         "1"
       ],
@@ -232,7 +232,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-13",
+      "id": "tpf-planned-10",
       "lines": [
         "1"
       ],
@@ -250,7 +250,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-12",
+      "id": "tpf-planned-9",
       "lines": [
         "202"
       ],
