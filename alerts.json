@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "observedAt": "2026-12-11T15:45:45.823Z",
+  "observedAt": "2026-12-11T16:01:09.073Z",
   "status": "clear",
   "alerts": [],
   "coverage": "current-and-planned-48h",
@@ -213,60 +213,6 @@
         "Trajet impossible entre Fiaugères, En Saubaz et Fiaugères, croisée",
         "Horaire modifié."
       ]
-    },
-    {
-      "id": "tpf-planned-10",
-      "lines": [
-        "9"
-      ],
-      "start": "2026-12-11T06:30:00.000Z",
-      "end": "2026-12-11T16:00:00.000Z",
-      "cause": "Travaux",
-      "timing": "continuous",
-      "windows": [
-        {
-          "start": "2026-12-11T06:30:00.000Z",
-          "end": "2026-12-11T16:00:00.000Z"
-        }
-      ],
-      "summary": "Arrêt Bulle, Pré-Vert déplacé · direction Vuadens, Le Maupas",
-      "details": []
-    },
-    {
-      "id": "tpf-planned-24",
-      "lines": [
-        "474"
-      ],
-      "start": "2026-12-11T06:30:00.000Z",
-      "end": "2026-12-11T16:00:00.000Z",
-      "cause": "Travaux",
-      "timing": "continuous",
-      "windows": [
-        {
-          "start": "2026-12-11T06:30:00.000Z",
-          "end": "2026-12-11T16:00:00.000Z"
-        }
-      ],
-      "summary": "Arrêt Bulle, Pré-Vert déplacé · direction Vuadens, Le Maupas",
-      "details": []
-    },
-    {
-      "id": "tpf-planned-26",
-      "lines": [
-        "496"
-      ],
-      "start": "2026-12-11T06:30:00.000Z",
-      "end": "2026-12-11T16:00:00.000Z",
-      "cause": "Travaux",
-      "timing": "continuous",
-      "windows": [
-        {
-          "start": "2026-12-11T06:30:00.000Z",
-          "end": "2026-12-11T16:00:00.000Z"
-        }
-      ],
-      "summary": "Arrêt Bulle, Pré-Vert déplacé · direction Vuadens, Le Maupas",
-      "details": []
     },
     {
       "id": "tpf-planned-40",
