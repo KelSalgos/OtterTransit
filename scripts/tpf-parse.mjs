@@ -35,6 +35,11 @@ export function incidentSummary(block){
  if(!headline)return null;
  headline=headline.replace(/\.$/,'').trim();
  if(headline.length>180||headline.split(/\s+/).length>24)return null;
+ // Accessibility restrictions are not train cancellations.
+ const access=headline.match(/^(?:L[’']accès|Les accès)\s+((?:à la gare|au quai|aux quais|à l[’']arrêt|à la station|à la halte)\s+.+?)\s+(?:est|sont|sera|seront)\s+(restreints?|limités?|perturbés?|interrompus?|fermés?|impossibles?)$/i);
+ if(access){const state=access[2].toLowerCase();const kind=/^(?:ferm|interromp|impossible)/.test(state)?'Accès indisponible':state.startsWith('perturb')?'Accès perturbé':'Accès restreint';return kind+' '+access[1];}
+ const accessAfter=headline.match(/^L[’']accès\s+(?:est|sera)\s+(restreint|limité|perturbé|interrompu|fermé|impossible)\s+((?:à la gare|au quai|aux quais|à l[’']arrêt|à la station|à la halte)\s+.+)$/i);
+ if(accessAfter)return 'Accès '+accessAfter[1]+' '+accessAfter[2];
  const moved=headline.match(/^L[’']arrêt\s+(.+?)\s+est\s+déplacé(?:\s+(?:en\s+)?direction\s+(.+))?$/i);
  if(moved)return 'Arrêt '+moved[1]+' déplacé'+(moved[2]?' · direction '+moved[2]:'');
  const missing=headline.match(/^L[’']arrêt\s+(.+?)\s+(?:n[’']est pas|n[’']est plus|ne sera pas|est non)\s+desservi(?:\s+(?:en\s+)?direction\s+(.+))?$/i);
@@ -49,6 +54,15 @@ export function incidentSummary(block){
  if(serviceOnLine)return serviceOnLine[1].replace(/^(?:Le|La)\s+/,'').replace(/^./,c=>c.toUpperCase())+' '+serviceOnLine[2]+' sur '+serviceOnLine[3]+' '+serviceOnLine[4];
  const serviceAfter=headline.match(/^(?:Le trafic ferroviaire|Le service (?:de bus|ferroviaire|de train|de tram|de funiculaires?)|La circulation (?:des bus|des trains|des trams))\s+(?:est|sera)\s+(interrompu[e]?|restreint[e]?|perturbé[e]?|suspendu[e]?)\s+entre\s+(.+)$/i);
  if(serviceAfter){const funicular=/^Le service de funiculaires?\b/i.test(headline);const state=serviceAfter[1].toLowerCase();const kind=/^(?:interrompu|suspendu)/.test(state)?'Interruption':state.startsWith('restreint')?'Service restreint':'Trafic perturbé';return kind+(funicular?' du funiculaire':'')+' entre '+serviceAfter[2];}
+ const area=headline.match(/^(Le service de bus|Le trafic (?:des bus|ferroviaire|routier)|La circulation (?:des bus|des trains))\s+(?:(?:est|sera)\s+(restreint[e]?|perturbé[e]?|interrompu[e]?|suspendu[e]?)\s+((?:dans|au|sur|à|en)\s+.+)|((?:dans|au|sur|à|en)\s+.+?)\s+(?:est|sera)\s+(restreint[e]?|perturbé[e]?|interrompu[e]?|suspendu[e]?))$/i);
+ if(area)return area[1].replace(/^(?:Le|La)\s+/i,'').replace(/^./,c=>c.toUpperCase())+' '+(area[2]||area[5])+' '+(area[3]||area[4]);
+ // Named services can be described with a named route or a geographic span.
+ const namedBetween=headline.match(/^(?:Le service|L[’']exploitation|La circulation)\s+(?:du\s+|des\s+|de\s+|d[’'])(.+?)\s+entre\s+(.+?)\s+(?:est|sera)\s+(supprimé[e]?|annulé[e]?|interrompu[e]?|suspendu[e]?|arrêté[e]?)$/i);
+ if(namedBetween&&!/^(?:bus|train|tram|funiculaires?)\b/i.test(namedBetween[1]))return 'Service '+namedBetween[3].toLowerCase().replace(/e$/,'')+' · '+namedBetween[1]+' entre '+namedBetween[2];
+ const named=headline.match(/^(?:Le service|L[’']exploitation|La circulation)\s+(?:du\s+|des\s+|de\s+|d[’'])(.+?)\s+(?:est|sera)\s+(supprimé[e]?|annulé[e]?|interrompu[e]?|suspendu[e]?|arrêté[e]?)\s*(?:entre\s+(.+))?$/i);
+ if(named)return 'Service '+named[2].toLowerCase().replace(/e$/,'')+' · '+named[1]+(named[3]?' entre '+named[3]:'');
+ const noService=headline.match(/^(?:Le service|L[’']exploitation|La circulation)\s+(?:du\s+|des\s+|de\s+|d[’'])(.+?)\s+(?:n[’']est pas assuré[e]?|ne sera pas assuré[e]?|n[’']a pas lieu)$/i);
+ if(noService)return 'Service non assuré · '+noService[1];
  const diversion=headline.match(/^(?:La ligne|Les lignes)\s+(.+?)\s+(?:est déviée|sont déviées|est dévié|sont déviés)(.*)$/i);
  if(diversion)return 'Déviation · '+diversion[1]+(diversion[2]||'');
  if(/^(?:Déviation|Suppression|Interruption|Service restreint|Trafic perturbé|Arrêt déplacé|Arrêt non desservi|Circulation interrompue|Travaux|Retards|Bus de remplacement|Remplacement par bus)\b/i.test(headline)&&!/\b(?:veuillez|cliquez|consultez|merci)\b/i.test(headline))return headline;
@@ -62,6 +76,7 @@ function noticeCause(block){
  if(!raw)return 'Perturbation annoncée';
  if(/^(?:une\s+)?manifestation\b/i.test(raw))return 'Manifestation';
  if(/^(?:des\s+)?travaux\b/i.test(raw))return 'Travaux';
+ if(/^(?:(?:un|une|des)\s+)?(?:dérangement|perturbation|incident|problème|panne)\s+(?:d[’']exploitation|de l[’']exploitation)\b/i.test(raw))return 'Perturbation d’exploitation';
  if(!/^[\p{L}][\p{L}\p{M}\s’'(),/-]{1,79}$/u.test(raw))return 'Perturbation annoncée';
  return raw.charAt(0).toUpperCase()+raw.slice(1);
 }
@@ -73,6 +88,12 @@ function travelDetails(block){
  const impossible=s.match(/Il n[’']est actuellement pas possible de voyager entre\s+(.{1,180}?)(?=\s*(?:\.\s|$|Ligne\s+[A-Z]{0,3}\d+\s*:|Horaire\b|OTTER_LINE_BADGE:))/i);
  if(impossible)details.push('Trajet impossible entre '+impossible[1].trim().replace(/\.$/,''));
  if(/\bcircule selon un horaire modifié(?=\s|[.,;:!?]|$)/i.test(s))details.push('Horaire modifié.');
+ if(/\b(?:quelques|des|certains)\s+retards\b.{0,65}?\b(?:possibles|à prévoir|peuvent survenir)\b|\bretards ponctuels\b/i.test(s))details.push('Retards possibles.');
+ if(/\b(?:respecter|suivre|observer|tenir compte de|se conformer à)\s+la signalisation\b|\bsignalisation\s+(?:sur place|en place)\b/i.test(s))details.push('Respecter la signalisation sur place.');
+ if(/\b(?:marquages?|bandes?|lignes?)\s+(?:au sol|de guidage|tactiles?).{0,150}\b(?:malvoyant(?:e)?s?|déficien(?:t|te)s?\s+visuel(?:le)?s?)\b/i.test(s)&&/\b(?:pas encore adapté|pas adapté|non adapté|pas encore en place)/i.test(s))details.push('Marquage de guidage des personnes malvoyantes pas encore adapté.');
+ const stopped=s.match(/\b(?:La ligne|Les lignes)\s+([A-Z]{0,3}\d{1,4}(?:\s*(?:[,;/]|\bet\b|\bou\b)\s*[A-Z]{0,3}\d{1,4})*)\s+(?:ne circule(?:nt)? pas|ne circuler(?:a|ont) pas|est supprimée|sont supprimées)\b/i);
+ if(stopped)details.push('Service non assuré : '+stopped[1]+'.');
+ if(/\b(?:veuillez|merci de)\s+(?:utiliser|emprunter)\s+(?:les\s+)?(?:liaisons|relations|correspondances|connexions)\s+existantes\b/i.test(s))details.push('Utiliser les liaisons existantes.');
  return details;
 }
 

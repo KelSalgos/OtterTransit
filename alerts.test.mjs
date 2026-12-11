@@ -173,3 +173,26 @@ for(const input of [slide496,slide496.replace(/\n/g,' ').replace('Info trafic Au
  assert.deepEqual(notices[1].details,['Trajet impossible entre Fiaugères, En Saubaz et Fiaugères, croisée','Horaire modifié.']);
 }
 console.log('TPF line 496 landslide regression OK');
+
+ // Reconstructed French variants from the official German notices of 11 Dec 2026.
+const decAt='2026-12-11T19:15:50.979Z';
+const decFixture='Info trafic\nAucune perturbation sur le réseau TPF\nTravaux et manifestations\nInformations détaillées\nDu : 11.12.2026 - 11:00\nAu : 01.04.2027 - 04:00\nCause: travaux\nEn cours\nL’accès à la gare de Cressier FR est restreint.\nLa restriction dure jusqu’au 01.04.2027, 04:00.\nLes lignes S20 et S21 sont concernées.\nVeuillez respecter la signalisation sur place. Les marquages au sol pour les personnes malvoyantes ne sont pas encore adaptés.\nDu : 12.12.2026 - 17:00\nAu : 12.12.2026 - 19:00\nCause: une manifestation\nÀ venir\nLe service de bus est restreint dans le secteur du centre-ville de Fribourg.\nLa restriction s’applique le 12.12.2026 de 17:00 à 19:00.\nLes lignes 123, 124, 127, 181, 182, 1, 2, 4 et 6 sont concernées.\nQuelques retards restent possibles.\nDu : 13.12.2026 - 07:00\nAu : 13.12.2026 - 20:00\nCause: un dérangement d’exploitation\nÀ venir\nLe service de La Berra Express entre Fribourg/Freiburg, gare rout. et Bulle, gare routière est supprimé.\nLa restriction s’applique le 13.12.2026 de 07:00 à 20:00.\nLes lignes 236 et 237 sont concernées.\nLes lignes 236 et 237 ne circulent pas. Veuillez utiliser les liaisons existantes.';
+for(const input of [decFixture,decFixture.replace(/\n/g,' ')]){
+ const p=parseTpfText(input,decAt).planned;
+ assert.equal(p.length,3);
+ assert.equal(p[0].summary,'Accès restreint à la gare de Cressier FR');
+ assert.deepEqual(p[0].lines,['S20','S21']);
+ assert.equal(p[0].timing,'continuous');
+ assert.equal(p[0].details.includes('Respecter la signalisation sur place.'),true);
+ assert.equal(p[0].details.includes('Marquage de guidage des personnes malvoyantes pas encore adapté.'),true);
+ assert.equal(p[1].summary,'Service de bus restreint dans le secteur du centre-ville de Fribourg');
+ assert.deepEqual(p[1].lines,['1','2','4','6','123','124','127','181','182']);
+ assert.deepEqual(p[1].details,['Retards possibles.']);
+ assert.match(p[2].summary,/Service supprimé · La Berra Express entre Fribourg/);
+ assert.equal(p[2].cause,'Perturbation d’exploitation');
+ assert.deepEqual(p[2].details,['Service non assuré : 236 et 237.','Utiliser les liaisons existantes.']);
+}
+assert.equal(incidentSummary('À venir Le service de bus dans le centre-ville de Fribourg est restreint. La restriction dure ...'),'Service de bus restreint dans le centre-ville de Fribourg');
+assert.equal(incidentSummary('En cours L’accès est limité à la gare de X. La restriction dure ...'),'Accès limité à la gare de X');
+assert.equal(incidentSummary('À venir Le service de La Berra Express est suspendu entre X et Y. La restriction dure ...'),'Service suspendu · La Berra Express entre X et Y');
+console.log('TPF station access, area restrictions, named service regression OK');
