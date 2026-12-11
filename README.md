@@ -1,7 +1,7 @@
-# OtterTransit v1.0.1 🦦
+# OtterTransit v1.0.2 🦦
 Application web en français pour les départs et itinéraires des transports publics suisses. Bus par défaut. Aucun compte ni clé API à fournir par l’utilisateur.
 
-**[Ouvrir OtterTransit](https://kelsalgos.github.io/OtterTransit/)** · [Notes de version 1.0.1](RELEASE-v1.0.1.md)
+**[Ouvrir OtterTransit](https://kelsalgos.github.io/OtterTransit/)** · [Notes de version 1.0.2](RELEASE-v1.0.2.md)
 
 OJP 2.0 est la source principale des départs, de la recherche d’arrêts et des itinéraires, via le proxy Cloudflare. Transport API reste disponible en secours et pour le radar. Les favoris sont conservés localement.
 
@@ -127,3 +127,6 @@ Bandeau de maintenance retiré, cache PWA renouvelé et release GitHub. Départs
 
 ### v1.0.1 — Tableau compact (2 décembre 2026)
 Recherche, favoris et filtres du tableau des départs repliables séparément, avec état mémorisé localement. Recherche ouverte au premier lancement, sinon volets repliés par défaut ; résumé des lignes actives et du favori. Les filtres, favoris et actualisations restent inchangés. Aucun changement des sources, du proxy ou des quotas.
+
+### v1.0.2 — Informations trafic enrichies (11 décembre 2026)
+Reconnaissance des restrictions d’accès aux gares, des restrictions géographiques de circulation et des suppressions de services nommés. Extraction de consignes supplémentaires et de retards annoncés. Quinze groupes de tests de logique passent ; les nouveaux exemples français sont reconstitués, et la collecte réelle reste à valider. Aucun changement des sources de départs, du proxy OJP, des favoris ou des fréquences de collecte. Voir [les notes de version](RELEASE-v1.0.2.md).
