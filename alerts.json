@@ -1,23 +1,8 @@
 {
   "version": 1,
-  "observedAt": "2026-12-12T15:30:59.265Z",
-  "status": "active",
-  "alerts": [
-    {
-      "id": "tpf-current-0",
-      "lines": [
-        "245",
-        "260"
-      ],
-      "title": "Perturbation signalée sur le réseau TPF",
-      "summary": "Service de bus restreint sur les lignes 245 et 260",
-      "cause": "Accident",
-      "details": [],
-      "start": null,
-      "end": "2026-12-12T15:45:00.000Z",
-      "approximate": true
-    }
-  ],
+  "observedAt": "2026-12-12T15:45:40.956Z",
+  "status": "clear",
+  "alerts": [],
   "coverage": "current-and-planned-48h",
   "plannedStatus": "available",
   "planned": [
