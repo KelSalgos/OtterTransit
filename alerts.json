@@ -1,13 +1,28 @@
 {
   "version": 1,
-  "observedAt": "2026-12-12T13:30:59.351Z",
-  "status": "clear",
-  "alerts": [],
+  "observedAt": "2026-12-12T13:45:47.949Z",
+  "status": "active",
+  "alerts": [
+    {
+      "id": "tpf-current-0",
+      "lines": [
+        "245",
+        "260"
+      ],
+      "title": "Perturbation signalée sur le réseau TPF",
+      "summary": "Interruption entre Charmey (Gruyère), La Tzintre et Im Fang, Dorf",
+      "cause": "Accident",
+      "details": [],
+      "start": null,
+      "end": "2026-12-12T15:45:00.000Z",
+      "approximate": true
+    }
+  ],
   "coverage": "current-and-planned-48h",
   "plannedStatus": "available",
   "planned": [
     {
-      "id": "tpf-planned-34",
+      "id": "tpf-planned-24",
       "lines": [
         "336",
         "471",
@@ -29,7 +44,7 @@
       ]
     },
     {
-      "id": "tpf-planned-30",
+      "id": "tpf-planned-22",
       "lines": [
         "553"
       ],
@@ -47,7 +62,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-29",
+      "id": "tpf-planned-35",
       "lines": [
         "6"
       ],
@@ -65,7 +80,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-8",
+      "id": "tpf-planned-20",
       "lines": [
         "9"
       ],
@@ -83,7 +98,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-17",
+      "id": "tpf-planned-19",
       "lines": [
         "336"
       ],
@@ -103,7 +118,7 @@
       ]
     },
     {
-      "id": "tpf-planned-16",
+      "id": "tpf-planned-31",
       "lines": [
         "9",
         "10"
@@ -124,7 +139,7 @@
       ]
     },
     {
-      "id": "tpf-planned-36",
+      "id": "tpf-planned-17",
       "lines": [
         "RE2",
         "RE3"
@@ -138,7 +153,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-35",
+      "id": "tpf-planned-30",
       "lines": [
         "9"
       ],
@@ -156,7 +171,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-23",
+      "id": "tpf-planned-15",
       "lines": [
         "474"
       ],
@@ -174,7 +189,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-25",
+      "id": "tpf-planned-13",
       "lines": [
         "496"
       ],
@@ -194,7 +209,7 @@
       ]
     },
     {
-      "id": "tpf-planned-26",
+      "id": "tpf-planned-14",
       "lines": [
         "496"
       ],
@@ -215,7 +230,7 @@
       ]
     },
     {
-      "id": "tpf-planned-38",
+      "id": "tpf-planned-12",
       "lines": [
         "S20",
         "S21"
@@ -237,7 +252,7 @@
       ]
     },
     {
-      "id": "tpf-planned-37",
+      "id": "tpf-planned-38",
       "lines": [
         "472",
         "473"
@@ -258,7 +273,7 @@
       ]
     },
     {
-      "id": "tpf-planned-33",
+      "id": "tpf-planned-32",
       "lines": [
         "123",
         "125",
@@ -282,7 +297,7 @@
       ]
     },
     {
-      "id": "tpf-planned-10",
+      "id": "tpf-planned-29",
       "lines": [
         "1",
         "2",
@@ -310,7 +325,7 @@
       ]
     },
     {
-      "id": "tpf-planned-28",
+      "id": "tpf-planned-6",
       "lines": [
         "530"
       ],
@@ -330,7 +345,7 @@
       ]
     },
     {
-      "id": "tpf-planned-14",
+      "id": "tpf-planned-33",
       "lines": [
         "236",
         "237"
@@ -352,7 +367,7 @@
       ]
     },
     {
-      "id": "tpf-planned-27",
+      "id": "tpf-planned-34",
       "lines": [
         "267"
       ],
