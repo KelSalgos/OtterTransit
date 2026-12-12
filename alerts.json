@@ -1,27 +1,13 @@
 {
   "version": 1,
-  "observedAt": "2026-12-12T23:15:41.745Z",
-  "status": "active",
-  "alerts": [
-    {
-      "id": "tpf-current-0",
-      "lines": [
-        "233"
-      ],
-      "title": "Perturbation signalée sur le réseau TPF",
-      "summary": "Service de bus restreint sur la ligne 233",
-      "cause": "Dérangement au véhicule",
-      "details": [],
-      "start": null,
-      "end": null,
-      "approximate": false
-    }
-  ],
+  "observedAt": "2026-12-12T23:31:02.342Z",
+  "status": "clear",
+  "alerts": [],
   "coverage": "current-and-planned-48h",
   "plannedStatus": "available",
   "planned": [
     {
-      "id": "tpf-planned-21",
+      "id": "tpf-planned-30",
       "lines": [
         "336",
         "471",
@@ -43,7 +29,7 @@
       ]
     },
     {
-      "id": "tpf-planned-19",
+      "id": "tpf-planned-26",
       "lines": [
         "553"
       ],
@@ -61,7 +47,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-32",
+      "id": "tpf-planned-25",
       "lines": [
         "6"
       ],
@@ -79,7 +65,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-17",
+      "id": "tpf-planned-7",
       "lines": [
         "9"
       ],
@@ -97,7 +83,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-16",
+      "id": "tpf-planned-15",
       "lines": [
         "336"
       ],
@@ -117,7 +103,7 @@
       ]
     },
     {
-      "id": "tpf-planned-27",
+      "id": "tpf-planned-14",
       "lines": [
         "9",
         "10"
@@ -138,7 +124,7 @@
       ]
     },
     {
-      "id": "tpf-planned-14",
+      "id": "tpf-planned-32",
       "lines": [
         "RE2",
         "RE3"
@@ -152,7 +138,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-26",
+      "id": "tpf-planned-31",
       "lines": [
         "9"
       ],
@@ -170,7 +156,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-12",
+      "id": "tpf-planned-19",
       "lines": [
         "474"
       ],
@@ -188,7 +174,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-10",
+      "id": "tpf-planned-21",
       "lines": [
         "496"
       ],
@@ -208,7 +194,7 @@
       ]
     },
     {
-      "id": "tpf-planned-11",
+      "id": "tpf-planned-22",
       "lines": [
         "496"
       ],
@@ -229,7 +215,7 @@
       ]
     },
     {
-      "id": "tpf-planned-9",
+      "id": "tpf-planned-34",
       "lines": [
         "S20",
         "S21"
@@ -251,7 +237,7 @@
       ]
     },
     {
-      "id": "tpf-planned-34",
+      "id": "tpf-planned-33",
       "lines": [
         "123",
         "125",
@@ -275,7 +261,7 @@
       ]
     },
     {
-      "id": "tpf-planned-6",
+      "id": "tpf-planned-24",
       "lines": [
         "530"
       ],
@@ -295,7 +281,7 @@
       ]
     },
     {
-      "id": "tpf-planned-30",
+      "id": "tpf-planned-12",
       "lines": [
         "236",
         "237"
@@ -317,7 +303,7 @@
       ]
     },
     {
-      "id": "tpf-planned-31",
+      "id": "tpf-planned-23",
       "lines": [
         "267"
       ],
