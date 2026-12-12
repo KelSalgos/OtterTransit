@@ -1,13 +1,12 @@
 {
   "version": 1,
-  "observedAt": "2026-12-12T13:45:47.949Z",
+  "observedAt": "2026-12-12T14:01:15.509Z",
   "status": "active",
   "alerts": [
     {
       "id": "tpf-current-0",
       "lines": [
-        "245",
-        "260"
+        "245"
       ],
       "title": "Perturbation signalée sur le réseau TPF",
       "summary": "Interruption entre Charmey (Gruyère), La Tzintre et Im Fang, Dorf",
