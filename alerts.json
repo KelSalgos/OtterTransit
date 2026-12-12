@@ -1,15 +1,16 @@
 {
   "version": 1,
-  "observedAt": "2026-12-12T14:45:41.412Z",
+  "observedAt": "2026-12-12T15:01:08.657Z",
   "status": "active",
   "alerts": [
     {
       "id": "tpf-current-0",
       "lines": [
-        "245"
+        "245",
+        "260"
       ],
       "title": "Perturbation signalée sur le réseau TPF",
-      "summary": "Interruption entre Charmey (Gruyère), La Tzintre et Im Fang, Dorf",
+      "summary": "Service de bus restreint sur les lignes 245 et 260",
       "cause": "Accident",
       "details": [],
       "start": null,
@@ -248,27 +249,6 @@
       "details": [
         "Respecter la signalisation sur place.",
         "Marquage de guidage des personnes malvoyantes pas encore adapté."
-      ]
-    },
-    {
-      "id": "tpf-planned-38",
-      "lines": [
-        "472",
-        "473"
-      ],
-      "start": "2026-12-12T06:00:00.000Z",
-      "end": "2026-12-12T15:00:00.000Z",
-      "cause": "Manifestation",
-      "timing": "continuous",
-      "windows": [
-        {
-          "start": "2026-12-12T06:00:00.000Z",
-          "end": "2026-12-12T15:00:00.000Z"
-        }
-      ],
-      "summary": "Arrêt Oron-la-Ville, centre déplacé",
-      "details": [
-        "Arrêt provisoire : Oron-la-Ville, centre 100 mètres plus loin Rte de Bulle"
       ]
     },
     {
