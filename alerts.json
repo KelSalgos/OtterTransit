@@ -1,13 +1,13 @@
 {
   "version": 1,
-  "observedAt": "2026-12-12T00:15:49.151Z",
+  "observedAt": "2026-12-12T00:30:57.302Z",
   "status": "clear",
   "alerts": [],
   "coverage": "current-and-planned-48h",
   "plannedStatus": "partial",
   "planned": [
     {
-      "id": "tpf-planned-34",
+      "id": "tpf-planned-19",
       "lines": [
         "336",
         "471",
@@ -124,21 +124,7 @@
       ]
     },
     {
-      "id": "tpf-planned-36",
-      "lines": [
-        "RE2",
-        "RE3"
-      ],
-      "start": "2026-10-18T20:30:00.000Z",
-      "end": "2026-12-17T22:45:00.000Z",
-      "cause": "Travaux",
-      "timing": "unconfirmed",
-      "windows": [],
-      "summary": "Service restreint entre Romont FR et Fribourg/Freiburg",
-      "details": []
-    },
-    {
-      "id": "tpf-planned-35",
+      "id": "tpf-planned-6",
       "lines": [
         "9"
       ],
@@ -215,29 +201,7 @@
       ]
     },
     {
-      "id": "tpf-planned-38",
-      "lines": [
-        "S20",
-        "S21"
-      ],
-      "start": "2026-12-11T10:00:00.000Z",
-      "end": "2027-04-01T02:00:00.000Z",
-      "cause": "Travaux",
-      "timing": "continuous",
-      "windows": [
-        {
-          "start": "2026-12-11T10:00:00.000Z",
-          "end": "2027-04-01T02:00:00.000Z"
-        }
-      ],
-      "summary": "Accès restreint à la gare Cressier FR",
-      "details": [
-        "Respecter la signalisation sur place.",
-        "Marquage de guidage des personnes malvoyantes pas encore adapté."
-      ]
-    },
-    {
-      "id": "tpf-planned-37",
+      "id": "tpf-planned-24",
       "lines": [
         "472",
         "473"
