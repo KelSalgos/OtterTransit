@@ -1,22 +1,8 @@
 {
   "version": 1,
-  "observedAt": "2026-12-12T19:15:49.916Z",
-  "status": "active",
-  "alerts": [
-    {
-      "id": "tpf-current-0",
-      "lines": [
-        "233"
-      ],
-      "title": "Perturbation signalée sur le réseau TPF",
-      "summary": "Service de bus restreint sur la ligne 233",
-      "cause": "Dérangement au véhicule",
-      "details": [],
-      "start": null,
-      "end": "2026-12-12T19:00:00.000Z",
-      "approximate": true
-    }
-  ],
+  "observedAt": "2026-12-12T19:31:01.764Z",
+  "status": "clear",
+  "alerts": [],
   "coverage": "current-and-planned-48h",
   "plannedStatus": "available",
   "planned": [
