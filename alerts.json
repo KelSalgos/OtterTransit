@@ -1,8 +1,23 @@
 {
   "version": 1,
-  "observedAt": "2026-12-12T12:15:49.950Z",
-  "status": "clear",
-  "alerts": [],
+  "observedAt": "2026-12-12T12:31:09.280Z",
+  "status": "active",
+  "alerts": [
+    {
+      "id": "tpf-current-0",
+      "lines": [
+        "123",
+        "125"
+      ],
+      "title": "Perturbation signalée sur le réseau TPF",
+      "summary": "Service de bus restreint sur les lignes 123 et 125",
+      "cause": "Perturbation d’exploitation",
+      "details": [],
+      "start": null,
+      "end": "2026-12-12T14:15:00.000Z",
+      "approximate": true
+    }
+  ],
   "coverage": "current-and-planned-48h",
   "plannedStatus": "available",
   "planned": [
