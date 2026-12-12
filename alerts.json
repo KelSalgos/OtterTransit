@@ -1,13 +1,27 @@
 {
   "version": 1,
-  "observedAt": "2026-12-12T17:45:49.729Z",
-  "status": "clear",
-  "alerts": [],
+  "observedAt": "2026-12-12T17:59:57.866Z",
+  "status": "active",
+  "alerts": [
+    {
+      "id": "tpf-current-0",
+      "lines": [
+        "233"
+      ],
+      "title": "Perturbation signalée sur le réseau TPF",
+      "summary": "Service de bus restreint sur la ligne 233",
+      "cause": "Dérangement au véhicule",
+      "details": [],
+      "start": null,
+      "end": "2026-12-12T19:00:00.000Z",
+      "approximate": true
+    }
+  ],
   "coverage": "current-and-planned-48h",
   "plannedStatus": "available",
   "planned": [
     {
-      "id": "tpf-planned-23",
+      "id": "tpf-planned-21",
       "lines": [
         "336",
         "471",
@@ -29,7 +43,7 @@
       ]
     },
     {
-      "id": "tpf-planned-21",
+      "id": "tpf-planned-19",
       "lines": [
         "553"
       ],
@@ -47,7 +61,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-34",
+      "id": "tpf-planned-32",
       "lines": [
         "6"
       ],
@@ -65,7 +79,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-19",
+      "id": "tpf-planned-17",
       "lines": [
         "9"
       ],
@@ -83,7 +97,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-18",
+      "id": "tpf-planned-16",
       "lines": [
         "336"
       ],
@@ -103,7 +117,7 @@
       ]
     },
     {
-      "id": "tpf-planned-30",
+      "id": "tpf-planned-27",
       "lines": [
         "9",
         "10"
@@ -124,7 +138,7 @@
       ]
     },
     {
-      "id": "tpf-planned-16",
+      "id": "tpf-planned-14",
       "lines": [
         "RE2",
         "RE3"
@@ -138,7 +152,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-29",
+      "id": "tpf-planned-26",
       "lines": [
         "9"
       ],
@@ -156,7 +170,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-14",
+      "id": "tpf-planned-12",
       "lines": [
         "474"
       ],
@@ -174,7 +188,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-12",
+      "id": "tpf-planned-10",
       "lines": [
         "496"
       ],
@@ -194,7 +208,7 @@
       ]
     },
     {
-      "id": "tpf-planned-13",
+      "id": "tpf-planned-11",
       "lines": [
         "496"
       ],
@@ -215,7 +229,7 @@
       ]
     },
     {
-      "id": "tpf-planned-11",
+      "id": "tpf-planned-9",
       "lines": [
         "S20",
         "S21"
@@ -237,7 +251,7 @@
       ]
     },
     {
-      "id": "tpf-planned-36",
+      "id": "tpf-planned-34",
       "lines": [
         "123",
         "125",
@@ -261,34 +275,6 @@
       ]
     },
     {
-      "id": "tpf-planned-28",
-      "lines": [
-        "1",
-        "2",
-        "4",
-        "6",
-        "123",
-        "124",
-        "127",
-        "181",
-        "182"
-      ],
-      "start": "2026-12-12T16:00:00.000Z",
-      "end": "2026-12-12T18:00:00.000Z",
-      "cause": "Manifestation",
-      "timing": "continuous",
-      "windows": [
-        {
-          "start": "2026-12-12T16:00:00.000Z",
-          "end": "2026-12-12T18:00:00.000Z"
-        }
-      ],
-      "summary": "Service de bus restreint dans la région de Fribourg centre-ville",
-      "details": [
-        "Retards possibles."
-      ]
-    },
-    {
       "id": "tpf-planned-6",
       "lines": [
         "530"
@@ -309,7 +295,7 @@
       ]
     },
     {
-      "id": "tpf-planned-32",
+      "id": "tpf-planned-30",
       "lines": [
         "236",
         "237"
@@ -331,7 +317,7 @@
       ]
     },
     {
-      "id": "tpf-planned-33",
+      "id": "tpf-planned-31",
       "lines": [
         "267"
       ],
