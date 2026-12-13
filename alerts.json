@@ -1,22 +1,8 @@
 {
   "version": 1,
-  "observedAt": "2026-12-13T08:45:42.514Z",
-  "status": "active",
-  "alerts": [
-    {
-      "id": "tpf-current-0",
-      "lines": [
-        "260"
-      ],
-      "title": "Perturbation signalée sur le réseau TPF",
-      "summary": "Service de bus restreint sur la ligne 260",
-      "cause": "Manifestation",
-      "details": [],
-      "start": null,
-      "end": "2026-12-13T08:45:00.000Z",
-      "approximate": true
-    }
-  ],
+  "observedAt": "2026-12-13T09:01:18.861Z",
+  "status": "clear",
+  "alerts": [],
   "coverage": "current-and-planned-48h",
   "plannedStatus": "available",
   "planned": [
