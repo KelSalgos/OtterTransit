@@ -1,13 +1,13 @@
 {
   "version": 1,
-  "observedAt": "2026-12-13T03:45:42.450Z",
+  "observedAt": "2026-12-13T04:01:10.859Z",
   "status": "clear",
   "alerts": [],
   "coverage": "current-and-planned-48h",
   "plannedStatus": "available",
   "planned": [
     {
-      "id": "tpf-planned-21",
+      "id": "tpf-planned-29",
       "lines": [
         "336",
         "471",
@@ -29,7 +29,7 @@
       ]
     },
     {
-      "id": "tpf-planned-19",
+      "id": "tpf-planned-25",
       "lines": [
         "553"
       ],
@@ -47,7 +47,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-30",
+      "id": "tpf-planned-24",
       "lines": [
         "336"
       ],
@@ -67,7 +67,7 @@
       ]
     },
     {
-      "id": "tpf-planned-17",
+      "id": "tpf-planned-31",
       "lines": [
         "RE2",
         "RE3"
@@ -81,7 +81,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-32",
+      "id": "tpf-planned-30",
       "lines": [
         "474"
       ],
@@ -99,7 +99,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-14",
+      "id": "tpf-planned-20",
       "lines": [
         "496"
       ],
@@ -119,7 +119,7 @@
       ]
     },
     {
-      "id": "tpf-planned-15",
+      "id": "tpf-planned-21",
       "lines": [
         "496"
       ],
@@ -140,7 +140,7 @@
       ]
     },
     {
-      "id": "tpf-planned-13",
+      "id": "tpf-planned-33",
       "lines": [
         "S20",
         "S21"
@@ -162,31 +162,7 @@
       ]
     },
     {
-      "id": "tpf-planned-33",
-      "lines": [
-        "123",
-        "125",
-        "127",
-        "129",
-        "N11"
-      ],
-      "start": "2026-12-12T09:00:00.000Z",
-      "end": "2026-12-13T04:00:00.000Z",
-      "cause": "Manifestation",
-      "timing": "continuous",
-      "windows": [
-        {
-          "start": "2026-12-12T09:00:00.000Z",
-          "end": "2026-12-13T04:00:00.000Z"
-        }
-      ],
-      "summary": "Arrêt Plaffeien, Dorf déplacé",
-      "details": [
-        "Arrêt provisoire : Plaffeien, Dorf 200 mètres plus loin"
-      ]
-    },
-    {
-      "id": "tpf-planned-24",
+      "id": "tpf-planned-4",
       "lines": [
         "6"
       ],
@@ -204,7 +180,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-8",
+      "id": "tpf-planned-5",
       "lines": [
         "9"
       ],
@@ -222,7 +198,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-9",
+      "id": "tpf-planned-6",
       "lines": [
         "9",
         "10"
@@ -243,7 +219,7 @@
       ]
     },
     {
-      "id": "tpf-planned-25",
+      "id": "tpf-planned-8",
       "lines": [
         "9"
       ],
@@ -261,7 +237,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-6",
+      "id": "tpf-planned-23",
       "lines": [
         "530"
       ],
@@ -281,7 +257,7 @@
       ]
     },
     {
-      "id": "tpf-planned-27",
+      "id": "tpf-planned-12",
       "lines": [
         "236",
         "237"
@@ -303,7 +279,7 @@
       ]
     },
     {
-      "id": "tpf-planned-28",
+      "id": "tpf-planned-22",
       "lines": [
         "267"
       ],
