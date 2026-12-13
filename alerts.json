@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "observedAt": "2026-12-13T19:45:46.348Z",
+  "observedAt": "2026-12-13T20:01:03.331Z",
   "status": "clear",
   "alerts": [],
   "coverage": "current-and-planned-48h",
@@ -235,26 +235,6 @@
       ],
       "summary": "Interruption · ligne 9 entre Givisiez, rte des Fluides et Corminboeuf, Jo-Siffert",
       "details": []
-    },
-    {
-      "id": "tpf-planned-4",
-      "lines": [
-        "530"
-      ],
-      "start": "2026-12-13T04:00:00.000Z",
-      "end": "2026-12-13T20:00:00.000Z",
-      "cause": "Manifestation",
-      "timing": "continuous",
-      "windows": [
-        {
-          "start": "2026-12-13T04:00:00.000Z",
-          "end": "2026-12-13T20:00:00.000Z"
-        }
-      ],
-      "summary": "Arrêt Mur, village déplacé",
-      "details": [
-        "Arrêt provisoire : Mur, village 150 mètres plus loin Rte de Guévaux"
-      ]
     }
   ]
 }
