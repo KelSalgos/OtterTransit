@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "observedAt": "2026-12-13T05:45:46.441Z",
+  "observedAt": "2026-12-13T06:01:14.517Z",
   "status": "clear",
   "alerts": [],
   "coverage": "current-and-planned-48h",
@@ -264,7 +264,7 @@
       ],
       "start": "2026-12-13T06:00:00.000Z",
       "end": "2026-12-13T19:00:00.000Z",
-      "cause": "Perturbation annoncée",
+      "cause": "Perturbation d’exploitation",
       "timing": "continuous",
       "windows": [
         {
