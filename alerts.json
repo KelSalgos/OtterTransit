@@ -1,13 +1,13 @@
 {
   "version": 1,
-  "observedAt": "2026-12-13T20:45:49.193Z",
+  "observedAt": "2026-12-13T21:01:07.149Z",
   "status": "clear",
   "alerts": [],
   "coverage": "current-and-planned-48h",
   "plannedStatus": "available",
   "planned": [
     {
-      "id": "tpf-planned-22",
+      "id": "tpf-planned-20",
       "lines": [
         "336",
         "471",
@@ -29,7 +29,7 @@
       ]
     },
     {
-      "id": "tpf-planned-19",
+      "id": "tpf-planned-17",
       "lines": [
         "553"
       ],
@@ -47,7 +47,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-18",
+      "id": "tpf-planned-16",
       "lines": [
         "336"
       ],
@@ -67,7 +67,7 @@
       ]
     },
     {
-      "id": "tpf-planned-24",
+      "id": "tpf-planned-22",
       "lines": [
         "RE2",
         "RE3"
@@ -81,7 +81,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-23",
+      "id": "tpf-planned-21",
       "lines": [
         "474"
       ],
@@ -140,7 +140,7 @@
       ]
     },
     {
-      "id": "tpf-planned-26",
+      "id": "tpf-planned-24",
       "lines": [
         "S20",
         "S21"
@@ -219,7 +219,7 @@
       ]
     },
     {
-      "id": "tpf-planned-25",
+      "id": "tpf-planned-23",
       "lines": [
         "9"
       ],
