@@ -1,13 +1,13 @@
 {
   "version": 1,
-  "observedAt": "2026-12-13T18:45:38.812Z",
+  "observedAt": "2026-12-13T19:01:13.177Z",
   "status": "clear",
   "alerts": [],
   "coverage": "current-and-planned-48h",
   "plannedStatus": "available",
   "planned": [
     {
-      "id": "tpf-planned-24",
+      "id": "tpf-planned-22",
       "lines": [
         "336",
         "471",
@@ -29,7 +29,7 @@
       ]
     },
     {
-      "id": "tpf-planned-21",
+      "id": "tpf-planned-19",
       "lines": [
         "553"
       ],
@@ -47,7 +47,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-20",
+      "id": "tpf-planned-18",
       "lines": [
         "336"
       ],
@@ -67,7 +67,7 @@
       ]
     },
     {
-      "id": "tpf-planned-26",
+      "id": "tpf-planned-24",
       "lines": [
         "RE2",
         "RE3"
@@ -81,7 +81,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-25",
+      "id": "tpf-planned-23",
       "lines": [
         "474"
       ],
@@ -99,7 +99,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-16",
+      "id": "tpf-planned-14",
       "lines": [
         "496"
       ],
@@ -119,7 +119,7 @@
       ]
     },
     {
-      "id": "tpf-planned-17",
+      "id": "tpf-planned-15",
       "lines": [
         "496"
       ],
@@ -140,7 +140,7 @@
       ]
     },
     {
-      "id": "tpf-planned-28",
+      "id": "tpf-planned-26",
       "lines": [
         "S20",
         "S21"
@@ -219,7 +219,7 @@
       ]
     },
     {
-      "id": "tpf-planned-27",
+      "id": "tpf-planned-25",
       "lines": [
         "9"
       ],
@@ -237,7 +237,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-19",
+      "id": "tpf-planned-17",
       "lines": [
         "530"
       ],
@@ -254,28 +254,6 @@
       "summary": "Arrêt Mur, village déplacé",
       "details": [
         "Arrêt provisoire : Mur, village 150 mètres plus loin Rte de Guévaux"
-      ]
-    },
-    {
-      "id": "tpf-planned-18",
-      "lines": [
-        "236",
-        "237"
-      ],
-      "start": "2026-12-13T06:00:00.000Z",
-      "end": "2026-12-13T19:00:00.000Z",
-      "cause": "Perturbation d’exploitation",
-      "timing": "continuous",
-      "windows": [
-        {
-          "start": "2026-12-13T06:00:00.000Z",
-          "end": "2026-12-13T19:00:00.000Z"
-        }
-      ],
-      "summary": null,
-      "details": [
-        "Service non assuré : 236 et 237.",
-        "Utiliser les liaisons existantes."
       ]
     }
   ]
