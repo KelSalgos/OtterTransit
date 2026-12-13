@@ -1,22 +1,8 @@
 {
   "version": 1,
-  "observedAt": "2026-12-13T11:15:42.556Z",
-  "status": "active",
-  "alerts": [
-    {
-      "id": "tpf-current-0",
-      "lines": [
-        "RE2"
-      ],
-      "title": "Perturbation signalée sur le réseau TPF",
-      "summary": "Trafic ferroviaire restreint sur la ligne RE2",
-      "cause": "Dérangement au véhicule",
-      "details": [],
-      "start": null,
-      "end": "2026-12-13T11:45:00.000Z",
-      "approximate": true
-    }
-  ],
+  "observedAt": "2026-12-13T11:31:00.268Z",
+  "status": "clear",
+  "alerts": [],
   "coverage": "current-and-planned-48h",
   "plannedStatus": "available",
   "planned": [
