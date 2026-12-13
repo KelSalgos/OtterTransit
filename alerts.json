@@ -1,13 +1,13 @@
 {
   "version": 1,
-  "observedAt": "2026-12-13T00:01:19.155Z",
+  "observedAt": "2026-12-13T00:15:43.296Z",
   "status": "clear",
   "alerts": [],
   "coverage": "current-and-planned-48h",
-  "plannedStatus": "available",
+  "plannedStatus": "partial",
   "planned": [
     {
-      "id": "tpf-planned-21",
+      "id": "tpf-planned-29",
       "lines": [
         "336",
         "471",
@@ -29,7 +29,7 @@
       ]
     },
     {
-      "id": "tpf-planned-19",
+      "id": "tpf-planned-25",
       "lines": [
         "553"
       ],
@@ -47,7 +47,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-32",
+      "id": "tpf-planned-24",
       "lines": [
         "6"
       ],
@@ -65,7 +65,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-17",
+      "id": "tpf-planned-6",
       "lines": [
         "9"
       ],
@@ -83,7 +83,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-16",
+      "id": "tpf-planned-14",
       "lines": [
         "336"
       ],
@@ -103,7 +103,7 @@
       ]
     },
     {
-      "id": "tpf-planned-27",
+      "id": "tpf-planned-13",
       "lines": [
         "9",
         "10"
@@ -124,7 +124,7 @@
       ]
     },
     {
-      "id": "tpf-planned-14",
+      "id": "tpf-planned-31",
       "lines": [
         "RE2",
         "RE3"
@@ -138,7 +138,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-26",
+      "id": "tpf-planned-30",
       "lines": [
         "9"
       ],
@@ -156,7 +156,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-12",
+      "id": "tpf-planned-18",
       "lines": [
         "474"
       ],
@@ -174,7 +174,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-10",
+      "id": "tpf-planned-22",
       "lines": [
         "496"
       ],
@@ -194,7 +194,7 @@
       ]
     },
     {
-      "id": "tpf-planned-11",
+      "id": "tpf-planned-23",
       "lines": [
         "496"
       ],
@@ -215,29 +215,7 @@
       ]
     },
     {
-      "id": "tpf-planned-9",
-      "lines": [
-        "S20",
-        "S21"
-      ],
-      "start": "2026-12-11T10:00:00.000Z",
-      "end": "2027-04-01T02:00:00.000Z",
-      "cause": "Travaux",
-      "timing": "continuous",
-      "windows": [
-        {
-          "start": "2026-12-11T10:00:00.000Z",
-          "end": "2027-04-01T02:00:00.000Z"
-        }
-      ],
-      "summary": "Accès restreint à la gare Cressier FR",
-      "details": [
-        "Respecter la signalisation sur place.",
-        "Marquage de guidage des personnes malvoyantes pas encore adapté."
-      ]
-    },
-    {
-      "id": "tpf-planned-34",
+      "id": "tpf-planned-28",
       "lines": [
         "123",
         "125",
@@ -261,7 +239,7 @@
       ]
     },
     {
-      "id": "tpf-planned-6",
+      "id": "tpf-planned-20",
       "lines": [
         "530"
       ],
@@ -281,7 +259,7 @@
       ]
     },
     {
-      "id": "tpf-planned-30",
+      "id": "tpf-planned-11",
       "lines": [
         "236",
         "237"
@@ -303,7 +281,7 @@
       ]
     },
     {
-      "id": "tpf-planned-31",
+      "id": "tpf-planned-19",
       "lines": [
         "267"
       ],
