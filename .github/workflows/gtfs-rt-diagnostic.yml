@@ -1,0 +1,40 @@
+name: GTFS-RT diagnostic TPF
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  diagnostic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test parser
+        run: python3 scripts/gtfs-rt-diagnostic.py --self-test
+      - name: Fetch one realtime snapshot (no credentials in output)
+        env:
+          GTFS_RT_API_KEY: ${{ secrets.GTFS_RT_API_KEY }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ -z "$GTFS_RT_API_KEY" ]; then
+            echo "Missing Actions secret GTFS_RT_API_KEY"
+            exit 1
+          fi
+          mkdir -p diagnostic
+          curl --fail --silent --show-error --location --compressed --proto '=https' --proto-redir '=https' --connect-timeout 20 --max-time 90 \
+            -H "Authorization: Bearer $GTFS_RT_API_KEY" \
+            -H "User-Agent: OtterTransit-Diagnostic" \
+            'https://api.opentransportdata.swiss/la/gtfs-rt?format=JSON' -o diagnostic/gtfs-rt.json
+          python3 -c 'import json; d=json.load(open("diagnostic/gtfs-rt.json")); assert isinstance(d,dict) and any(k.lower()=="header" for k in d), "Invalid feed"'
+      - name: Match snapshot against static timetable
+        run: python3 scripts/gtfs-rt-diagnostic.py diagnostic/gtfs-rt.json | tee diagnostic/report.txt
+      - name: Save snapshot and report
+        if: ${{ always() && hashFiles('diagnostic/gtfs-rt.json') != '' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: gtfs-rt-tpf-diagnostic
+          path: |
+            diagnostic/gtfs-rt.json
+            diagnostic/report.txt
+          retention-days: 3
