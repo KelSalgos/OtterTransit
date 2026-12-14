@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "observedAt": "2026-12-14T12:01:11.700Z",
+  "observedAt": "2026-12-14T12:15:41.372Z",
   "status": "clear",
   "alerts": [],
   "coverage": "current-and-planned-48h",
@@ -185,16 +185,16 @@
         "9"
       ],
       "start": "2026-12-13T03:00:00.000Z",
-      "end": "2026-12-31T04:00:00.000Z",
+      "end": "2026-12-15T01:00:00.000Z",
       "cause": "Travaux",
       "timing": "continuous",
       "windows": [
         {
           "start": "2026-12-13T03:00:00.000Z",
-          "end": "2026-12-31T04:00:00.000Z"
+          "end": "2026-12-15T01:00:00.000Z"
         }
       ],
-      "summary": "Arrêt Fribourg, Jardin botanique non desservi · direction Villars-sur-Glâne,Petit-Moncor",
+      "summary": "Arrêt Fribourg, Jardin botanique non desservi",
       "details": []
     },
     {
