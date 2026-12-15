@@ -9,6 +9,9 @@ on:
       - 'scripts/collect-tpf.mjs'
       - 'scripts/collect-tpf-browser.py'
       - 'scripts/tpf-parse.mjs'
+      - 'scripts/tpf-overrides.mjs'
+      - 'scripts/apply-tpf-overrides.mjs'
+      - 'config/tpf-overrides.json'
   schedule:
     # Avoid the usual quarter-hour schedule peaks; execution remains best-effort.
     - cron: '7,22,37,52 * * * *'
@@ -41,6 +44,8 @@ jobs:
               echo "::warning::Planned notices could not be rendered; publishing current data with unknown planned coverage."
             fi
           fi
+      - name: Apply bounded manual corrections
+        run: node scripts/apply-tpf-overrides.mjs "$RUNNER_TEMP/alerts.json" config/tpf-overrides.json
       - name: Publish isolated traffic data branch
         shell: bash
         run: |

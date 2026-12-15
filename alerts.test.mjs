@@ -228,3 +228,14 @@ assert.equal(diag.plannedDiagnostics.skippedCount,3);
 assert.deepEqual(diag.plannedDiagnostics.records.map(r=>r.reason),['missing-or-ambiguous-lines','invalid-period','outside-horizon']);
 assert.equal(diag.planned.length,1);
 console.log('TPF planned diagnostic metadata OK');
+
+import {sourceKey,validateCorrection,applyCorrections} from './scripts/tpf-overrides.mjs';
+const mn=Date.parse('2026-12-15T17:00:00Z'),orig={id:'tpf-planned-7',lines:['RE2','RE3'],summary:'Travaux',cause:'Travaux',details:[],start:'2026-12-15T00:00:00Z',end:'2026-12-18T00:00:00Z',timing:'unconfirmed',windows:[]};
+const fix=validateCorrection('planned',{...orig,lines:['RE2'],timing:'daily',windows:[{start:'2026-12-15T20:00:00Z',end:'2026-12-16T02:00:00Z'}],expiresAt:'2026-12-16T02:00:00Z'},mn);
+const cfg={rules:[{kind:'planned',key:sourceKey('planned',orig),...fix,savedAt:new Date(mn).toISOString()}]};
+const f=applyCorrections({alerts:[],planned:[{...orig,id:'tpf-planned-2'}]},cfg,mn);assert.deepEqual(f.planned[0].lines,['RE2']);assert.equal(f.manualCorrections.applied,1);assert.deepEqual(f.planned[0].manualOriginal.lines,['RE2','RE3']);
+assert.equal(applyCorrections({alerts:[],planned:[{...orig,summary:'Changed'}]},cfg,mn).manualCorrections.applied,0);
+assert.equal(applyCorrections({alerts:[],planned:[orig,orig]},cfg,mn).manualCorrections.applied,0);
+assert.equal(applyCorrections({alerts:[],planned:[orig]},cfg,mn+86400000).manualCorrections.applied,0);
+assert.throws(()=>validateCorrection('planned',{...orig,expiresAt:'2026-12-20T00:00:00Z'},mn));
+console.log('TPF manual correction validation and identity OK');

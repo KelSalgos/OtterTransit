@@ -20,3 +20,10 @@ test('only reads; malformed authorization fails closed',async()=>{
  assert.equal((await worker.fetch(req('/','kel:'+env.ATELIER_PASSWORD,'POST'),env)).status,405);
  assert.equal((await worker.fetch(req('/constructor','kel:'+env.ATELIER_PASSWORD),env)).status,404);
 });
+
+test('correction endpoint requires auth and rejects cross-origin writes',async()=>{
+ assert.equal((await worker.fetch(req('/api/corrections'),env)).status,401);
+ assert.equal((await worker.fetch(req('/api/corrections','kel:'+env.ATELIER_PASSWORD,'POST'),env)).status,403);
+ const request=new Request('https://atelier.example/api/corrections',{method:'POST',headers:{Authorization:'Basic '+Buffer.from('kel:'+env.ATELIER_PASSWORD).toString('base64'),Origin:'https://atelier.example','Content-Type':'application/json','X-Otter-Edit':'1'},body:'{}'});
+ assert.equal((await worker.fetch(request,env)).status,503);
+});
