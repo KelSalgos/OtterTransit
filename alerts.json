@@ -1,32 +1,30 @@
 {
   "version": 1,
-  "observedAt": "2026-12-15T15:45:39.602Z",
+  "observedAt": "2026-12-15T16:01:22.206Z",
   "status": "clear",
   "alerts": [],
   "coverage": "current-and-planned-48h",
   "plannedStatus": "available",
   "planned": [
     {
-      "id": "tpf-planned-19",
+      "id": "tpf-planned-17",
       "lines": [
         "336",
         "471",
         "N25"
       ],
       "start": "2026-03-26T04:00:00.000Z",
-      "end": "2026-12-18T16:00:00.000Z",
+      "end": "2027-02-01T06:00:00.000Z",
       "cause": "Travaux",
       "timing": "continuous",
       "windows": [
         {
           "start": "2026-03-26T04:00:00.000Z",
-          "end": "2026-12-18T16:00:00.000Z"
+          "end": "2027-02-01T06:00:00.000Z"
         }
       ],
       "summary": "Arrêt Vuippens, village déplacé",
-      "details": [
-        "Arrêt provisoire : Vuippens, village 100 mètres plus loin Rte de Saint-Ignace"
-      ]
+      "details": []
     },
     {
       "id": "tpf-planned-16",
@@ -67,7 +65,7 @@
       ]
     },
     {
-      "id": "tpf-planned-21",
+      "id": "tpf-planned-19",
       "lines": [
         "RE2",
         "RE3"
@@ -81,7 +79,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-20",
+      "id": "tpf-planned-18",
       "lines": [
         "474"
       ],
@@ -140,7 +138,7 @@
       ]
     },
     {
-      "id": "tpf-planned-23",
+      "id": "tpf-planned-21",
       "lines": [
         "S20",
         "S21"
@@ -201,7 +199,7 @@
       ]
     },
     {
-      "id": "tpf-planned-22",
+      "id": "tpf-planned-20",
       "lines": [
         "9"
       ],
