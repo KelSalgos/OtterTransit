@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "observedAt": "2026-12-15T17:17:32.710Z",
+  "observedAt": "2026-12-15T17:25:41.197Z",
   "status": "active",
   "alerts": [
     {
@@ -98,7 +98,25 @@
       "timing": "unconfirmed",
       "windows": [],
       "summary": "Service restreint entre Romont FR et Fribourg/Freiburg",
-      "details": []
+      "details": [],
+      "manualOriginal": {
+        "id": "tpf-planned-9",
+        "lines": [
+          "RE2",
+          "RE3"
+        ],
+        "start": "2026-10-18T20:30:00.000Z",
+        "end": "2026-12-17T22:45:00.000Z",
+        "cause": "Travaux",
+        "timing": "unconfirmed",
+        "windows": [],
+        "summary": "Service restreint entre Romont FR et Fribourg/Freiburg",
+        "details": []
+      },
+      "manualCorrection": {
+        "savedAt": "2026-12-15T17:25:20.344Z",
+        "expiresAt": "2026-12-17T17:25:07.406Z"
+      }
     },
     {
       "id": "tpf-planned-18",
@@ -472,6 +490,6 @@
     ]
   },
   "manualCorrections": {
-    "applied": 0
+    "applied": 1
   }
 }
