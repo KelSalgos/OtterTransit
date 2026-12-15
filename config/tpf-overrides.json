@@ -1,4 +1,24 @@
 {
   "version": 1,
-  "rules": []
+  "rules": [
+    {
+      "key": "[\"planned\",[\"RE2\",\"RE3\"],\"2026-10-18T20:30:00.000Z\",\"2026-12-17T22:45:00.000Z\",\"Service restreint entre Romont FR et Fribourg/Freiburg\",\"Travaux\",\"unconfirmed\"]",
+      "kind": "planned",
+      "patch": {
+        "lines": [
+          "RE2",
+          "RE3"
+        ],
+        "summary": "Service restreint entre Romont FR et Fribourg/Freiburg",
+        "cause": "Travaux",
+        "details": [],
+        "start": "2026-10-18T20:30:00.000Z",
+        "end": "2026-12-17T22:45:00.000Z",
+        "timing": "unconfirmed",
+        "windows": []
+      },
+      "expiresAt": "2026-12-17T17:25:07.406Z",
+      "savedAt": "2026-12-15T17:25:20.344Z"
+    }
+  ]
 }
