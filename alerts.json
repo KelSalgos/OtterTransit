@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "observedAt": "2026-12-15T17:15:51.611Z",
+  "observedAt": "2026-12-15T17:17:32.710Z",
   "status": "active",
   "alerts": [
     {
@@ -26,7 +26,7 @@
     }
   ],
   "coverage": "current-and-planned-48h",
-  "plannedStatus": "available",
+  "plannedStatus": "partial",
   "planned": [
     {
       "id": "tpf-planned-13",
@@ -241,9 +241,9 @@
   ],
   "plannedDiagnostics": {
     "reason": null,
-    "partialSource": false,
+    "partialSource": true,
     "cardCount": 21,
-    "skippedCount": 0,
+    "skippedCount": 1,
     "records": [
       {
         "id": "tpf-planned-0",
@@ -470,5 +470,8 @@
         "reason": "outside-horizon"
       }
     ]
+  },
+  "manualCorrections": {
+    "applied": 0
   }
 }
