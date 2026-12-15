@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "observedAt": "2026-12-15T19:31:05.765Z",
+  "observedAt": "2026-12-15T19:45:41.886Z",
   "status": "clear",
   "alerts": [],
   "coverage": "current-and-planned-48h",
@@ -45,7 +45,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-18",
+      "id": "tpf-planned-17",
       "lines": [
         "336"
       ],
@@ -97,7 +97,7 @@
       }
     },
     {
-      "id": "tpf-planned-20",
+      "id": "tpf-planned-19",
       "lines": [
         "474"
       ],
@@ -178,7 +178,7 @@
       ]
     },
     {
-      "id": "tpf-planned-15",
+      "id": "tpf-planned-14",
       "lines": [
         "6"
       ],
@@ -217,7 +217,7 @@
       ]
     },
     {
-      "id": "tpf-planned-21",
+      "id": "tpf-planned-20",
       "lines": [
         "9"
       ],
@@ -238,7 +238,7 @@
   "plannedDiagnostics": {
     "reason": null,
     "partialSource": false,
-    "cardCount": 22,
+    "cardCount": 21,
     "skippedCount": 0,
     "records": [
       {
@@ -408,13 +408,6 @@
       },
       {
         "id": "tpf-planned-14",
-        "start": "2026-12-18T17:00:00.000Z",
-        "end": "2026-12-18T23:00:00.000Z",
-        "lines": [],
-        "reason": "outside-horizon"
-      },
-      {
-        "id": "tpf-planned-15",
         "start": "2026-12-13T03:00:00.000Z",
         "end": "2027-03-26T16:00:00.000Z",
         "lines": [
@@ -422,6 +415,18 @@
         ],
         "cause": "Travaux",
         "summary": "Arrêts non desservis : Fribourg, Route-de-Tavel | Vieux-Chênes | Musy 24 · direction Fribourg, Musy 24",
+        "timing": "continuous",
+        "reason": "duplicate"
+      },
+      {
+        "id": "tpf-planned-15",
+        "start": "2026-12-13T03:00:00.000Z",
+        "end": "2026-12-31T16:00:00.000Z",
+        "lines": [
+          "9"
+        ],
+        "cause": "Travaux",
+        "summary": "Interruption · ligne 9 entre Givisiez, rte des Fluides et Corminboeuf, Jo-Siffert",
         "timing": "continuous",
         "reason": "duplicate"
       },
@@ -439,18 +444,6 @@
       },
       {
         "id": "tpf-planned-17",
-        "start": "2026-12-13T03:00:00.000Z",
-        "end": "2026-12-31T16:00:00.000Z",
-        "lines": [
-          "9"
-        ],
-        "cause": "Travaux",
-        "summary": "Interruption · ligne 9 entre Givisiez, rte des Fluides et Corminboeuf, Jo-Siffert",
-        "timing": "continuous",
-        "reason": "duplicate"
-      },
-      {
-        "id": "tpf-planned-18",
         "start": "2026-08-27T03:00:00.000Z",
         "end": "2027-07-10T16:00:00.000Z",
         "lines": [
@@ -462,7 +455,7 @@
         "reason": "duplicate"
       },
       {
-        "id": "tpf-planned-19",
+        "id": "tpf-planned-18",
         "start": "2026-12-13T03:00:00.000Z",
         "end": "2026-12-31T16:00:00.000Z",
         "lines": [
@@ -474,7 +467,7 @@
         "reason": "duplicate"
       },
       {
-        "id": "tpf-planned-20",
+        "id": "tpf-planned-19",
         "start": "2026-10-21T03:00:00.000Z",
         "end": "2027-10-21T03:00:00.000Z",
         "lines": [
@@ -486,7 +479,7 @@
         "reason": "duplicate"
       },
       {
-        "id": "tpf-planned-21",
+        "id": "tpf-planned-20",
         "start": "2026-12-13T03:00:00.000Z",
         "end": "2026-12-31T16:00:00.000Z",
         "lines": [
