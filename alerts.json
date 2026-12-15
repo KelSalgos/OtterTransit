@@ -1,12 +1,11 @@
 {
   "version": 1,
-  "observedAt": "2026-12-15T17:01:09.767Z",
+  "observedAt": "2026-12-15T17:15:51.611Z",
   "status": "active",
   "alerts": [
     {
       "id": "tpf-current-0",
       "lines": [
-        "1",
         "2",
         "3",
         "5",
@@ -16,16 +15,18 @@
         "11"
       ],
       "title": "Perturbation signalée sur le réseau TPF",
-      "summary": "Service de bus restreint sur les lignes 1, 2, 3, 5, 6, 9, 10 et 11",
+      "summary": "Service de bus restreint sur les lignes 2, 3, 5, 6, 9, 10 et 11",
       "cause": "Un trafic routier important",
-      "details": [],
+      "details": [
+        "Retards possibles."
+      ],
       "start": null,
-      "end": null,
-      "approximate": false
+      "end": "2026-12-15T18:00:00.000Z",
+      "approximate": true
     }
   ],
   "coverage": "current-and-planned-48h",
-  "plannedStatus": "partial",
+  "plannedStatus": "available",
   "planned": [
     {
       "id": "tpf-planned-13",
@@ -66,7 +67,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-14",
+      "id": "tpf-planned-16",
       "lines": [
         "336"
       ],
@@ -100,7 +101,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-15",
+      "id": "tpf-planned-18",
       "lines": [
         "474"
       ],
@@ -240,9 +241,9 @@
   ],
   "plannedDiagnostics": {
     "reason": null,
-    "partialSource": true,
-    "cardCount": 16,
-    "skippedCount": 1,
+    "partialSource": false,
+    "cardCount": 21,
+    "skippedCount": 0,
     "records": [
       {
         "id": "tpf-planned-0",
@@ -411,6 +412,20 @@
       },
       {
         "id": "tpf-planned-14",
+        "start": "2026-12-18T17:00:00.000Z",
+        "end": "2026-12-18T23:00:00.000Z",
+        "lines": [],
+        "reason": "outside-horizon"
+      },
+      {
+        "id": "tpf-planned-15",
+        "start": "2026-12-18T17:00:00.000Z",
+        "end": "2026-12-18T23:00:00.000Z",
+        "lines": [],
+        "reason": "outside-horizon"
+      },
+      {
+        "id": "tpf-planned-16",
         "start": "2026-08-27T03:00:00.000Z",
         "end": "2027-07-10T16:00:00.000Z",
         "lines": [
@@ -422,7 +437,14 @@
         "reason": "duplicate"
       },
       {
-        "id": "tpf-planned-15",
+        "id": "tpf-planned-17",
+        "start": "2026-12-18T17:00:00.000Z",
+        "end": "2026-12-18T23:00:00.000Z",
+        "lines": [],
+        "reason": "outside-horizon"
+      },
+      {
+        "id": "tpf-planned-18",
         "start": "2026-10-21T03:00:00.000Z",
         "end": "2027-10-21T03:00:00.000Z",
         "lines": [
@@ -432,6 +454,20 @@
         "summary": "Arrêt Moudon, Sorbiers non desservi",
         "timing": "continuous",
         "reason": "duplicate"
+      },
+      {
+        "id": "tpf-planned-19",
+        "start": "2026-12-18T17:00:00.000Z",
+        "end": "2026-12-18T23:00:00.000Z",
+        "lines": [],
+        "reason": "outside-horizon"
+      },
+      {
+        "id": "tpf-planned-20",
+        "start": "2026-12-18T17:00:00.000Z",
+        "end": "2026-12-18T23:00:00.000Z",
+        "lines": [],
+        "reason": "outside-horizon"
       }
     ]
   }
