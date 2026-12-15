@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "observedAt": "2026-12-15T17:31:08.067Z",
+  "observedAt": "2026-12-15T17:45:50.796Z",
   "status": "active",
   "alerts": [
     {
@@ -8,14 +8,10 @@
       "lines": [
         "2",
         "3",
-        "5",
-        "6",
-        "9",
-        "10",
-        "11"
+        "6"
       ],
       "title": "Perturbation signalée sur le réseau TPF",
-      "summary": "Service de bus restreint sur les lignes 2, 3, 5, 6, 9, 10 et 11",
+      "summary": "Service de bus restreint sur les lignes 2, 3 et 6",
       "cause": "Un trafic routier important",
       "details": [
         "Retards possibles."
@@ -67,7 +63,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-16",
+      "id": "tpf-planned-18",
       "lines": [
         "336"
       ],
@@ -119,7 +115,7 @@
       }
     },
     {
-      "id": "tpf-planned-18",
+      "id": "tpf-planned-20",
       "lines": [
         "474"
       ],
@@ -239,7 +235,7 @@
       ]
     },
     {
-      "id": "tpf-planned-4",
+      "id": "tpf-planned-21",
       "lines": [
         "9"
       ],
@@ -260,7 +256,7 @@
   "plannedDiagnostics": {
     "reason": null,
     "partialSource": false,
-    "cardCount": 21,
+    "cardCount": 22,
     "skippedCount": 0,
     "records": [
       {
@@ -444,6 +440,30 @@
       },
       {
         "id": "tpf-planned-16",
+        "start": "2026-12-13T03:00:00.000Z",
+        "end": "2026-12-31T16:00:00.000Z",
+        "lines": [
+          "9"
+        ],
+        "cause": "Travaux",
+        "summary": "Interruption · ligne 9 entre Givisiez, rte des Fluides et Corminboeuf, Jo-Siffert",
+        "timing": "continuous",
+        "reason": "duplicate"
+      },
+      {
+        "id": "tpf-planned-17",
+        "start": "2026-12-13T03:00:00.000Z",
+        "end": "2026-12-31T16:00:00.000Z",
+        "lines": [
+          "9"
+        ],
+        "cause": "Travaux",
+        "summary": "Interruption · ligne 9 entre Givisiez, rte des Fluides et Corminboeuf, Jo-Siffert",
+        "timing": "continuous",
+        "reason": "duplicate"
+      },
+      {
+        "id": "tpf-planned-18",
         "start": "2026-08-27T03:00:00.000Z",
         "end": "2027-07-10T16:00:00.000Z",
         "lines": [
@@ -455,14 +475,19 @@
         "reason": "duplicate"
       },
       {
-        "id": "tpf-planned-17",
-        "start": "2026-12-18T17:00:00.000Z",
-        "end": "2026-12-18T23:00:00.000Z",
-        "lines": [],
-        "reason": "outside-horizon"
+        "id": "tpf-planned-19",
+        "start": "2026-12-13T03:00:00.000Z",
+        "end": "2026-12-31T16:00:00.000Z",
+        "lines": [
+          "9"
+        ],
+        "cause": "Travaux",
+        "summary": "Interruption · ligne 9 entre Givisiez, rte des Fluides et Corminboeuf, Jo-Siffert",
+        "timing": "continuous",
+        "reason": "duplicate"
       },
       {
-        "id": "tpf-planned-18",
+        "id": "tpf-planned-20",
         "start": "2026-10-21T03:00:00.000Z",
         "end": "2027-10-21T03:00:00.000Z",
         "lines": [
@@ -474,18 +499,16 @@
         "reason": "duplicate"
       },
       {
-        "id": "tpf-planned-19",
-        "start": "2026-12-18T17:00:00.000Z",
-        "end": "2026-12-18T23:00:00.000Z",
-        "lines": [],
-        "reason": "outside-horizon"
-      },
-      {
-        "id": "tpf-planned-20",
-        "start": "2026-12-18T17:00:00.000Z",
-        "end": "2026-12-18T23:00:00.000Z",
-        "lines": [],
-        "reason": "outside-horizon"
+        "id": "tpf-planned-21",
+        "start": "2026-12-13T03:00:00.000Z",
+        "end": "2026-12-31T16:00:00.000Z",
+        "lines": [
+          "9"
+        ],
+        "cause": "Travaux",
+        "summary": "Interruption · ligne 9 entre Givisiez, rte des Fluides et Corminboeuf, Jo-Siffert",
+        "timing": "continuous",
+        "reason": "duplicate"
       }
     ]
   },
