@@ -4,6 +4,7 @@ on:
     branches: [main]
     paths:
       - 'proxy/**'
+      - 'workers/atelier/**'
       - 'ojp-*.mjs'
       - 'app.mjs'
       - 'core*.mjs'
@@ -24,7 +25,7 @@ jobs:
     timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
-      - run: node core.test.mjs && node alerts.test.mjs && node journey.test.mjs && node radar.test.mjs && node favorite-sort.test.mjs && node --check app.mjs && node --check journey.mjs && node --check radar.mjs && node --test release-check.test.mjs
+      - run: node core.test.mjs && node alerts.test.mjs && node journey.test.mjs && node radar.test.mjs && node favorite-sort.test.mjs && node --check app.mjs && node --check journey.mjs && node --check radar.mjs && node --test release-check.test.mjs workers/atelier/worker.test.mjs
       - run: npm install --ignore-scripts --no-audit --no-fund
         working-directory: proxy
       - run: npm test && node --check worker.mjs
