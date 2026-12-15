@@ -149,17 +149,17 @@ export function parsePlanned(text,observedAt){
  const now=Date.parse(observedAt),horizon=now+48.5*3600000;
  const section=String(text).split(/travaux et manifestations/i).at(-1);
  const details=section.match(/informations détaillées/i);
- if(!details||!Number.isFinite(now))return {plannedStatus:'unknown',planned:[]};
+ if(!details||!Number.isFinite(now))return {plannedStatus:'unknown',planned:[],plannedDiagnostics:{reason:'missing-section-or-invalid-time',records:[]}};
  const body=section.slice(details.index+details[0].length).split(/questions fréquemment posées/i)[0];
  const starts=[...body.matchAll(new RegExp('\\bDu\\s*:\\s*'+dateField,'gi'))];
- const found=new Map();let skipped=/OTTER_PARTIAL_COVERAGE/.test(body)?1:0;
+ const found=new Map();const records=[];const partialSource=/OTTER_PARTIAL_COVERAGE/.test(body);let skipped=partialSource?1:0;
  for(let i=0;i<starts.length;i++){
   const m=starts[i],block=body.slice(m.index,starts[i+1]?.index??body.length);
   const e=block.match(new RegExp('\\bAu\\s*:\\s*'+dateField,'i'));
   const start=field(m,1),end=e?field(e,1):null;
-  if(!start||!end||Date.parse(end)<=Date.parse(start)){skipped++;continue}
+  if(!start||!end||Date.parse(end)<=Date.parse(start)){skipped++;records.push({id:'tpf-planned-'+i,start,end,lines:[],reason:'invalid-period'});continue}
   const a=Date.parse(start),b=Date.parse(end);
-  if(b<=now||a>horizon)continue;
+  if(b<=now||a>horizon){records.push({id:'tpf-planned-'+i,start,end,lines:[],reason:b<=now?'expired':'outside-horizon'});continue;}
   const lines=notice(block,observedAt,i).lines;
   if(!lines.length)skipped++;
   const cause=noticeCause(block),details=travelDetails(block);
@@ -189,12 +189,13 @@ export function parsePlanned(text,observedAt){
    const otherTiming=/\b(?:de|entre)\s+\d{1,2}[:h]\d{2}\s*(?:à|et|–|-)\s*\d{1,2}[:h]\d{2}|\b(?:certains jours|par intermittence|en soirée|en journée|horaires variables)\b/i.test(block);
    if(sameDay||continuous||(confirmedEnd&&!otherTiming)){windows=[{start,end}];timing='continuous'}
   }
-  if(timing==='daily'&&!windows.length)continue;
+  if(timing==='daily'&&!windows.length){records.push({id:'tpf-planned-'+i,start,end,lines,reason:'no-window'});continue;}
   const summary=incidentSummary(block);
   const key=JSON.stringify([lines,start,end,cause,timing,windows,summary,details]);
+  const duplicate=found.has(key);records.push({id:'tpf-planned-'+i,start,end,lines,cause,summary,timing,reason:!lines.length?'missing-or-ambiguous-lines':duplicate?'duplicate':timing==='unconfirmed'?'unconfirmed-timing':'accepted'});
   found.set(key,{id:'tpf-planned-'+i,lines,start,end,cause,timing,windows,summary,details});
  }
- return {plannedStatus:starts.length?(skipped?'partial':'available'):'unknown',planned:[...found.values()].sort((a,b)=>Date.parse(a.start)-Date.parse(b.start))};
+ return {plannedStatus:starts.length?(skipped?'partial':'available'):'unknown',planned:[...found.values()].sort((a,b)=>Date.parse(a.start)-Date.parse(b.start)),plannedDiagnostics:{reason:starts.length?null:'no-dated-cards',partialSource,cardCount:starts.length,skippedCount:skipped,records}};
 }
 export function parseTpfText(text,observedAt=new Date().toISOString()){
  return {...parseCurrent(text,observedAt),...parsePlanned(text,observedAt),coverage:'current-and-planned-48h'};

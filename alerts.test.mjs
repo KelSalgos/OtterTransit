@@ -217,3 +217,14 @@ assert.equal(alertFeedUrl('https://example.com/alerts.json',29999),'https://exam
 assert.equal(alertFeedUrl('https://example.com/alerts.json',30000),'https://example.com/alerts.json?v=1');
 assert.equal(alertFeedUrl('https://example.com/alerts.json?x=1',30000),'https://example.com/alerts.json?x=1&v=1');
 console.log('TPF urban label and refresh regression OK');
+
+// Diagnostic metadata is additive; public alert behavior stays unchanged.
+const diagFixture='Info trafic\nAucune perturbation sur le réseau TPF\nTravaux et manifestations\nInformations détaillées\nOTTER_PARTIAL_COVERAGE\nDu : 15.12.2026 - 04:00\nAu : 16.12.2026 - 18:00\nCause: travaux\nEn cours\nLa restriction dure jusqu’au 16.12.2026, 18:00.\nDu : 15.12.2026 - 04:00\nAu : 14.12.2026 - 18:00\nCause: travaux\nDu : 20.12.2026 - 04:00\nAu : 21.12.2026 - 18:00\nCause: travaux';
+const diag=parseTpfText(diagFixture,'2026-12-15T16:40:00Z');
+assert.equal(diag.plannedStatus,'partial');
+assert.equal(diag.plannedDiagnostics.partialSource,true);
+assert.equal(diag.plannedDiagnostics.cardCount,3);
+assert.equal(diag.plannedDiagnostics.skippedCount,3);
+assert.deepEqual(diag.plannedDiagnostics.records.map(r=>r.reason),['missing-or-ambiguous-lines','invalid-period','outside-horizon']);
+assert.equal(diag.planned.length,1);
+console.log('TPF planned diagnostic metadata OK');
