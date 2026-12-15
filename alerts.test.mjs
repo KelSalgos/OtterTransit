@@ -196,3 +196,24 @@ assert.equal(incidentSummary('À venir Le service de bus dans le centre-ville de
 assert.equal(incidentSummary('En cours L’accès est limité à la gare de X. La restriction dure ...'),'Accès limité à la gare de X');
 assert.equal(incidentSummary('À venir Le service de La Berra Express est suspendu entre X et Y. La restriction dure ...'),'Service suspendu · La Berra Express entre X et Y');
 console.log('TPF station access, area restrictions, named service regression OK');
+
+// 15 Dec 2026: actual urban operator label and current seven-line notice.
+import {alertFeedUrl,isOlderFeed} from './alerts-core.mjs';
+const urbanNow=Date.parse('2026-12-15T16:40:00Z');
+const urbanFeed={version:1,observedAt:'2026-12-15T16:31:08.067Z',status:'active',alerts:[{lines:['2','3','5','6','9','10','11'],start:null,end:'2026-12-15T17:30:00Z'}],plannedStatus:'available',planned:[]};
+for(const operator of ['TPF/tf','tpf/TF','TPF Auto','TPF','TPF-Mobul','Transports publics fribourgeois']){
+ assert.equal(isTPF(operator),true);
+ for(const line of ['2','3','5','6','9','10','11'])assert.equal(matchingAlerts(urbanFeed,{operator,line,start:urbanNow+60000},urbanNow).length,1);
+}
+for(const operator of ['TPFX','TL','CFF','XTPF',''])assert.equal(isTPF(operator),false);
+assert.equal(matchingAlerts(urbanFeed,{operator:'TPF/tf',line:'4',start:urbanNow+60000},urbanNow).length,0);
+assert.equal(matchingAlerts(urbanFeed,{operator:'TPF/tf',line:'2',start:Date.parse(urbanFeed.alerts[0].end)},urbanNow).length,0);
+assert.equal(isOlderFeed({...urbanFeed,observedAt:'2026-12-15T16:15:49Z'},urbanFeed),true);
+assert.equal(isOlderFeed(urbanFeed,urbanFeed),false);
+assert.equal(isOlderFeed(urbanFeed,null),false);
+assert.equal(isOlderFeed({...urbanFeed,observedAt:'2026-12-15T16:45:00Z'},urbanFeed),false);
+assert.equal(alertFeedUrl('https://example.com/alerts.json',0),'https://example.com/alerts.json?v=0');
+assert.equal(alertFeedUrl('https://example.com/alerts.json',29999),'https://example.com/alerts.json?v=0');
+assert.equal(alertFeedUrl('https://example.com/alerts.json',30000),'https://example.com/alerts.json?v=1');
+assert.equal(alertFeedUrl('https://example.com/alerts.json?x=1',30000),'https://example.com/alerts.json?x=1&v=1');
+console.log('TPF urban label and refresh regression OK');
