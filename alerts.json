@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "observedAt": "2026-12-16T16:15:49.658Z",
+  "observedAt": "2026-12-16T16:31:08.915Z",
   "status": "clear",
   "alerts": [],
   "coverage": "current-and-planned-48h",
@@ -242,6 +242,24 @@
       ],
       "summary": "Interruption · ligne 9 entre Givisiez, rte des Fluides et Corminboeuf, Jo-Siffert",
       "details": []
+    },
+    {
+      "id": "tpf-planned-2",
+      "lines": [
+        "1"
+      ],
+      "start": "2026-12-18T17:00:00.000Z",
+      "end": "2026-12-18T23:00:00.000Z",
+      "cause": "Manifestation",
+      "timing": "continuous",
+      "windows": [
+        {
+          "start": "2026-12-18T17:00:00.000Z",
+          "end": "2026-12-18T23:00:00.000Z"
+        }
+      ],
+      "summary": "Arrêt Fribourg, cimetière non desservi",
+      "details": []
     }
   ],
   "plannedDiagnostics": {
@@ -261,15 +279,25 @@
         "id": "tpf-planned-1",
         "start": "2026-12-18T17:00:00.000Z",
         "end": "2026-12-18T23:00:00.000Z",
-        "lines": [],
-        "reason": "outside-horizon"
+        "lines": [
+          "1"
+        ],
+        "cause": "Manifestation",
+        "summary": "Arrêt Fribourg, cimetière non desservi",
+        "timing": "continuous",
+        "reason": "accepted"
       },
       {
         "id": "tpf-planned-2",
         "start": "2026-12-18T17:00:00.000Z",
         "end": "2026-12-18T23:00:00.000Z",
-        "lines": [],
-        "reason": "outside-horizon"
+        "lines": [
+          "1"
+        ],
+        "cause": "Manifestation",
+        "summary": "Arrêt Fribourg, cimetière non desservi",
+        "timing": "continuous",
+        "reason": "duplicate"
       },
       {
         "id": "tpf-planned-3",
