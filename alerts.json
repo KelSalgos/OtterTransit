@@ -1,13 +1,13 @@
 {
   "version": 1,
-  "observedAt": "2026-12-17T17:01:21.885Z",
+  "observedAt": "2026-12-17T17:15:47.602Z",
   "status": "clear",
   "alerts": [],
   "coverage": "current-and-planned-48h",
   "plannedStatus": "available",
   "planned": [
     {
-      "id": "tpf-planned-14",
+      "id": "tpf-planned-19",
       "lines": [
         "336",
         "471",
@@ -27,7 +27,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-12",
+      "id": "tpf-planned-18",
       "lines": [
         "553"
       ],
@@ -45,7 +45,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-20",
+      "id": "tpf-planned-17",
       "lines": [
         "336"
       ],
@@ -65,7 +65,7 @@
       ]
     },
     {
-      "id": "tpf-planned-10",
+      "id": "tpf-planned-21",
       "lines": [
         "RE2",
         "RE3"
@@ -87,7 +87,7 @@
       "summary": "Service restreint entre Romont FR et Fribourg/Freiburg",
       "details": [],
       "manualOriginal": {
-        "id": "tpf-planned-10",
+        "id": "tpf-planned-21",
         "lines": [
           "RE2",
           "RE3"
@@ -106,7 +106,7 @@
       }
     },
     {
-      "id": "tpf-planned-22",
+      "id": "tpf-planned-20",
       "lines": [
         "474"
       ],
@@ -124,7 +124,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-7",
+      "id": "tpf-planned-15",
       "lines": [
         "496"
       ],
@@ -144,7 +144,7 @@
       ]
     },
     {
-      "id": "tpf-planned-8",
+      "id": "tpf-planned-16",
       "lines": [
         "496"
       ],
@@ -165,7 +165,7 @@
       ]
     },
     {
-      "id": "tpf-planned-6",
+      "id": "tpf-planned-23",
       "lines": [
         "S20",
         "S21"
@@ -187,7 +187,7 @@
       ]
     },
     {
-      "id": "tpf-planned-17",
+      "id": "tpf-planned-4",
       "lines": [
         "6"
       ],
@@ -205,7 +205,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-4",
+      "id": "tpf-planned-5",
       "lines": [
         "9",
         "10"
@@ -226,7 +226,7 @@
       ]
     },
     {
-      "id": "tpf-planned-23",
+      "id": "tpf-planned-22",
       "lines": [
         "9"
       ],
@@ -244,7 +244,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-16",
+      "id": "tpf-planned-2",
       "lines": [
         "1"
       ],
@@ -277,10 +277,15 @@
       },
       {
         "id": "tpf-planned-1",
-        "start": "2026-12-20T07:00:00.000Z",
-        "end": "2026-12-20T17:00:00.000Z",
-        "lines": [],
-        "reason": "outside-horizon"
+        "start": "2026-12-18T17:00:00.000Z",
+        "end": "2026-12-18T23:00:00.000Z",
+        "lines": [
+          "1"
+        ],
+        "cause": "Manifestation",
+        "summary": "Arrêt Fribourg, cimetière non desservi",
+        "timing": "continuous",
+        "reason": "accepted"
       },
       {
         "id": "tpf-planned-2",
@@ -292,7 +297,7 @@
         "cause": "Manifestation",
         "summary": "Arrêt Fribourg, cimetière non desservi",
         "timing": "continuous",
-        "reason": "accepted"
+        "reason": "duplicate"
       },
       {
         "id": "tpf-planned-3",
@@ -309,6 +314,18 @@
       {
         "id": "tpf-planned-4",
         "start": "2026-12-13T03:00:00.000Z",
+        "end": "2027-03-26T16:00:00.000Z",
+        "lines": [
+          "6"
+        ],
+        "cause": "Travaux",
+        "summary": "Arrêts non desservis : Fribourg, Route-de-Tavel | Vieux-Chênes | Musy 24 · direction Fribourg, Musy 24",
+        "timing": "continuous",
+        "reason": "duplicate"
+      },
+      {
+        "id": "tpf-planned-5",
+        "start": "2026-12-13T03:00:00.000Z",
         "end": "2027-01-22T04:00:00.000Z",
         "lines": [
           "9",
@@ -320,7 +337,7 @@
         "reason": "accepted"
       },
       {
-        "id": "tpf-planned-5",
+        "id": "tpf-planned-6",
         "start": "2026-12-13T03:00:00.000Z",
         "end": "2026-12-31T16:00:00.000Z",
         "lines": [
@@ -332,44 +349,71 @@
         "reason": "accepted"
       },
       {
-        "id": "tpf-planned-6",
-        "start": "2026-12-11T10:00:00.000Z",
-        "end": "2027-04-01T02:00:00.000Z",
-        "lines": [
-          "S20",
-          "S21"
-        ],
-        "cause": "Travaux",
-        "summary": "Accès restreint à la gare Cressier FR",
-        "timing": "continuous",
-        "reason": "accepted"
-      },
-      {
         "id": "tpf-planned-7",
-        "start": "2026-11-27T04:00:00.000Z",
-        "end": "2027-01-29T19:00:00.000Z",
-        "lines": [
-          "496"
-        ],
-        "cause": "Glissement de terrain",
-        "summary": "Arrêt Fiaugères, croisée déplacé",
-        "timing": "continuous",
-        "reason": "accepted"
+        "start": "2026-12-21T17:00:00.000Z",
+        "end": "2026-12-21T23:00:00.000Z",
+        "lines": [],
+        "reason": "outside-horizon"
       },
       {
         "id": "tpf-planned-8",
-        "start": "2026-11-27T04:00:00.000Z",
-        "end": "2027-01-29T19:00:00.000Z",
+        "start": "2026-12-20T07:00:00.000Z",
+        "end": "2026-12-20T17:00:00.000Z",
+        "lines": [],
+        "reason": "outside-horizon"
+      },
+      {
+        "id": "tpf-planned-9",
+        "start": "2026-12-13T03:00:00.000Z",
+        "end": "2026-12-31T16:00:00.000Z",
         "lines": [
-          "496"
+          "9"
         ],
-        "cause": "Glissement de terrain",
-        "summary": "Service de bus restreint sur la ligne 496",
+        "cause": "Travaux",
+        "summary": "Interruption · ligne 9 entre Givisiez, rte des Fluides et Corminboeuf, Jo-Siffert",
+        "timing": "continuous",
+        "reason": "duplicate"
+      },
+      {
+        "id": "tpf-planned-10",
+        "start": "2026-08-27T03:00:00.000Z",
+        "end": "2027-07-10T16:00:00.000Z",
+        "lines": [
+          "336"
+        ],
+        "cause": "Travaux",
+        "summary": "Arrêt Gumefens, village déplacé · direction Bulle, gare routière",
         "timing": "continuous",
         "reason": "accepted"
       },
       {
-        "id": "tpf-planned-9",
+        "id": "tpf-planned-11",
+        "start": "2026-03-26T04:00:00.000Z",
+        "end": "2027-02-01T06:00:00.000Z",
+        "lines": [
+          "336",
+          "471",
+          "N25"
+        ],
+        "cause": "Travaux",
+        "summary": "Arrêt Vuippens, village déplacé",
+        "timing": "continuous",
+        "reason": "accepted"
+      },
+      {
+        "id": "tpf-planned-12",
+        "start": "2026-12-13T03:00:00.000Z",
+        "end": "2026-12-31T16:00:00.000Z",
+        "lines": [
+          "9"
+        ],
+        "cause": "Travaux",
+        "summary": "Interruption · ligne 9 entre Givisiez, rte des Fluides et Corminboeuf, Jo-Siffert",
+        "timing": "continuous",
+        "reason": "duplicate"
+      },
+      {
+        "id": "tpf-planned-13",
         "start": "2026-10-21T03:00:00.000Z",
         "end": "2027-10-21T03:00:00.000Z",
         "lines": [
@@ -381,7 +425,93 @@
         "reason": "accepted"
       },
       {
-        "id": "tpf-planned-10",
+        "id": "tpf-planned-14",
+        "start": "2026-12-13T03:00:00.000Z",
+        "end": "2026-12-31T16:00:00.000Z",
+        "lines": [
+          "9"
+        ],
+        "cause": "Travaux",
+        "summary": "Interruption · ligne 9 entre Givisiez, rte des Fluides et Corminboeuf, Jo-Siffert",
+        "timing": "continuous",
+        "reason": "duplicate"
+      },
+      {
+        "id": "tpf-planned-15",
+        "start": "2026-11-27T04:00:00.000Z",
+        "end": "2027-01-29T19:00:00.000Z",
+        "lines": [
+          "496"
+        ],
+        "cause": "Glissement de terrain",
+        "summary": "Arrêt Fiaugères, croisée déplacé",
+        "timing": "continuous",
+        "reason": "accepted"
+      },
+      {
+        "id": "tpf-planned-16",
+        "start": "2026-11-27T04:00:00.000Z",
+        "end": "2027-01-29T19:00:00.000Z",
+        "lines": [
+          "496"
+        ],
+        "cause": "Glissement de terrain",
+        "summary": "Service de bus restreint sur la ligne 496",
+        "timing": "continuous",
+        "reason": "accepted"
+      },
+      {
+        "id": "tpf-planned-17",
+        "start": "2026-08-27T03:00:00.000Z",
+        "end": "2027-07-10T16:00:00.000Z",
+        "lines": [
+          "336"
+        ],
+        "cause": "Travaux",
+        "summary": "Arrêt Gumefens, village déplacé · direction Bulle, gare routière",
+        "timing": "continuous",
+        "reason": "duplicate"
+      },
+      {
+        "id": "tpf-planned-18",
+        "start": "2026-03-30T05:00:00.000Z",
+        "end": "2027-06-18T15:00:00.000Z",
+        "lines": [
+          "553"
+        ],
+        "cause": "Travaux",
+        "summary": "Arrêt Font, village non desservi",
+        "timing": "continuous",
+        "reason": "accepted"
+      },
+      {
+        "id": "tpf-planned-19",
+        "start": "2026-03-26T04:00:00.000Z",
+        "end": "2027-02-01T06:00:00.000Z",
+        "lines": [
+          "336",
+          "471",
+          "N25"
+        ],
+        "cause": "Travaux",
+        "summary": "Arrêt Vuippens, village déplacé",
+        "timing": "continuous",
+        "reason": "duplicate"
+      },
+      {
+        "id": "tpf-planned-20",
+        "start": "2026-10-21T03:00:00.000Z",
+        "end": "2027-10-21T03:00:00.000Z",
+        "lines": [
+          "474"
+        ],
+        "cause": "Travaux",
+        "summary": "Arrêt Moudon, Sorbiers non desservi",
+        "timing": "continuous",
+        "reason": "duplicate"
+      },
+      {
+        "id": "tpf-planned-21",
         "start": "2026-10-18T20:30:00.000Z",
         "end": "2026-12-17T22:45:00.000Z",
         "lines": [
@@ -394,159 +524,29 @@
         "reason": "unconfirmed-timing"
       },
       {
-        "id": "tpf-planned-11",
-        "start": "2026-08-27T03:00:00.000Z",
-        "end": "2027-07-10T16:00:00.000Z",
-        "lines": [
-          "336"
-        ],
-        "cause": "Travaux",
-        "summary": "Arrêt Gumefens, village déplacé · direction Bulle, gare routière",
-        "timing": "continuous",
-        "reason": "accepted"
-      },
-      {
-        "id": "tpf-planned-12",
-        "start": "2026-03-30T05:00:00.000Z",
-        "end": "2027-06-18T15:00:00.000Z",
-        "lines": [
-          "553"
-        ],
-        "cause": "Travaux",
-        "summary": "Arrêt Font, village non desservi",
-        "timing": "continuous",
-        "reason": "accepted"
-      },
-      {
-        "id": "tpf-planned-13",
-        "start": "2026-03-26T04:00:00.000Z",
-        "end": "2027-02-01T06:00:00.000Z",
-        "lines": [
-          "336",
-          "471",
-          "N25"
-        ],
-        "cause": "Travaux",
-        "summary": "Arrêt Vuippens, village déplacé",
-        "timing": "continuous",
-        "reason": "accepted"
-      },
-      {
-        "id": "tpf-planned-14",
-        "start": "2026-03-26T04:00:00.000Z",
-        "end": "2027-02-01T06:00:00.000Z",
-        "lines": [
-          "336",
-          "471",
-          "N25"
-        ],
-        "cause": "Travaux",
-        "summary": "Arrêt Vuippens, village déplacé",
-        "timing": "continuous",
-        "reason": "duplicate"
-      },
-      {
-        "id": "tpf-planned-15",
-        "start": "2026-12-21T17:00:00.000Z",
-        "end": "2026-12-21T23:00:00.000Z",
-        "lines": [],
-        "reason": "outside-horizon"
-      },
-      {
-        "id": "tpf-planned-16",
-        "start": "2026-12-18T17:00:00.000Z",
-        "end": "2026-12-18T23:00:00.000Z",
-        "lines": [
-          "1"
-        ],
-        "cause": "Manifestation",
-        "summary": "Arrêt Fribourg, cimetière non desservi",
-        "timing": "continuous",
-        "reason": "duplicate"
-      },
-      {
-        "id": "tpf-planned-17",
-        "start": "2026-12-13T03:00:00.000Z",
-        "end": "2027-03-26T16:00:00.000Z",
-        "lines": [
-          "6"
-        ],
-        "cause": "Travaux",
-        "summary": "Arrêts non desservis : Fribourg, Route-de-Tavel | Vieux-Chênes | Musy 24 · direction Fribourg, Musy 24",
-        "timing": "continuous",
-        "reason": "duplicate"
-      },
-      {
-        "id": "tpf-planned-18",
-        "start": "2026-12-13T03:00:00.000Z",
-        "end": "2026-12-31T16:00:00.000Z",
-        "lines": [
-          "9"
-        ],
-        "cause": "Travaux",
-        "summary": "Interruption · ligne 9 entre Givisiez, rte des Fluides et Corminboeuf, Jo-Siffert",
-        "timing": "continuous",
-        "reason": "duplicate"
-      },
-      {
-        "id": "tpf-planned-19",
-        "start": "2026-12-13T03:00:00.000Z",
-        "end": "2026-12-31T16:00:00.000Z",
-        "lines": [
-          "9"
-        ],
-        "cause": "Travaux",
-        "summary": "Interruption · ligne 9 entre Givisiez, rte des Fluides et Corminboeuf, Jo-Siffert",
-        "timing": "continuous",
-        "reason": "duplicate"
-      },
-      {
-        "id": "tpf-planned-20",
-        "start": "2026-08-27T03:00:00.000Z",
-        "end": "2027-07-10T16:00:00.000Z",
-        "lines": [
-          "336"
-        ],
-        "cause": "Travaux",
-        "summary": "Arrêt Gumefens, village déplacé · direction Bulle, gare routière",
-        "timing": "continuous",
-        "reason": "duplicate"
-      },
-      {
-        "id": "tpf-planned-21",
-        "start": "2026-12-13T03:00:00.000Z",
-        "end": "2026-12-31T16:00:00.000Z",
-        "lines": [
-          "9"
-        ],
-        "cause": "Travaux",
-        "summary": "Interruption · ligne 9 entre Givisiez, rte des Fluides et Corminboeuf, Jo-Siffert",
-        "timing": "continuous",
-        "reason": "duplicate"
-      },
-      {
         "id": "tpf-planned-22",
-        "start": "2026-10-21T03:00:00.000Z",
-        "end": "2027-10-21T03:00:00.000Z",
+        "start": "2026-12-13T03:00:00.000Z",
+        "end": "2026-12-31T16:00:00.000Z",
         "lines": [
-          "474"
+          "9"
         ],
         "cause": "Travaux",
-        "summary": "Arrêt Moudon, Sorbiers non desservi",
+        "summary": "Interruption · ligne 9 entre Givisiez, rte des Fluides et Corminboeuf, Jo-Siffert",
         "timing": "continuous",
         "reason": "duplicate"
       },
       {
         "id": "tpf-planned-23",
-        "start": "2026-12-13T03:00:00.000Z",
-        "end": "2026-12-31T16:00:00.000Z",
+        "start": "2026-12-11T10:00:00.000Z",
+        "end": "2027-04-01T02:00:00.000Z",
         "lines": [
-          "9"
+          "S20",
+          "S21"
         ],
         "cause": "Travaux",
-        "summary": "Interruption · ligne 9 entre Givisiez, rte des Fluides et Corminboeuf, Jo-Siffert",
+        "summary": "Accès restreint à la gare Cressier FR",
         "timing": "continuous",
-        "reason": "duplicate"
+        "reason": "accepted"
       }
     ]
   },
