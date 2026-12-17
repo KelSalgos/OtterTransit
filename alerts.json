@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "observedAt": "2026-12-17T22:31:04.050Z",
+  "observedAt": "2026-12-17T22:45:41.356Z",
   "status": "clear",
   "alerts": [],
   "coverage": "current-and-planned-48h",
@@ -65,21 +65,7 @@
       ]
     },
     {
-      "id": "tpf-planned-21",
-      "lines": [
-        "RE2",
-        "RE3"
-      ],
-      "start": "2026-10-18T20:30:00.000Z",
-      "end": "2026-12-17T22:45:00.000Z",
-      "cause": "Travaux",
-      "timing": "unconfirmed",
-      "windows": [],
-      "summary": "Service restreint entre Romont FR et Fribourg/Freiburg",
-      "details": []
-    },
-    {
-      "id": "tpf-planned-20",
+      "id": "tpf-planned-13",
       "lines": [
         "474"
       ],
@@ -138,7 +124,7 @@
       ]
     },
     {
-      "id": "tpf-planned-23",
+      "id": "tpf-planned-21",
       "lines": [
         "S20",
         "S21"
@@ -199,7 +185,7 @@
       ]
     },
     {
-      "id": "tpf-planned-22",
+      "id": "tpf-planned-20",
       "lines": [
         "9"
       ],
@@ -238,7 +224,7 @@
   "plannedDiagnostics": {
     "reason": null,
     "partialSource": false,
-    "cardCount": 24,
+    "cardCount": 22,
     "skippedCount": 0,
     "records": [
       {
@@ -473,31 +459,6 @@
       },
       {
         "id": "tpf-planned-20",
-        "start": "2026-10-21T03:00:00.000Z",
-        "end": "2027-10-21T03:00:00.000Z",
-        "lines": [
-          "474"
-        ],
-        "cause": "Travaux",
-        "summary": "Arrêt Moudon, Sorbiers non desservi",
-        "timing": "continuous",
-        "reason": "duplicate"
-      },
-      {
-        "id": "tpf-planned-21",
-        "start": "2026-10-18T20:30:00.000Z",
-        "end": "2026-12-17T22:45:00.000Z",
-        "lines": [
-          "RE2",
-          "RE3"
-        ],
-        "cause": "Travaux",
-        "summary": "Service restreint entre Romont FR et Fribourg/Freiburg",
-        "timing": "unconfirmed",
-        "reason": "unconfirmed-timing"
-      },
-      {
-        "id": "tpf-planned-22",
         "start": "2026-12-13T03:00:00.000Z",
         "end": "2026-12-31T16:00:00.000Z",
         "lines": [
@@ -509,7 +470,7 @@
         "reason": "duplicate"
       },
       {
-        "id": "tpf-planned-23",
+        "id": "tpf-planned-21",
         "start": "2026-12-11T10:00:00.000Z",
         "end": "2027-04-01T02:00:00.000Z",
         "lines": [
