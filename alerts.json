@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "observedAt": "2026-12-18T22:45:41.386Z",
+  "observedAt": "2026-12-18T23:01:14.969Z",
   "status": "clear",
   "alerts": [],
   "coverage": "current-and-planned-48h",
@@ -203,24 +203,6 @@
       "details": []
     },
     {
-      "id": "tpf-planned-2",
-      "lines": [
-        "1"
-      ],
-      "start": "2026-12-18T17:00:00.000Z",
-      "end": "2026-12-18T23:00:00.000Z",
-      "cause": "Manifestation",
-      "timing": "continuous",
-      "windows": [
-        {
-          "start": "2026-12-18T17:00:00.000Z",
-          "end": "2026-12-18T23:00:00.000Z"
-        }
-      ],
-      "summary": "Arrêt Fribourg, cimetière non desservi",
-      "details": []
-    },
-    {
       "id": "tpf-planned-8",
       "lines": [
         "267"
@@ -256,25 +238,15 @@
         "id": "tpf-planned-1",
         "start": "2026-12-18T17:00:00.000Z",
         "end": "2026-12-18T23:00:00.000Z",
-        "lines": [
-          "1"
-        ],
-        "cause": "Manifestation",
-        "summary": "Arrêt Fribourg, cimetière non desservi",
-        "timing": "continuous",
-        "reason": "accepted"
+        "lines": [],
+        "reason": "expired"
       },
       {
         "id": "tpf-planned-2",
         "start": "2026-12-18T17:00:00.000Z",
         "end": "2026-12-18T23:00:00.000Z",
-        "lines": [
-          "1"
-        ],
-        "cause": "Manifestation",
-        "summary": "Arrêt Fribourg, cimetière non desservi",
-        "timing": "continuous",
-        "reason": "duplicate"
+        "lines": [],
+        "reason": "expired"
       },
       {
         "id": "tpf-planned-3",
