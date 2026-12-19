@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "observedAt": "2026-12-19T16:15:49.875Z",
+  "observedAt": "2026-12-19T16:30:57.518Z",
   "status": "clear",
   "alerts": [],
   "coverage": "current-and-planned-48h",
@@ -219,6 +219,24 @@
       ],
       "summary": "Interruption · ligne 267 entre Charmey (Gruyère), télécabine et Charmey (Gruyère),La Fulateyre",
       "details": []
+    },
+    {
+      "id": "tpf-planned-6",
+      "lines": [
+        "1"
+      ],
+      "start": "2026-12-21T17:00:00.000Z",
+      "end": "2026-12-21T23:00:00.000Z",
+      "cause": "Manifestation",
+      "timing": "continuous",
+      "windows": [
+        {
+          "start": "2026-12-21T17:00:00.000Z",
+          "end": "2026-12-21T23:00:00.000Z"
+        }
+      ],
+      "summary": "Arrêt Fribourg, cimetière non desservi",
+      "details": []
     }
   ],
   "plannedDiagnostics": {
@@ -231,15 +249,25 @@
         "id": "tpf-planned-0",
         "start": "2026-12-21T17:00:00.000Z",
         "end": "2026-12-21T23:00:00.000Z",
-        "lines": [],
-        "reason": "outside-horizon"
+        "lines": [
+          "1"
+        ],
+        "cause": "Manifestation",
+        "summary": "Arrêt Fribourg, cimetière non desservi",
+        "timing": "continuous",
+        "reason": "accepted"
       },
       {
         "id": "tpf-planned-1",
         "start": "2026-12-21T17:00:00.000Z",
         "end": "2026-12-21T23:00:00.000Z",
-        "lines": [],
-        "reason": "outside-horizon"
+        "lines": [
+          "1"
+        ],
+        "cause": "Manifestation",
+        "summary": "Arrêt Fribourg, cimetière non desservi",
+        "timing": "continuous",
+        "reason": "duplicate"
       },
       {
         "id": "tpf-planned-2",
@@ -294,8 +322,13 @@
         "id": "tpf-planned-6",
         "start": "2026-12-21T17:00:00.000Z",
         "end": "2026-12-21T23:00:00.000Z",
-        "lines": [],
-        "reason": "outside-horizon"
+        "lines": [
+          "1"
+        ],
+        "cause": "Manifestation",
+        "summary": "Arrêt Fribourg, cimetière non desservi",
+        "timing": "continuous",
+        "reason": "duplicate"
       },
       {
         "id": "tpf-planned-7",
