@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "observedAt": "2026-12-20T06:45:40.445Z",
+  "observedAt": "2026-12-20T07:01:12.591Z",
   "status": "clear",
   "alerts": [],
   "coverage": "current-and-planned-48h",
@@ -209,7 +209,7 @@
       ],
       "start": "2026-12-20T07:00:00.000Z",
       "end": "2026-12-20T17:00:00.000Z",
-      "cause": "Mauvaises conditions climatiques À venir",
+      "cause": "Mauvaises conditions climatiques",
       "timing": "continuous",
       "windows": [
         {
@@ -264,7 +264,7 @@
         "lines": [
           "267"
         ],
-        "cause": "Mauvaises conditions climatiques À venir",
+        "cause": "Mauvaises conditions climatiques",
         "summary": "Interruption · ligne 267 entre Charmey (Gruyère), télécabine et Charmey (Gruyère),La Fulateyre",
         "timing": "continuous",
         "reason": "accepted"
