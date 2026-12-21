@@ -1,8 +1,22 @@
 {
   "version": 1,
-  "observedAt": "2026-12-21T07:31:04.494Z",
-  "status": "clear",
-  "alerts": [],
+  "observedAt": "2026-12-21T07:45:43.692Z",
+  "status": "active",
+  "alerts": [
+    {
+      "id": "tpf-current-0",
+      "lines": [
+        "470"
+      ],
+      "title": "Perturbation signalée sur le réseau TPF",
+      "summary": "Service restreint entre Fribourg/Freiburg, gare rout",
+      "cause": "Modification à court terme dans l'affectation du personnel",
+      "details": [],
+      "start": null,
+      "end": "2026-12-21T08:40:00.000Z",
+      "approximate": true
+    }
+  ],
   "coverage": "current-and-planned-48h",
   "plannedStatus": "available",
   "planned": [
