@@ -1,8 +1,22 @@
 {
   "version": 1,
-  "observedAt": "2026-12-22T07:15:44.399Z",
-  "status": "clear",
-  "alerts": [],
+  "observedAt": "2026-12-22T07:31:03.519Z",
+  "status": "active",
+  "alerts": [
+    {
+      "id": "tpf-current-0",
+      "lines": [
+        "S50"
+      ],
+      "title": "Perturbation signalée sur le réseau TPF",
+      "summary": "Service restreint entre Bulle et Montbovon",
+      "cause": "Dégât à la voie",
+      "details": [],
+      "start": null,
+      "end": "2026-12-22T08:15:00.000Z",
+      "approximate": true
+    }
+  ],
   "coverage": "current-and-planned-48h",
   "plannedStatus": "available",
   "planned": [
