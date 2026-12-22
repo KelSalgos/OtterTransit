@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "observedAt": "2026-12-22T12:45:46.313Z",
+  "observedAt": "2026-12-22T12:49:55.527Z",
   "status": "clear",
   "alerts": [],
   "coverage": "current-and-planned-48h",
@@ -205,7 +205,7 @@
     {
       "id": "tpf-planned-4",
       "lines": [
-        "6"
+        "267"
       ],
       "start": "2026-12-21T07:00:00.000Z",
       "end": "2026-12-22T18:00:00.000Z",
@@ -218,7 +218,29 @@
         }
       ],
       "summary": "Interruption entre Charmey (Gruyère), télécabine et Charmey (Gruyère),La Fulateyre",
-      "details": []
+      "details": [],
+      "manualOriginal": {
+        "id": "tpf-planned-4",
+        "lines": [
+          "6"
+        ],
+        "start": "2026-12-21T07:00:00.000Z",
+        "end": "2026-12-22T18:00:00.000Z",
+        "cause": "Perturbation d’exploitation",
+        "timing": "continuous",
+        "windows": [
+          {
+            "start": "2026-12-21T07:00:00.000Z",
+            "end": "2026-12-22T18:00:00.000Z"
+          }
+        ],
+        "summary": "Interruption entre Charmey (Gruyère), télécabine et Charmey (Gruyère),La Fulateyre",
+        "details": []
+      },
+      "manualCorrection": {
+        "savedAt": "2026-12-22T12:49:46.628Z",
+        "expiresAt": "2026-12-22T18:00:00.000Z"
+      }
     }
   ],
   "plannedDiagnostics": {
@@ -452,6 +474,6 @@
     ]
   },
   "manualCorrections": {
-    "applied": 0
+    "applied": 1
   }
 }
