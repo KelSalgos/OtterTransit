@@ -1,13 +1,13 @@
 {
   "version": 1,
-  "observedAt": "2026-12-22T23:31:09.055Z",
+  "observedAt": "2026-12-22T23:45:47.947Z",
   "status": "clear",
   "alerts": [],
   "coverage": "current-and-planned-48h",
-  "plannedStatus": "partial",
+  "plannedStatus": "available",
   "planned": [
     {
-      "id": "tpf-planned-15",
+      "id": "tpf-planned-11",
       "lines": [
         "336",
         "471",
@@ -27,7 +27,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-14",
+      "id": "tpf-planned-9",
       "lines": [
         "553"
       ],
@@ -45,7 +45,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-13",
+      "id": "tpf-planned-15",
       "lines": [
         "336"
       ],
@@ -65,7 +65,7 @@
       ]
     },
     {
-      "id": "tpf-planned-9",
+      "id": "tpf-planned-7",
       "lines": [
         "474"
       ],
@@ -83,7 +83,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-11",
+      "id": "tpf-planned-5",
       "lines": [
         "496"
       ],
@@ -103,7 +103,7 @@
       ]
     },
     {
-      "id": "tpf-planned-12",
+      "id": "tpf-planned-6",
       "lines": [
         "496"
       ],
@@ -124,7 +124,7 @@
       ]
     },
     {
-      "id": "tpf-planned-17",
+      "id": "tpf-planned-4",
       "lines": [
         "S20",
         "S21"
@@ -146,7 +146,7 @@
       ]
     },
     {
-      "id": "tpf-planned-1",
+      "id": "tpf-planned-12",
       "lines": [
         "6"
       ],
@@ -185,7 +185,7 @@
       ]
     },
     {
-      "id": "tpf-planned-16",
+      "id": "tpf-planned-17",
       "lines": [
         "9"
       ],
@@ -203,7 +203,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-4",
+      "id": "tpf-planned-0",
       "lines": [
         "267"
       ],
@@ -223,19 +223,19 @@
   ],
   "plannedDiagnostics": {
     "reason": null,
-    "partialSource": true,
+    "partialSource": false,
     "cardCount": 18,
-    "skippedCount": 1,
+    "skippedCount": 0,
     "records": [
       {
         "id": "tpf-planned-0",
-        "start": "2026-12-13T03:00:00.000Z",
-        "end": "2027-03-26T16:00:00.000Z",
+        "start": "2026-12-23T07:00:00.000Z",
+        "end": "2026-12-25T18:00:00.000Z",
         "lines": [
-          "6"
+          "267"
         ],
-        "cause": "Travaux",
-        "summary": "Arrêts non desservis : Fribourg, Route-de-Tavel | Vieux-Chênes | Musy 24 · direction Fribourg, Musy 24",
+        "cause": "Perturbation d’exploitation",
+        "summary": "Interruption entre Charmey (Gruyère), télécabine et Charmey (Gruyère),La Fulateyre",
         "timing": "continuous",
         "reason": "accepted"
       },
@@ -249,7 +249,7 @@
         "cause": "Travaux",
         "summary": "Arrêts non desservis : Fribourg, Route-de-Tavel | Vieux-Chênes | Musy 24 · direction Fribourg, Musy 24",
         "timing": "continuous",
-        "reason": "duplicate"
+        "reason": "accepted"
       },
       {
         "id": "tpf-planned-2",
@@ -278,92 +278,19 @@
       },
       {
         "id": "tpf-planned-4",
-        "start": "2026-12-23T07:00:00.000Z",
-        "end": "2026-12-25T18:00:00.000Z",
+        "start": "2026-12-11T10:00:00.000Z",
+        "end": "2027-04-01T02:00:00.000Z",
         "lines": [
-          "267"
+          "S20",
+          "S21"
         ],
-        "cause": "Perturbation d’exploitation",
-        "summary": "Interruption entre Charmey (Gruyère), télécabine et Charmey (Gruyère),La Fulateyre",
+        "cause": "Travaux",
+        "summary": "Accès restreint à la gare Cressier FR",
         "timing": "continuous",
         "reason": "accepted"
       },
       {
         "id": "tpf-planned-5",
-        "start": "2026-12-13T03:00:00.000Z",
-        "end": "2026-12-31T16:00:00.000Z",
-        "lines": [
-          "9"
-        ],
-        "cause": "Travaux",
-        "summary": "Interruption · ligne 9 entre Givisiez, rte des Fluides et Corminboeuf, Jo-Siffert",
-        "timing": "continuous",
-        "reason": "duplicate"
-      },
-      {
-        "id": "tpf-planned-6",
-        "start": "2026-08-27T03:00:00.000Z",
-        "end": "2027-07-10T16:00:00.000Z",
-        "lines": [
-          "336"
-        ],
-        "cause": "Travaux",
-        "summary": "Arrêt Gumefens, village déplacé · direction Bulle, gare routière",
-        "timing": "continuous",
-        "reason": "accepted"
-      },
-      {
-        "id": "tpf-planned-7",
-        "start": "2026-03-26T04:00:00.000Z",
-        "end": "2027-02-01T06:00:00.000Z",
-        "lines": [
-          "336",
-          "471",
-          "N25"
-        ],
-        "cause": "Travaux",
-        "summary": "Arrêt Vuippens, village déplacé",
-        "timing": "continuous",
-        "reason": "accepted"
-      },
-      {
-        "id": "tpf-planned-8",
-        "start": "2026-12-13T03:00:00.000Z",
-        "end": "2026-12-31T16:00:00.000Z",
-        "lines": [
-          "9"
-        ],
-        "cause": "Travaux",
-        "summary": "Interruption · ligne 9 entre Givisiez, rte des Fluides et Corminboeuf, Jo-Siffert",
-        "timing": "continuous",
-        "reason": "duplicate"
-      },
-      {
-        "id": "tpf-planned-9",
-        "start": "2026-10-21T03:00:00.000Z",
-        "end": "2027-10-21T03:00:00.000Z",
-        "lines": [
-          "474"
-        ],
-        "cause": "Travaux",
-        "summary": "Arrêt Moudon, Sorbiers non desservi",
-        "timing": "continuous",
-        "reason": "accepted"
-      },
-      {
-        "id": "tpf-planned-10",
-        "start": "2026-12-13T03:00:00.000Z",
-        "end": "2026-12-31T16:00:00.000Z",
-        "lines": [
-          "9"
-        ],
-        "cause": "Travaux",
-        "summary": "Interruption · ligne 9 entre Givisiez, rte des Fluides et Corminboeuf, Jo-Siffert",
-        "timing": "continuous",
-        "reason": "duplicate"
-      },
-      {
-        "id": "tpf-planned-11",
         "start": "2026-11-27T04:00:00.000Z",
         "end": "2027-01-29T19:00:00.000Z",
         "lines": [
@@ -375,7 +302,7 @@
         "reason": "accepted"
       },
       {
-        "id": "tpf-planned-12",
+        "id": "tpf-planned-6",
         "start": "2026-11-27T04:00:00.000Z",
         "end": "2027-01-29T19:00:00.000Z",
         "lines": [
@@ -387,7 +314,19 @@
         "reason": "accepted"
       },
       {
-        "id": "tpf-planned-13",
+        "id": "tpf-planned-7",
+        "start": "2026-10-21T03:00:00.000Z",
+        "end": "2027-10-21T03:00:00.000Z",
+        "lines": [
+          "474"
+        ],
+        "cause": "Travaux",
+        "summary": "Arrêt Moudon, Sorbiers non desservi",
+        "timing": "continuous",
+        "reason": "accepted"
+      },
+      {
+        "id": "tpf-planned-8",
         "start": "2026-08-27T03:00:00.000Z",
         "end": "2027-07-10T16:00:00.000Z",
         "lines": [
@@ -396,10 +335,10 @@
         "cause": "Travaux",
         "summary": "Arrêt Gumefens, village déplacé · direction Bulle, gare routière",
         "timing": "continuous",
-        "reason": "duplicate"
+        "reason": "accepted"
       },
       {
-        "id": "tpf-planned-14",
+        "id": "tpf-planned-9",
         "start": "2026-03-30T05:00:00.000Z",
         "end": "2027-06-18T15:00:00.000Z",
         "lines": [
@@ -411,7 +350,7 @@
         "reason": "accepted"
       },
       {
-        "id": "tpf-planned-15",
+        "id": "tpf-planned-10",
         "start": "2026-03-26T04:00:00.000Z",
         "end": "2027-02-01T06:00:00.000Z",
         "lines": [
@@ -421,6 +360,68 @@
         ],
         "cause": "Travaux",
         "summary": "Arrêt Vuippens, village déplacé",
+        "timing": "continuous",
+        "reason": "accepted"
+      },
+      {
+        "id": "tpf-planned-11",
+        "start": "2026-03-26T04:00:00.000Z",
+        "end": "2027-02-01T06:00:00.000Z",
+        "lines": [
+          "336",
+          "471",
+          "N25"
+        ],
+        "cause": "Travaux",
+        "summary": "Arrêt Vuippens, village déplacé",
+        "timing": "continuous",
+        "reason": "duplicate"
+      },
+      {
+        "id": "tpf-planned-12",
+        "start": "2026-12-13T03:00:00.000Z",
+        "end": "2027-03-26T16:00:00.000Z",
+        "lines": [
+          "6"
+        ],
+        "cause": "Travaux",
+        "summary": "Arrêts non desservis : Fribourg, Route-de-Tavel | Vieux-Chênes | Musy 24 · direction Fribourg, Musy 24",
+        "timing": "continuous",
+        "reason": "duplicate"
+      },
+      {
+        "id": "tpf-planned-13",
+        "start": "2026-12-13T03:00:00.000Z",
+        "end": "2026-12-31T16:00:00.000Z",
+        "lines": [
+          "9"
+        ],
+        "cause": "Travaux",
+        "summary": "Interruption · ligne 9 entre Givisiez, rte des Fluides et Corminboeuf, Jo-Siffert",
+        "timing": "continuous",
+        "reason": "duplicate"
+      },
+      {
+        "id": "tpf-planned-14",
+        "start": "2026-12-13T03:00:00.000Z",
+        "end": "2026-12-31T16:00:00.000Z",
+        "lines": [
+          "9"
+        ],
+        "cause": "Travaux",
+        "summary": "Interruption · ligne 9 entre Givisiez, rte des Fluides et Corminboeuf, Jo-Siffert",
+        "timing": "continuous",
+        "reason": "duplicate"
+      },
+      {
+        "id": "tpf-planned-15",
+        "start": "2026-08-27T03:00:00.000Z",
+        "end": "2027-07-10T16:00:00.000Z",
+        "lines": [
+          "336"
+        ],
+        "cause": "Travaux",
+        "summary": "Arrêt Gumefens, village déplacé · direction Bulle, gare routière",
         "timing": "continuous",
         "reason": "duplicate"
       },
@@ -438,16 +439,15 @@
       },
       {
         "id": "tpf-planned-17",
-        "start": "2026-12-11T10:00:00.000Z",
-        "end": "2027-04-01T02:00:00.000Z",
+        "start": "2026-12-13T03:00:00.000Z",
+        "end": "2026-12-31T16:00:00.000Z",
         "lines": [
-          "S20",
-          "S21"
+          "9"
         ],
         "cause": "Travaux",
-        "summary": "Accès restreint à la gare Cressier FR",
+        "summary": "Interruption · ligne 9 entre Givisiez, rte des Fluides et Corminboeuf, Jo-Siffert",
         "timing": "continuous",
-        "reason": "accepted"
+        "reason": "duplicate"
       }
     ]
   },
