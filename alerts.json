@@ -1,10 +1,10 @@
 {
   "version": 1,
-  "observedAt": "2026-12-23T00:31:01.535Z",
+  "observedAt": "2026-12-23T00:45:45.742Z",
   "status": "clear",
   "alerts": [],
   "coverage": "current-and-planned-48h",
-  "plannedStatus": "partial",
+  "plannedStatus": "available",
   "planned": [
     {
       "id": "tpf-planned-11",
@@ -45,7 +45,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-14",
+      "id": "tpf-planned-15",
       "lines": [
         "336"
       ],
@@ -146,7 +146,7 @@
       ]
     },
     {
-      "id": "tpf-planned-1",
+      "id": "tpf-planned-12",
       "lines": [
         "6"
       ],
@@ -185,7 +185,7 @@
       ]
     },
     {
-      "id": "tpf-planned-16",
+      "id": "tpf-planned-17",
       "lines": [
         "9"
       ],
@@ -223,9 +223,9 @@
   ],
   "plannedDiagnostics": {
     "reason": null,
-    "partialSource": true,
-    "cardCount": 17,
-    "skippedCount": 1,
+    "partialSource": false,
+    "cardCount": 18,
+    "skippedCount": 0,
     "records": [
       {
         "id": "tpf-planned-0",
@@ -380,12 +380,12 @@
       {
         "id": "tpf-planned-12",
         "start": "2026-12-13T03:00:00.000Z",
-        "end": "2026-12-31T16:00:00.000Z",
+        "end": "2027-03-26T16:00:00.000Z",
         "lines": [
-          "9"
+          "6"
         ],
         "cause": "Travaux",
-        "summary": "Interruption · ligne 9 entre Givisiez, rte des Fluides et Corminboeuf, Jo-Siffert",
+        "summary": "Arrêts non desservis : Fribourg, Route-de-Tavel | Vieux-Chênes | Musy 24 · direction Fribourg, Musy 24",
         "timing": "continuous",
         "reason": "duplicate"
       },
@@ -403,18 +403,6 @@
       },
       {
         "id": "tpf-planned-14",
-        "start": "2026-08-27T03:00:00.000Z",
-        "end": "2027-07-10T16:00:00.000Z",
-        "lines": [
-          "336"
-        ],
-        "cause": "Travaux",
-        "summary": "Arrêt Gumefens, village déplacé · direction Bulle, gare routière",
-        "timing": "continuous",
-        "reason": "duplicate"
-      },
-      {
-        "id": "tpf-planned-15",
         "start": "2026-12-13T03:00:00.000Z",
         "end": "2026-12-31T16:00:00.000Z",
         "lines": [
@@ -426,7 +414,31 @@
         "reason": "duplicate"
       },
       {
+        "id": "tpf-planned-15",
+        "start": "2026-08-27T03:00:00.000Z",
+        "end": "2027-07-10T16:00:00.000Z",
+        "lines": [
+          "336"
+        ],
+        "cause": "Travaux",
+        "summary": "Arrêt Gumefens, village déplacé · direction Bulle, gare routière",
+        "timing": "continuous",
+        "reason": "duplicate"
+      },
+      {
         "id": "tpf-planned-16",
+        "start": "2026-12-13T03:00:00.000Z",
+        "end": "2026-12-31T16:00:00.000Z",
+        "lines": [
+          "9"
+        ],
+        "cause": "Travaux",
+        "summary": "Interruption · ligne 9 entre Givisiez, rte des Fluides et Corminboeuf, Jo-Siffert",
+        "timing": "continuous",
+        "reason": "duplicate"
+      },
+      {
+        "id": "tpf-planned-17",
         "start": "2026-12-13T03:00:00.000Z",
         "end": "2026-12-31T16:00:00.000Z",
         "lines": [
