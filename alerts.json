@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "observedAt": "2026-12-24T09:45:47.554Z",
+  "observedAt": "2026-12-24T10:01:15.388Z",
   "status": "clear",
   "alerts": [],
   "coverage": "current-and-planned-48h",
@@ -119,7 +119,6 @@
       ],
       "summary": "Service de bus restreint sur la ligne 496",
       "details": [
-        "Trajet impossible entre Fiaugères, En Saubaz et Fiaugères, croisée",
         "Horaire modifié."
       ]
     },
