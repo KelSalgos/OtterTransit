@@ -1,8 +1,23 @@
 {
   "version": 1,
-  "observedAt": "2026-12-24T07:31:00.464Z",
-  "status": "clear",
-  "alerts": [],
+  "observedAt": "2026-12-24T07:45:45.826Z",
+  "status": "active",
+  "alerts": [
+    {
+      "id": "tpf-current-0",
+      "lines": [
+        "RE2",
+        "RE3"
+      ],
+      "title": "Perturbation signalée sur le réseau TPF",
+      "summary": "Service restreint entre Bulle et Romont FR",
+      "cause": "Dérangement technique à l'infrastructure",
+      "details": [],
+      "start": null,
+      "end": null,
+      "approximate": false
+    }
+  ],
   "coverage": "current-and-planned-48h",
   "plannedStatus": "available",
   "planned": [
