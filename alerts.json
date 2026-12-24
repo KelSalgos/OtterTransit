@@ -1,10 +1,10 @@
 {
   "version": 1,
-  "observedAt": "2026-12-24T23:15:52.562Z",
+  "observedAt": "2026-12-24T23:31:04.881Z",
   "status": "clear",
   "alerts": [],
   "coverage": "current-and-planned-48h",
-  "plannedStatus": "available",
+  "plannedStatus": "partial",
   "planned": [
     {
       "id": "tpf-planned-18",
@@ -123,28 +123,6 @@
       ]
     },
     {
-      "id": "tpf-planned-20",
-      "lines": [
-        "S20",
-        "S21"
-      ],
-      "start": "2026-12-11T10:00:00.000Z",
-      "end": "2027-04-01T02:00:00.000Z",
-      "cause": "Travaux",
-      "timing": "continuous",
-      "windows": [
-        {
-          "start": "2026-12-11T10:00:00.000Z",
-          "end": "2027-04-01T02:00:00.000Z"
-        }
-      ],
-      "summary": "Accès restreint à la gare Cressier FR",
-      "details": [
-        "Respecter la signalisation sur place.",
-        "Marquage de guidage des personnes malvoyantes pas encore adapté."
-      ]
-    },
-    {
       "id": "tpf-planned-3",
       "lines": [
         "6"
@@ -184,7 +162,7 @@
       ]
     },
     {
-      "id": "tpf-planned-19",
+      "id": "tpf-planned-13",
       "lines": [
         "9"
       ],
@@ -222,9 +200,9 @@
   ],
   "plannedDiagnostics": {
     "reason": null,
-    "partialSource": false,
-    "cardCount": 21,
-    "skippedCount": 0,
+    "partialSource": true,
+    "cardCount": 19,
+    "skippedCount": 1,
     "records": [
       {
         "id": "tpf-planned-0",
@@ -443,31 +421,6 @@
         "summary": "Arrêt Vuippens, village déplacé",
         "timing": "continuous",
         "reason": "duplicate"
-      },
-      {
-        "id": "tpf-planned-19",
-        "start": "2026-12-13T03:00:00.000Z",
-        "end": "2026-12-31T16:00:00.000Z",
-        "lines": [
-          "9"
-        ],
-        "cause": "Travaux",
-        "summary": "Interruption · ligne 9 entre Givisiez, rte des Fluides et Corminboeuf, Jo-Siffert",
-        "timing": "continuous",
-        "reason": "duplicate"
-      },
-      {
-        "id": "tpf-planned-20",
-        "start": "2026-12-11T10:00:00.000Z",
-        "end": "2027-04-01T02:00:00.000Z",
-        "lines": [
-          "S20",
-          "S21"
-        ],
-        "cause": "Travaux",
-        "summary": "Accès restreint à la gare Cressier FR",
-        "timing": "continuous",
-        "reason": "accepted"
       }
     ]
   },
