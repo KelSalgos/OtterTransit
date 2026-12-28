@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "observedAt": "2026-12-28T16:01:17.903Z",
+  "observedAt": "2026-12-28T16:14:12.463Z",
   "status": "clear",
   "alerts": [],
   "coverage": "current-and-planned-48h",
@@ -47,7 +47,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-19",
+      "id": "tpf-planned-9",
       "lines": [
         "336"
       ],
@@ -147,7 +147,7 @@
       ]
     },
     {
-      "id": "tpf-planned-16",
+      "id": "tpf-planned-3",
       "lines": [
         "6"
       ],
@@ -165,7 +165,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-21",
+      "id": "tpf-planned-4",
       "lines": [
         "9",
         "10"
@@ -188,7 +188,7 @@
     {
       "id": "tpf-planned-2",
       "lines": [
-        "6"
+        "267"
       ],
       "start": "2026-12-26T06:00:00.000Z",
       "end": "2026-12-30T18:00:00.000Z",
@@ -207,7 +207,7 @@
   "plannedDiagnostics": {
     "reason": null,
     "partialSource": false,
-    "cardCount": 22,
+    "cardCount": 13,
     "skippedCount": 0,
     "records": [
       {
@@ -229,7 +229,7 @@
         "start": "2026-12-26T06:00:00.000Z",
         "end": "2026-12-30T18:00:00.000Z",
         "lines": [
-          "6"
+          "267"
         ],
         "cause": "Perturbation d’exploitation",
         "summary": "Interruption entre Charmey (Gruyère), télécabine et Charmey (Gruyère),La Fulateyre",
@@ -359,103 +359,6 @@
         ],
         "cause": "Travaux",
         "summary": "Arrêt Vuippens, village déplacé",
-        "timing": "continuous",
-        "reason": "duplicate"
-      },
-      {
-        "id": "tpf-planned-13",
-        "start": "2027-01-03T12:00:00.000Z",
-        "end": "2027-01-03T17:00:00.000Z",
-        "lines": [],
-        "reason": "outside-horizon"
-      },
-      {
-        "id": "tpf-planned-14",
-        "start": "2027-01-02T18:00:00.000Z",
-        "end": "2027-01-02T18:30:00.000Z",
-        "lines": [],
-        "reason": "outside-horizon"
-      },
-      {
-        "id": "tpf-planned-15",
-        "start": "2027-01-02T18:00:00.000Z",
-        "end": "2027-01-02T18:30:00.000Z",
-        "lines": [],
-        "reason": "outside-horizon"
-      },
-      {
-        "id": "tpf-planned-16",
-        "start": "2026-12-13T03:00:00.000Z",
-        "end": "2027-03-26T16:00:00.000Z",
-        "lines": [
-          "6"
-        ],
-        "cause": "Travaux",
-        "summary": "Arrêts non desservis : Fribourg, Route-de-Tavel | Vieux-Chênes | Musy 24 · direction Fribourg, Musy 24",
-        "timing": "continuous",
-        "reason": "duplicate"
-      },
-      {
-        "id": "tpf-planned-17",
-        "start": "2026-12-13T03:00:00.000Z",
-        "end": "2027-01-22T04:00:00.000Z",
-        "lines": [
-          "9",
-          "10"
-        ],
-        "cause": "Travaux",
-        "summary": "Arrêt Granges-Paccot, Chantemerle déplacé",
-        "timing": "continuous",
-        "reason": "duplicate"
-      },
-      {
-        "id": "tpf-planned-18",
-        "start": "2026-12-13T03:00:00.000Z",
-        "end": "2027-01-22T04:00:00.000Z",
-        "lines": [
-          "9",
-          "10"
-        ],
-        "cause": "Travaux",
-        "summary": "Arrêt Granges-Paccot, Chantemerle déplacé",
-        "timing": "continuous",
-        "reason": "duplicate"
-      },
-      {
-        "id": "tpf-planned-19",
-        "start": "2026-08-27T03:00:00.000Z",
-        "end": "2027-07-10T16:00:00.000Z",
-        "lines": [
-          "336"
-        ],
-        "cause": "Travaux",
-        "summary": "Arrêt Gumefens, village déplacé · direction Bulle, gare routière",
-        "timing": "continuous",
-        "reason": "duplicate"
-      },
-      {
-        "id": "tpf-planned-20",
-        "start": "2026-12-13T03:00:00.000Z",
-        "end": "2027-01-22T04:00:00.000Z",
-        "lines": [
-          "9",
-          "10"
-        ],
-        "cause": "Travaux",
-        "summary": "Arrêt Granges-Paccot, Chantemerle déplacé",
-        "timing": "continuous",
-        "reason": "duplicate"
-      },
-      {
-        "id": "tpf-planned-21",
-        "start": "2026-12-13T03:00:00.000Z",
-        "end": "2027-01-22T04:00:00.000Z",
-        "lines": [
-          "9",
-          "10"
-        ],
-        "cause": "Travaux",
-        "summary": "Arrêt Granges-Paccot, Chantemerle déplacé",
         "timing": "continuous",
         "reason": "duplicate"
       }
