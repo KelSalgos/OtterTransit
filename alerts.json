@@ -1,10 +1,10 @@
 {
   "version": 1,
-  "observedAt": "2026-12-28T00:15:46.527Z",
+  "observedAt": "2026-12-28T00:31:10.681Z",
   "status": "clear",
   "alerts": [],
   "coverage": "current-and-planned-48h",
-  "plannedStatus": "partial",
+  "plannedStatus": "available",
   "planned": [
     {
       "id": "tpf-planned-13",
@@ -222,9 +222,9 @@
   ],
   "plannedDiagnostics": {
     "reason": null,
-    "partialSource": true,
+    "partialSource": false,
     "cardCount": 23,
-    "skippedCount": 1,
+    "skippedCount": 0,
     "records": [
       {
         "id": "tpf-planned-0",
