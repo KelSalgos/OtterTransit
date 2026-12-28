@@ -8,6 +8,8 @@ on:
       - 'scripts/collect-tpf.py'
       - 'scripts/collect-tpf.mjs'
       - 'scripts/collect-tpf-browser.py'
+      - 'scripts/tpf_html.py'
+      - 'alerts.test.mjs'
       - 'scripts/tpf-parse.mjs'
       - 'scripts/tpf-overrides.mjs'
       - 'scripts/apply-tpf-overrides.mjs'

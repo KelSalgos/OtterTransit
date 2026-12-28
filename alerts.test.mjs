@@ -239,3 +239,51 @@ assert.equal(applyCorrections({alerts:[],planned:[orig,orig]},cfg,mn).manualCorr
 assert.equal(applyCorrections({alerts:[],planned:[orig]},cfg,mn+86400000).manualCorrections.applied,0);
 assert.throws(()=>validateCorrection('planned',{...orig,expiresAt:'2026-12-20T00:00:00Z'},mn));
 console.log('TPF manual correction validation and identity OK');
+
+// The real TPF markup puts the line image BEFORE the date in each card.
+// Exercise the HTML collector and the parser together; never borrow a neighbouring badge.
+import {spawnSync} from 'node:child_process';
+const cardAt='2026-12-28T15:45:52.207Z';
+const htmlCards=`<h2>Info trafic</h2><p>Aucune perturbation sur le réseau TPF</p>
+<h2>Travaux et manifestations</h2>
+<img src="/Images/Lines/2/999.gif">
+<div id="filtered-results"><h2>Informations détaillées</h2><div class="bg">
+<div class="row mt-4 mb-4"><div class="col-2 text-center"><div class="mb-1"><img class="line-logo-list" src="/Images/Lines/1/267.gif"></div></div>
+<div><p>Du : 26.12.2026 - 07:00</p><p>Au : 30.12.2026 - 19:00</p><p>Cause: perturbation d'exploitation</p></div>
+<div><p>En cours</p><p>Le service de bus est interrompu entre Charmey et La Fulateyre.</p><p>La restriction dure du 26.12.2026, 07:00 au 30.12.2026, 19:00.</p><p>Horaire en ligne adapté</p></div></div>
+<div class="row mt-4 mb-4"><div><img src="/Images/Lines/2/6.gif"></div>
+<div><p>Du : 13.12.2026 - 04:00</p><p>Au : 26.03.2027 - 17:00</p><p>Cause: travaux</p></div>
+<div><p>En cours</p><p>L'arrêt Fribourg, Musy est déplacé.</p><p>La restriction dure jusqu'au 26.03.2027, 17:00.</p><p>La ligne 6 est concernée.</p></div></div>
+<div class="row mt-4 mb-4"><div><img src="/Images/Lines/1/336.gif"><img src="/Images/Lines/1/471.gif"></div>
+<div><p>Du : 28.12.2026 - 07:00</p><p>Au : 28.12.2026 - 19:00</p><p>Cause: travaux</p></div>
+<div><p>En cours</p><p>L'arrêt Vuippens, village est déplacé.</p><p>La restriction dure jusqu'au 28.12.2026, 19:00.</p></div></div>
+</div></div><h2>Questions fréquemment posées</h2>`;
+const collectHtml=html=>{
+ const result=spawnSync('python3',['-c',"import runpy,sys; sys.path.insert(0,'scripts'); cls=runpy.run_path('scripts/collect-tpf.py')['Text']; p=cls(); p.feed(sys.stdin.read()); p.close(); print(''.join(p.parts))"],{input:html,encoding:'utf8'});
+ assert.equal(result.status,0,result.stderr);return result.stdout;
+};
+const boundedFeed=parseTpfText(collectHtml(htmlCards),cardAt);
+const charmey=boundedFeed.planned.find(x=>x.summary?.includes('Charmey'));
+assert.deepEqual(charmey?.lines,['267'],'Charmey must keep its own leading badge, not the next card’s 6');
+assert.deepEqual(boundedFeed.planned.find(x=>x.summary?.includes('Musy'))?.lines,['6']);
+assert.deepEqual(boundedFeed.planned.find(x=>x.summary?.includes('Vuippens'))?.lines,['336','471']);
+const cardTrip={operator:'TPF',start:Date.parse(cardAt)+60000};
+assert.deepEqual(matchingAlerts(boundedFeed,{...cardTrip,line:'6'},Date.parse(cardAt)).map(x=>x.lines),[['6']]);
+assert.deepEqual(matchingAlerts(boundedFeed,{...cardTrip,line:'267'},Date.parse(cardAt)).map(x=>x.lines),[['267']]);
+console.log('TPF HTML card boundary regression OK');
+// If TPF changes a card's markup, never interpret its dates or steal its badge.
+const changedMarkup=htmlCards.replace('class="row mt-4 mb-4"','class="unknown-layout"');
+const partialCards=parseTpfText(collectHtml(changedMarkup),cardAt);
+assert.equal(partialCards.plannedStatus,'partial','a dated card outside recognized boundaries must mark collection partial');
+assert.equal(partialCards.planned.some(x=>x.summary?.includes('Charmey')),false);
+const allChanged=parseTpfText(collectHtml(htmlCards.replaceAll('class="row mt-4 mb-4"','class="unknown-layout"')),cardAt);
+assert.equal(allChanged.plannedStatus,'unknown');
+assert.deepEqual(allChanged.planned,[]);
+// The browser fallback must preserve complete cards when it combines filtered results.
+const rendered=spawnSync('python3',['-c',"import sys; sys.path.insert(0,'scripts'); from tpf_html import flatten_html, bounded_cards, render_planned_section; t=flatten_html(sys.stdin.read()); print(t.split('Travaux et manifestations',1)[0]); print(render_planned_section(bounded_cards(t)))"],{input:htmlCards,encoding:'utf8'});
+assert.equal(rendered.status,0,rendered.stderr);
+assert.deepEqual(parseTpfText(rendered.stdout,cardAt).planned.map(x=>({lines:x.lines,summary:x.summary})),boundedFeed.planned.map(x=>({lines:x.lines,summary:x.summary})));
+const renderedPartial=spawnSync('python3',['-c',"import sys; sys.path.insert(0,'scripts'); from tpf_html import flatten_html, bounded_cards, incomplete_cards, render_planned_section; t=flatten_html(sys.stdin.read()); print(t.split('Travaux et manifestations',1)[0]); print(render_planned_section(bounded_cards(t), partial=incomplete_cards(t)))"],{input:changedMarkup,encoding:'utf8'});
+assert.equal(renderedPartial.status,0,renderedPartial.stderr);
+assert.equal(parseTpfText(renderedPartial.stdout,cardAt).plannedStatus,'partial');
+console.log('TPF browser card round-trip and incomplete coverage tests OK');

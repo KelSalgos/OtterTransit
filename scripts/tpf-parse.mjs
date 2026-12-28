@@ -97,7 +97,7 @@ function travelDetails(block){
  return details;
 }
 
-function notice(block,observedAt,i,current=false){
+function notice(block,observedAt,i,current=false,boundedPlanned=false){
  const token='(?:[A-Z]{0,3}\\d{1,4}|F)';
  const pattern=new RegExp('\\blignes?\\s*(?:n(?:°|º|o)\\s*)?('+token+'(?:(?:\\s*[,;/]\\s*|\\s+(?:et|ou)\\s+|[ \\t]+)'+token+')*)(?![\\w:])','gi');
  const canonical=s=>s.toUpperCase()==='F'?'2030':s.toUpperCase();
@@ -110,7 +110,7 @@ function notice(block,observedAt,i,current=false){
  let lines=distinct.size===1?[...new Set(groups[0])].sort((a,b)=>a.localeCompare(b,'fr',{numeric:true})):[];
  // Use image identifiers only inside a bounded current or planned notice.
  // Explicit prose takes precedence; conflicting prose stays ambiguous.
- if(distinct.size===0&&(current?/dernière mise à jour\s*:/i.test(block):/^\s*Du\s*:/i.test(block)&&/\bAu\s*:/i.test(block))){
+ if(distinct.size===0&&(current?/dernière mise à jour\s*:/i.test(block):boundedPlanned||/^\s*Du\s*:/i.test(block)&&/\bAu\s*:/i.test(block))){
   // Planned blocks may be flattened by the browser collector.
   lines=[...new Set([...block.matchAll(/(?:^|\s)OTTER_LINE_BADGE:([A-Z]{0,3}\d{1,4}|F)(?=\s|$)/gi)].map(m=>canonical(m[1])))].sort((a,b)=>a.localeCompare(b,'fr',{numeric:true}));
  }
@@ -151,16 +151,22 @@ export function parsePlanned(text,observedAt){
  const details=section.match(/informations détaillées/i);
  if(!details||!Number.isFinite(now))return {plannedStatus:'unknown',planned:[],plannedDiagnostics:{reason:'missing-section-or-invalid-time',records:[]}};
  const body=section.slice(details.index+details[0].length).split(/questions fréquemment posées/i)[0];
- const starts=[...body.matchAll(new RegExp('\\bDu\\s*:\\s*'+dateField,'gi'))];
- const found=new Map();const records=[];const partialSource=/OTTER_PARTIAL_COVERAGE/.test(body);let skipped=partialSource?1:0;
- for(let i=0;i<starts.length;i++){
-  const m=starts[i],block=body.slice(m.index,starts[i+1]?.index??body.length);
-  const e=block.match(new RegExp('\\bAu\\s*:\\s*'+dateField,'i'));
-  const start=field(m,1),end=e?field(e,1):null;
+ const dateStart=new RegExp('\\bDu\\s*:\\s*'+dateField,'gi');
+ const bounded=/OTTER_BOUNDED_CARDS/.test(String(text));
+ const starts=[...body.matchAll(dateStart)];
+ // Live collectors explicitly bracket each DOM card, including leading images.
+ // Never fall back to date-only splitting when the live markup is unrecognized.
+ const blocks=bounded?[...body.matchAll(/OTTER_CARD_START((?:(?!OTTER_CARD_START|OTTER_CARD_END)[\s\S])*)OTTER_CARD_END/g)].map(m=>m[1]):starts.map((m,i)=>body.slice(m.index,starts[i+1]?.index??body.length));
+ const brokenBounds=bounded&&((body.match(/OTTER_CARD_START/g)||[]).length!==blocks.length||(body.match(/OTTER_CARD_END/g)||[]).length!==blocks.length||starts.length!==blocks.reduce((n,b)=>n+[...b.matchAll(dateStart)].length,0));
+ const found=new Map();const records=[];const partialSource=/OTTER_PARTIAL_COVERAGE/.test(body)||brokenBounds;let skipped=partialSource?1:0;
+ for(let i=0;i<blocks.length;i++){
+  const block=blocks[i],dates=[...block.matchAll(dateStart)];
+  const ends=[...block.matchAll(new RegExp('\\bAu\\s*:\\s*'+dateField,'gi'))];
+  const start=dates.length===1?field(dates[0],1):null,end=ends.length===1?field(ends[0],1):null;
   if(!start||!end||Date.parse(end)<=Date.parse(start)){skipped++;records.push({id:'tpf-planned-'+i,start,end,lines:[],reason:'invalid-period'});continue}
   const a=Date.parse(start),b=Date.parse(end);
   if(b<=now||a>horizon){records.push({id:'tpf-planned-'+i,start,end,lines:[],reason:b<=now?'expired':'outside-horizon'});continue;}
-  const lines=notice(block,observedAt,i).lines;
+  const lines=notice(block,observedAt,i,false,bounded).lines;
   if(!lines.length)skipped++;
   const cause=noticeCause(block),details=travelDetails(block);
   let windows=[],timing='unconfirmed';
@@ -195,7 +201,7 @@ export function parsePlanned(text,observedAt){
   const duplicate=found.has(key);records.push({id:'tpf-planned-'+i,start,end,lines,cause,summary,timing,reason:!lines.length?'missing-or-ambiguous-lines':duplicate?'duplicate':timing==='unconfirmed'?'unconfirmed-timing':'accepted'});
   found.set(key,{id:'tpf-planned-'+i,lines,start,end,cause,timing,windows,summary,details});
  }
- return {plannedStatus:starts.length?(skipped?'partial':'available'):'unknown',planned:[...found.values()].sort((a,b)=>Date.parse(a.start)-Date.parse(b.start)),plannedDiagnostics:{reason:starts.length?null:'no-dated-cards',partialSource,cardCount:starts.length,skippedCount:skipped,records}};
+ return {plannedStatus:blocks.length?(skipped?'partial':'available'):'unknown',planned:[...found.values()].sort((a,b)=>Date.parse(a.start)-Date.parse(b.start)),plannedDiagnostics:{reason:blocks.length?null:'no-dated-cards',partialSource,cardCount:blocks.length,skippedCount:skipped,records}};
 }
 export function parseTpfText(text,observedAt=new Date().toISOString()){
  return {...parseCurrent(text,observedAt),...parsePlanned(text,observedAt),coverage:'current-and-planned-48h'};
