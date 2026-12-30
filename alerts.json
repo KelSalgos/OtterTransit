@@ -1,13 +1,13 @@
 {
   "version": 1,
-  "observedAt": "2026-12-30T12:45:53.695Z",
+  "observedAt": "2026-12-30T13:01:19.457Z",
   "status": "clear",
   "alerts": [],
   "coverage": "current-and-planned-48h",
   "plannedStatus": "available",
   "planned": [
     {
-      "id": "tpf-planned-12",
+      "id": "tpf-planned-13",
       "lines": [
         "336",
         "471",
@@ -29,7 +29,7 @@
       ]
     },
     {
-      "id": "tpf-planned-10",
+      "id": "tpf-planned-11",
       "lines": [
         "553"
       ],
@@ -47,7 +47,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-9",
+      "id": "tpf-planned-10",
       "lines": [
         "336"
       ],
@@ -67,7 +67,7 @@
       ]
     },
     {
-      "id": "tpf-planned-8",
+      "id": "tpf-planned-9",
       "lines": [
         "474"
       ],
@@ -85,7 +85,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-6",
+      "id": "tpf-planned-7",
       "lines": [
         "496"
       ],
@@ -105,7 +105,7 @@
       ]
     },
     {
-      "id": "tpf-planned-7",
+      "id": "tpf-planned-8",
       "lines": [
         "496"
       ],
@@ -125,7 +125,7 @@
       ]
     },
     {
-      "id": "tpf-planned-5",
+      "id": "tpf-planned-6",
       "lines": [
         "S20",
         "S21"
@@ -147,7 +147,7 @@
       ]
     },
     {
-      "id": "tpf-planned-3",
+      "id": "tpf-planned-4",
       "lines": [
         "6"
       ],
@@ -165,7 +165,7 @@
       "details": []
     },
     {
-      "id": "tpf-planned-4",
+      "id": "tpf-planned-5",
       "lines": [
         "9",
         "10"
@@ -184,6 +184,24 @@
       "details": [
         "Arrêt provisoire : Granges-Paccot, Chantemerle 50 mètres plus loin Rte de Chantemerle"
       ]
+    },
+    {
+      "id": "tpf-planned-3",
+      "lines": [
+        "236"
+      ],
+      "start": "2026-12-31T07:00:00.000Z",
+      "end": "2027-01-01T17:00:00.000Z",
+      "cause": "Perturbation annoncée",
+      "timing": "continuous",
+      "windows": [
+        {
+          "start": "2026-12-31T07:00:00.000Z",
+          "end": "2027-01-01T17:00:00.000Z"
+        }
+      ],
+      "summary": null,
+      "details": []
     },
     {
       "id": "tpf-planned-2",
@@ -207,7 +225,7 @@
   "plannedDiagnostics": {
     "reason": null,
     "partialSource": false,
-    "cardCount": 13,
+    "cardCount": 14,
     "skippedCount": 0,
     "records": [
       {
@@ -238,6 +256,18 @@
       },
       {
         "id": "tpf-planned-3",
+        "start": "2026-12-31T07:00:00.000Z",
+        "end": "2027-01-01T17:00:00.000Z",
+        "lines": [
+          "236"
+        ],
+        "cause": "Perturbation annoncée",
+        "summary": null,
+        "timing": "continuous",
+        "reason": "accepted"
+      },
+      {
+        "id": "tpf-planned-4",
         "start": "2026-12-13T03:00:00.000Z",
         "end": "2027-03-26T16:00:00.000Z",
         "lines": [
@@ -249,7 +279,7 @@
         "reason": "accepted"
       },
       {
-        "id": "tpf-planned-4",
+        "id": "tpf-planned-5",
         "start": "2026-12-13T03:00:00.000Z",
         "end": "2027-01-22T04:00:00.000Z",
         "lines": [
@@ -262,7 +292,7 @@
         "reason": "accepted"
       },
       {
-        "id": "tpf-planned-5",
+        "id": "tpf-planned-6",
         "start": "2026-12-11T10:00:00.000Z",
         "end": "2027-04-01T02:00:00.000Z",
         "lines": [
@@ -275,7 +305,7 @@
         "reason": "accepted"
       },
       {
-        "id": "tpf-planned-6",
+        "id": "tpf-planned-7",
         "start": "2026-11-27T04:00:00.000Z",
         "end": "2027-01-29T19:00:00.000Z",
         "lines": [
@@ -287,7 +317,7 @@
         "reason": "accepted"
       },
       {
-        "id": "tpf-planned-7",
+        "id": "tpf-planned-8",
         "start": "2026-11-27T04:00:00.000Z",
         "end": "2027-01-29T19:00:00.000Z",
         "lines": [
@@ -299,7 +329,7 @@
         "reason": "accepted"
       },
       {
-        "id": "tpf-planned-8",
+        "id": "tpf-planned-9",
         "start": "2026-10-21T03:00:00.000Z",
         "end": "2027-10-21T03:00:00.000Z",
         "lines": [
@@ -311,7 +341,7 @@
         "reason": "accepted"
       },
       {
-        "id": "tpf-planned-9",
+        "id": "tpf-planned-10",
         "start": "2026-08-27T03:00:00.000Z",
         "end": "2027-07-10T16:00:00.000Z",
         "lines": [
@@ -323,7 +353,7 @@
         "reason": "accepted"
       },
       {
-        "id": "tpf-planned-10",
+        "id": "tpf-planned-11",
         "start": "2026-03-30T05:00:00.000Z",
         "end": "2027-06-18T15:00:00.000Z",
         "lines": [
@@ -335,7 +365,7 @@
         "reason": "accepted"
       },
       {
-        "id": "tpf-planned-11",
+        "id": "tpf-planned-12",
         "start": "2026-03-26T04:00:00.000Z",
         "end": "2027-02-01T06:00:00.000Z",
         "lines": [
@@ -349,7 +379,7 @@
         "reason": "accepted"
       },
       {
-        "id": "tpf-planned-12",
+        "id": "tpf-planned-13",
         "start": "2026-03-26T04:00:00.000Z",
         "end": "2027-02-01T06:00:00.000Z",
         "lines": [
