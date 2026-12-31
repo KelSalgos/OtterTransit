@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "observedAt": "2026-12-31T12:01:23.421Z",
+  "observedAt": "2026-12-31T12:07:42.074Z",
   "status": "active",
   "alerts": [
     {
@@ -14,7 +14,8 @@
       "summary": "Trafic ferroviaire restreint sur les lignes RE2, RE3 et S50",
       "cause": "Dérangement à la ligne de contact",
       "details": [
-        "Retards et suppressions à prévoir."
+        "Retards et suppressions à prévoir.",
+        "Des bus de remplacement circulent."
       ],
       "start": null,
       "end": null,
