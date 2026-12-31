@@ -378,3 +378,18 @@ assert.deepEqual(auditNegative.planned.find(a=>a.lines.includes('6')).details,[]
 assert.deepEqual(auditNegative.alerts[0].details,[],'do not infer disruption from a negative warning');
 assert.equal(audit.planned.find(a=>a.lines.includes('6')).summary,'Arrêts non desservis : Fribourg, Route-de-Tavel | Vieux-Chênes | Musy 24 · direction Fribourg, Musy 24');
 console.log('OtterWatch 001: five passenger instruction regressions OK');
+
+// OtterWatch 002: the official 31 December update states that replacement buses run,
+// but does not specify their route or an estimated end time.
+const evAt='2026-12-31T12:01:23.421Z';
+const evHeader=auditHeader.replace('La restriction dure jusqu’à 11:45 environ.','Des bus de remplacement (EV) circulent\nDurée de la perturbation n’est pas déterminée.').replace('10:41:13','12:15:13');
+const ev=parseTpfText(evHeader,evAt);
+assert.deepEqual(ev.alerts[0].lines,['RE2','RE3','S50']);
+assert.equal(ev.alerts[0].cause,'Dérangement à la ligne de contact');
+assert.equal(ev.alerts[0].end,null);
+assert.deepEqual(ev.alerts[0].details,['Retards et suppressions à prévoir.','Des bus de remplacement circulent.']);
+assert.deepEqual(parseTpfText(evHeader.replace('Retards et suppressions à prévoir\nDes bus de remplacement (EV) circulent\nDurée','Retards et suppressions à prévoir Des bus de remplacement (EV) circulent Durée'),evAt).alerts[0].details,ev.alerts[0].details);
+for(const sentence of ['Les bus de remplacement ne circulent pas.','Aucun bus de remplacement ne circule.','Des bus de remplacement (EV) circulent entre A et B.','Des bus de remplacement (EV) circulent uniquement en soirée.','Si des bus de remplacement circulent, veuillez consulter les horaires.','Des bus de remplacement circuleront.']){
+ assert.deepEqual(parseTpfText(evHeader.replace('Des bus de remplacement (EV) circulent',sentence),evAt).alerts[0].details,['Retards et suppressions à prévoir.'],sentence);
+}
+console.log('OtterWatch 002: replacement buses, unknown duration and conservative scope regression OK');

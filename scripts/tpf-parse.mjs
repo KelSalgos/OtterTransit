@@ -107,6 +107,8 @@ function travelDetails(block){
  if(/\bcircule selon un horaire modifié(?=\s|[.,;:!?]|$)/i.test(s))details.push('Horaire modifié.');
  if(/\bretards et suppressions à prévoir\b/i.test(s)&&!/\b(?:pas de|aucuns?)\s+retards et suppressions à prévoir\b/i.test(s))details.push('Retards et suppressions à prévoir.');
  else if(/\b(?:quelques|des|certains)\s+retards\b.{0,65}?\b(?:possibles|à prévoir|peuvent survenir)\b|\bretards ponctuels\b/i.test(s))details.push('Retards possibles.');
+ // Only a positive, stand-alone replacement-bus statement; never infer a route.
+ if(/(?:^|[\r\n.!?]\s*|\bretards et suppressions à prévoir\s+)(?:Des|Les) bus de remplacement(?:\s*\(EV\))?\s+circulent(?=\s*(?:[.!?](?=\s|$)|\r?\n|$)|\s+Durée de la perturbation\b|\s+Dernière mise à jour\b)/i.test(String(block)))details.push('Des bus de remplacement circulent.');
  if(/\b(?:respecter|suivre|observer|tenir compte de|se conformer à)\s+la signalisation\b|\bsignalisation\s+(?:sur place|en place)\b/i.test(s))details.push('Respecter la signalisation sur place.');
  if(/\b(?:marquages?|bandes?|lignes?)\s+(?:au sol|de guidage|tactiles?).{0,150}\b(?:malvoyant(?:e)?s?|déficien(?:t|te)s?\s+visuel(?:le)?s?)\b/i.test(s)&&/\b(?:pas encore adapté|pas adapté|non adapté|pas encore en place)/i.test(s))details.push('Marquage de guidage des personnes malvoyantes pas encore adapté.');
  const stopped=s.match(/\b(?:La ligne|Les lignes)\s+([A-Z]{0,3}\d{1,4}(?:\s*(?:[,;/]|\bet\b|\bou\b)\s*[A-Z]{0,3}\d{1,4})*)\s+(?:ne circule(?:nt)? pas|ne circuler(?:a|ont) pas|est supprimée|sont supprimées)\b/i);
