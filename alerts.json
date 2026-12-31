@@ -1,17 +1,16 @@
 {
   "version": 1,
-  "observedAt": "2026-12-31T16:31:04.924Z",
+  "observedAt": "2026-12-31T16:45:53.286Z",
   "status": "active",
   "alerts": [
     {
       "id": "tpf-current-0",
       "lines": [
         "RE2",
-        "RE3",
-        "S50"
+        "RE3"
       ],
       "title": "Perturbation signalée sur le réseau TPF",
-      "summary": "Trafic ferroviaire restreint sur les lignes RE2, RE3 et S50",
+      "summary": "Trafic ferroviaire restreint sur les lignes RE2 et RE3",
       "cause": "Dérangement à la ligne de contact",
       "details": [
         "Retards et suppressions à prévoir.",
