@@ -393,3 +393,21 @@ for(const sentence of ['Les bus de remplacement ne circulent pas.','Aucun bus de
  assert.deepEqual(parseTpfText(evHeader.replace('Des bus de remplacement (EV) circulent',sentence),evAt).alerts[0].details,['Retards et suppressions à prévoir.'],sentence);
 }
 console.log('OtterWatch 002: replacement buses, unknown duration and conservative scope regression OK');
+
+// OtterWatch 003: the explicitly dated end of the New Year's Eve rail restriction.
+const newYearHeader=evHeader.replaceAll('RE2, RE3 et S50','RE2 et RE3').replace('Durée de la perturbation n’est pas déterminée.',"La restriction dure jusqu'au 01.01.2027, 01:30 environ.").replace('12:15:13','17:41:01');
+const newYearAt='2026-12-31T18:15:55.988Z';
+const newYear=parseTpfText(newYearHeader,newYearAt).alerts[0];
+assert.deepEqual(newYear.lines,['RE2','RE3']);
+assert.deepEqual(newYear.details,['Retards et suppressions à prévoir.','Des bus de remplacement circulent.']);
+assert.equal(newYear.start,null);
+assert.equal(newYear.end,'2027-01-01T00:30:00.000Z');
+assert.equal(newYear.approximate,true);
+assert.equal(parseTpfText(newYearHeader,'2027-01-01T00:05:00Z').alerts[0].end,newYear.end,'explicit end remains valid after midnight even with yesterday’s update');
+assert.equal(parseTpfText(newYearHeader.replace('01:30 environ','01:30'),newYearAt).alerts[0].approximate,false);
+for(const invalid of ['31.02.2027, 01:30','01.01.2027, 25:00','28.03.2027, 02:30','31.10.2027, 02:30','01.01.2027, 01:30 et jusqu’au 02.01.2027, 01:30','01.01.2027, 01:30 et jusqu’à 02:00']){
+ assert.equal(parseTpfText(newYearHeader.replace('01.01.2027, 01:30',invalid),newYearAt).alerts[0].end,null,invalid);
+}
+assert.equal(parseTpfText(newYearHeader.replace("jusqu'au 01.01.2027, 01:30","jusqu’à 01:30"),'2027-01-01T00:05:00Z').alerts[0].end,null,'do not assume a date for clock-only notice after midnight');
+assert.equal(parseTpfText(newYearHeader.replace('01.01.2027, 01:30','01.07.2027, 01:30'),newYearAt).alerts[0].end,'2027-06-30T23:30:00.000Z','Swiss summer time');
+console.log('OtterWatch 003: explicit end date, New Year, DST and ambiguous dates OK');
