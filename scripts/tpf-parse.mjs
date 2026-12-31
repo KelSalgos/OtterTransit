@@ -97,10 +97,16 @@ function travelDetails(block){
  }
  const provisional=s.match(/Veuillez vous rendre à l[’']arrêt provisoire\s+(.{1,160}?)(?=\s*(?:\.\s|$|Horaire\b|OTTER_LINE_BADGE:))/i);
  if(provisional)details.push('Arrêt provisoire : '+provisional[1].trim().replace(/\.$/,''));
- const impossible=s.match(/Il n[’']est actuellement pas possible de voyager entre\s+(.{1,180}?)(?=\s*(?:\.\s|$|Ligne\s+[A-Z]{0,3}\d+\s*:|Horaire\b|OTTER_LINE_BADGE:))/i);
+ // An existing stop recommended instead of a skipped stop is not necessarily provisional.
+ const recommended=s.match(/Veuillez vous rendre à l[’']arrêt\s+(?!provisoire\b)(.{1,160}?)(?=\s*(?:\.\s|$|Horaire\b|OTTER_LINE_BADGE:|La ligne\b|Les lignes\b))/i);
+ if(recommended)details.push('Arrêt conseillé : '+recommended[1].trim().replace(/\.$/,''));
+ const served=s.match(/\bLa ligne\s+([A-Z]{0,3}\d{1,4})\s+(?:est|sera)\s+déviée et dessert exceptionnellement\s+(.{1,160}?)(?=\s*(?:\.\s|$|Horaire\b|OTTER_LINE_BADGE:|La restriction\b|Veuillez\b|La ligne\b|Les lignes\b))/i);
+ if(served)details.push('Ligne '+served[1].toUpperCase()+' déviée · desserte exceptionnelle : '+served[2].trim().replace(/\.$/,''));
+ const impossible=s.match(/Il n[’']est actuellement pas possible de voyager entre\s+(.{1,180}?)(?=\s*(?:\.\s|$|Malgré\s+la\s+réouverture\b|Ligne\s+[A-Z]{0,3}\d+\s*:|Horaire\b|OTTER_LINE_BADGE:))/i);
  if(impossible)details.push('Trajet impossible entre '+impossible[1].trim().replace(/\.$/,''));
  if(/\bcircule selon un horaire modifié(?=\s|[.,;:!?]|$)/i.test(s))details.push('Horaire modifié.');
- if(/\b(?:quelques|des|certains)\s+retards\b.{0,65}?\b(?:possibles|à prévoir|peuvent survenir)\b|\bretards ponctuels\b/i.test(s))details.push('Retards possibles.');
+ if(/\bretards et suppressions à prévoir\b/i.test(s)&&!/\b(?:pas de|aucuns?)\s+retards et suppressions à prévoir\b/i.test(s))details.push('Retards et suppressions à prévoir.');
+ else if(/\b(?:quelques|des|certains)\s+retards\b.{0,65}?\b(?:possibles|à prévoir|peuvent survenir)\b|\bretards ponctuels\b/i.test(s))details.push('Retards possibles.');
  if(/\b(?:respecter|suivre|observer|tenir compte de|se conformer à)\s+la signalisation\b|\bsignalisation\s+(?:sur place|en place)\b/i.test(s))details.push('Respecter la signalisation sur place.');
  if(/\b(?:marquages?|bandes?|lignes?)\s+(?:au sol|de guidage|tactiles?).{0,150}\b(?:malvoyant(?:e)?s?|déficien(?:t|te)s?\s+visuel(?:le)?s?)\b/i.test(s)&&/\b(?:pas encore adapté|pas adapté|non adapté|pas encore en place)/i.test(s))details.push('Marquage de guidage des personnes malvoyantes pas encore adapté.');
  const stopped=s.match(/\b(?:La ligne|Les lignes)\s+([A-Z]{0,3}\d{1,4}(?:\s*(?:[,;/]|\bet\b|\bou\b)\s*[A-Z]{0,3}\d{1,4})*)\s+(?:ne circule(?:nt)? pas|ne circuler(?:a|ont) pas|est supprimée|sont supprimées)\b/i);

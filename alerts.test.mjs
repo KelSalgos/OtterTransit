@@ -337,3 +337,44 @@ const winterUnknown=parseTpfText(winterText(false,false),winterAt);
 assert.equal(winterUnknown.plannedStatus,'partial');
 assert.ok(winterUnknown.planned.every(x=>x.lines.length===0),'do not invent an affected line from an alternative');
 console.log('TPF seasonal named services and alternative routes regression OK');
+
+// OtterWatch 001: preserve passenger instructions beyond the headline.
+// Exact factual cases from the official TPF traffic page on 31 December.
+const auditAt='2026-12-31T10:01:18.891Z';
+const auditHeader='Info trafic\nPerturbations en cours sur le réseau TPF\nLe trafic ferroviaire est restreint sur les lignes RE2, RE3 et S50.\nCause: dérangement à la ligne de contact\nRetards et suppressions à prévoir\nLa restriction dure jusqu’à 11:45 environ.\nDernière mise à jour : 31.12.2026 10:41:13\nTravaux et manifestations\nInformations détaillées\nOTTER_BOUNDED_CARDS\n';
+const auditCards=[
+ [6,'13.12.2026 - 04:00','26.03.2027 - 17:00','Travaux','Les arrêts Fribourg, Route-de-Tavel | Vieux-Chênes | Musy 24 ne sont pas desservis direction Fribourg, Musy 24.','La restriction dure jusqu’au 26.03.2027, 17:00.','La ligne 6 est concernée.','Horaire en ligne adapté\nLa ligne 6 est déviée et dessert exceptionnellement Fribourg, Bellevue'],
+ [474,'21.10.2026 - 05:00','21.10.2027 - 05:00','Travaux','L’arrêt Moudon, Sorbiers n’est pas desservi.','La restriction dure du 21.10.2026, 05:00 au 21.10.2027, 05:00.','La ligne 474 est concernée.','Veuillez vous rendre à l’arrêt Moudon, Verger\nHoraire en ligne adapté'],
+ [553,'30.03.2026 - 07:00','18.06.2027 - 17:00','Travaux','L’arrêt Font, village n’est pas desservi.','La restriction dure du 30.03.2026, 07:00 au 18.06.2027, 17:00.','La ligne 553 est concernée.','Veuillez vous rendre à l’arrêt Font, école\nHoraire en ligne adapté'],
+ [496,'27.11.2026 - 05:00','29.01.2027 - 20:00','Glissement de terrain','Le service de bus est restreint sur la ligne 496.','La restriction dure jusqu’au 29.01.2027, 20:00.','','Il n’est actuellement pas possible de voyager entre Fiaugères, En Saubaz et Fiaugères, croisée\nMalgré la réouverture partielle de la route cantonale entre Fiaugères et St-Martin, les horaires provisoires mis en place sur la ligne 496 durant les travaux restent en vigueur jusqu’à nouvel avis\nLigne 496: circule selon un horaire modifié']
+];
+const auditText=auditHeader+auditCards.map(([line,from,to,cause,headline,period,scope,advice])=>[
+ 'OTTER_CARD_START','OTTER_LINE_BADGE:'+line,'Du : '+from,'Au : '+to,'Cause: '+cause,'En cours',headline,period,scope,advice,'OTTER_CARD_END'
+].filter(Boolean).join('\n')).join('\n');
+const audit=parseTpfText(auditText,auditAt);
+assert.deepEqual(audit.alerts[0].lines,['RE2','RE3','S50']);
+assert.equal(audit.alerts[0].end,'2026-12-31T10:45:00.000Z');
+assert.equal(audit.alerts[0].approximate,true);
+assert.equal(audit.plannedStatus,'available');
+assert.equal(audit.planned.length,4);
+const auditDetails=feed=>({
+ rail:feed.alerts[0].details,
+ ...Object.fromEntries(feed.planned.map(a=>[a.lines.join(','),a.details]))
+});
+const expectedAuditDetails={
+ rail:['Retards et suppressions à prévoir.'],
+ 6:['Ligne 6 déviée · desserte exceptionnelle : Fribourg, Bellevue'],
+ 474:['Arrêt conseillé : Moudon, Verger'],
+ 553:['Arrêt conseillé : Font, école'],
+ 496:['Trajet impossible entre Fiaugères, En Saubaz et Fiaugères, croisée','Horaire modifié.']
+};
+assert.deepEqual(auditDetails(audit),expectedAuditDetails);
+const auditFlattened=auditHeader+auditText.slice(auditHeader.length).replace(/\n/g,' ');
+assert.deepEqual(auditDetails(parseTpfText(auditFlattened,auditAt)),expectedAuditDetails,'preserve details with a flattened browser collector');
+const auditNegative=parseTpfText(auditText
+ .replace('La ligne 6 est déviée et dessert exceptionnellement Fribourg, Bellevue','La ligne 6 est déviée et ne dessert pas exceptionnellement Fribourg, Bellevue')
+ .replace('Retards et suppressions à prévoir','Aucun retard ni suppression à prévoir'),auditAt);
+assert.deepEqual(auditNegative.planned.find(a=>a.lines.includes('6')).details,[],'a skipped stop is not an exceptional stop served');
+assert.deepEqual(auditNegative.alerts[0].details,[],'do not infer disruption from a negative warning');
+assert.equal(audit.planned.find(a=>a.lines.includes('6')).summary,'Arrêts non desservis : Fribourg, Route-de-Tavel | Vieux-Chênes | Musy 24 · direction Fribourg, Musy 24');
+console.log('OtterWatch 001: five passenger instruction regressions OK');
