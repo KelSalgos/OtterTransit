@@ -287,3 +287,53 @@ const renderedPartial=spawnSync('python3',['-c',"import sys; sys.path.insert(0,'
 assert.equal(renderedPartial.status,0,renderedPartial.stderr);
 assert.equal(parseTpfText(renderedPartial.stdout,cardAt).plannedStatus,'partial');
 console.log('TPF browser card round-trip and incomplete coverage tests OK');
+
+// 31 December 2026: a named seasonal service can be out of service while
+// another line remains available for a (possibly shorter) alternative journey.
+const winterAt='2026-12-31T09:45:46.832Z';
+const winterHeader='Info trafic\nAucune perturbation sur le réseau TPF\nTravaux et manifestations\nInformations détaillées\nOTTER_BOUNDED_CARDS\n';
+const winterCard=(line,from,to,headline,restriction,advice,explicit=true,badge=true)=>[
+ 'OTTER_CARD_START',badge?'OTTER_LINE_BADGE:'+line:'',
+ 'Du : '+from,'Au : '+to,"Cause: perturbation d'exploitation",'En cours',
+ headline,restriction,explicit?'La ligne '+line+' est concernée.':'',advice,'OTTER_CARD_END'
+].filter(Boolean).join('\n');
+const winterFixtures=[
+ {line:'267',from:'31.12.2026 - 09:30',to:'31.12.2026 - 17:30',
+  headline:'Le Skibus Charmey est hors-service entre Charmey (Gruyère),La Fulateyre et Charmey (Gruyère), télécabine.',
+  restriction:'La restriction s’applique le 31.12.2026 de 09:30 à 17:30.',
+  advice:'Les voyageurs Charmey (Gruyère),La Fulateyre-Charmey (Gruyère), Le Chêne utilisent la ligne 245 ou 260\nPlus d’informations',
+  summary:'Skibus Charmey hors service entre Charmey (Gruyère), La Fulateyre et Charmey (Gruyère), télécabine',
+  detail:'Alternative pour Charmey (Gruyère), La Fulateyre-Charmey (Gruyère), Le Chêne : ligne 245 ou 260.'},
+ {line:'236',from:'31.12.2026 - 08:00',to:'01.01.2027 - 18:00',
+  headline:'Le La Berra Express est hors-service entre Fribourg/Freiburg, gare rout. et La Roche FR, La Berra.',
+  restriction:'La restriction dure du 31.12.2026, 08:00 au 01.01.2027, 18:00.',
+  advice:'Les voyageurs Fribourg/Freiburg, gare rout.-La Roche FR, village utilisent la ligne 234',
+  summary:'La Berra Express hors service entre Fribourg/Freiburg, gare rout. et La Roche FR, La Berra',
+  detail:'Alternative pour Fribourg/Freiburg, gare rout.-La Roche FR, village : ligne 234.'},
+ {line:'237',from:'31.12.2026 - 08:00',to:'01.01.2027 - 18:00',
+  headline:'Le La Berra Express est hors-service entre Bulle, gare routière et La Roche FR, La Berra.',
+  restriction:'La restriction dure du 31.12.2026, 08:00 au 01.01.2027, 18:00.',
+  advice:'Les voyageurs Bulle, gare routière-La Roche FR, Le Stoutz utilisent la ligne 234',
+  summary:'La Berra Express hors service entre Bulle, gare routière et La Roche FR, La Berra',
+  detail:'Alternative pour Bulle, gare routière-La Roche FR, Le Stoutz : ligne 234.'}
+];
+const winterText=(explicit=true,badge=true)=>winterHeader+winterFixtures.map(f=>winterCard(f.line,f.from,f.to,f.headline,f.restriction,f.advice,explicit,badge)).join('\n');
+const winter=parseTpfText(winterText(),winterAt);
+assert.equal(winter.plannedStatus,'available');
+assert.equal(winter.planned.length,3);
+for(const f of winterFixtures){
+ const alert=winter.planned.find(x=>x.lines.includes(f.line));
+ assert.deepEqual(alert?.lines,[f.line]);
+ assert.equal(alert.summary,f.summary);
+ assert.deepEqual(alert.details,[f.detail]);
+ assert.equal(alert.timing,'continuous');
+ assert.equal(matchingAlerts(winter,{operator:'TPF',line:f.line,start:Date.parse(winterAt)},Date.parse(winterAt)).length,1);
+}
+for(const line of ['234','245','260']){
+ assert.equal(matchingAlerts(winter,{operator:'TPF',line,start:Date.parse(winterAt)},Date.parse(winterAt)).length,0);
+}
+assert.deepEqual(parseTpfText(winterText(false),winterAt).planned.map(x=>x.lines),[['236'],['237'],['267']],'a replacement line must not override its own card badge');
+const winterUnknown=parseTpfText(winterText(false,false),winterAt);
+assert.equal(winterUnknown.plannedStatus,'partial');
+assert.ok(winterUnknown.planned.every(x=>x.lines.length===0),'do not invent an affected line from an alternative');
+console.log('TPF seasonal named services and alternative routes regression OK');

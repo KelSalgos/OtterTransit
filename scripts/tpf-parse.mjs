@@ -57,6 +57,8 @@ export function incidentSummary(block){
  const area=headline.match(/^(Le service de bus|Le trafic (?:des bus|ferroviaire|routier)|La circulation (?:des bus|des trains))\s+(?:(?:est|sera)\s+(restreint[e]?|perturbé[e]?|interrompu[e]?|suspendu[e]?)\s+((?:dans|au|sur|à|en)\s+.+)|((?:dans|au|sur|à|en)\s+.+?)\s+(?:est|sera)\s+(restreint[e]?|perturbé[e]?|interrompu[e]?|suspendu[e]?))$/i);
  if(area)return area[1].replace(/^(?:Le|La)\s+/i,'').replace(/^./,c=>c.toUpperCase())+' '+(area[2]||area[5])+' '+(area[3]||area[4]);
  // Named services can be described with a named route or a geographic span.
+ const namedOut=headline.match(/^(?:Le|La|Les)\s+(.{1,80}?)\s+(?:est|sont|sera|seront)\s+hors[\s‐‑–-]+service(?:\s+entre\s+(.+))?$/i);
+ if(namedOut)return namedOut[1].replace(/^./,c=>c.toUpperCase())+' hors service'+(namedOut[2]?' entre '+namedOut[2].replace(/,(?=\S)/g,', '):'');
  const namedBetween=headline.match(/^(?:Le service|L[’']exploitation|La circulation)\s+(?:du\s+|des\s+|de\s+|d[’'])(.+?)\s+entre\s+(.+?)\s+(?:est|sera)\s+(supprimé[e]?|annulé[e]?|interrompu[e]?|suspendu[e]?|arrêté[e]?)$/i);
  if(namedBetween&&!/^(?:bus|train|tram|funiculaires?)\b/i.test(namedBetween[1]))return 'Service '+namedBetween[3].toLowerCase().replace(/e$/,'')+' · '+namedBetween[1]+' entre '+namedBetween[2];
  const named=headline.match(/^(?:Le service|L[’']exploitation|La circulation)\s+(?:du\s+|des\s+|de\s+|d[’'])(.+?)\s+(?:est|sera)\s+(supprimé[e]?|annulé[e]?|interrompu[e]?|suspendu[e]?|arrêté[e]?)\s*(?:entre\s+(.+))?$/i);
@@ -80,9 +82,19 @@ function noticeCause(block){
  if(!/^[\p{L}][\p{L}\p{M}\s’'(),/-]{1,79}$/u.test(raw))return 'Perturbation annoncée';
  return raw.charAt(0).toUpperCase()+raw.slice(1);
 }
+// These lines are travel alternatives, not evidence of disrupted lines.
+// Keep the advised journey: a replacement may cover only part of the route.
+function alternativePattern(){
+ return /\bLes voyageurs\s+([\s\S]{1,180}?)\s+(?:utilisent|doivent utiliser|peuvent utiliser|empruntent|doivent emprunter|peuvent emprunter)\s+(la ligne|les lignes)\s+([A-Z]{0,3}\d{1,4}(?:\s*(?:[,;/]|\bet\b|\bou\b)\s*[A-Z]{0,3}\d{1,4})*)(?![\w:])(?=[ \t]*(?:[.!?](?=\s|$)|\r?\n|$)|\s+Plus d[’']informations\b|\s+Horaire en ligne\b)/gi;
+}
 function travelDetails(block){
  const s=String(block).replace(/\s+/g,' ');
  const details=[];
+ for(const m of String(block).matchAll(alternativePattern())){
+  const journey=m[1].replace(/\s+/g,' ').replace(/,(?=\S)/g,', ').trim();
+  const lines=m[3].replace(/\s+/g,' ').trim();
+  details.push('Alternative pour '+journey+' : '+(m[2].toLowerCase()==='la ligne'?'ligne ':'lignes ')+lines+'.');
+ }
  const provisional=s.match(/Veuillez vous rendre à l[’']arrêt provisoire\s+(.{1,160}?)(?=\s*(?:\.\s|$|Horaire\b|OTTER_LINE_BADGE:))/i);
  if(provisional)details.push('Arrêt provisoire : '+provisional[1].trim().replace(/\.$/,''));
  const impossible=s.match(/Il n[’']est actuellement pas possible de voyager entre\s+(.{1,180}?)(?=\s*(?:\.\s|$|Ligne\s+[A-Z]{0,3}\d+\s*:|Horaire\b|OTTER_LINE_BADGE:))/i);
@@ -101,9 +113,10 @@ function notice(block,observedAt,i,current=false,boundedPlanned=false){
  const token='(?:[A-Z]{0,3}\\d{1,4}|F)';
  const pattern=new RegExp('\\blignes?\\s*(?:n(?:°|º|o)\\s*)?('+token+'(?:(?:\\s*[,;/]\\s*|\\s+(?:et|ou)\\s+|[ \\t]+)'+token+')*)(?![\\w:])','gi');
  const canonical=s=>s.toUpperCase()==='F'?'2030':s.toUpperCase();
- const allMatches=[...block.matchAll(pattern)];
+ const scopeBlock=block.replace(alternativePattern(),'\n');
+ const allMatches=[...scopeBlock.matchAll(pattern)];
  // An explicit affected-line statement is stronger than incidental route advice.
- const affected=allMatches.filter(m=>/^\s+(?:est concernée|sont concernées|est concerné|sont concernés)\b/i.test(block.slice(m.index+m[0].length)));
+ const affected=allMatches.filter(m=>/^\s+(?:est concernée|sont concernées|est concerné|sont concernés)\b/i.test(scopeBlock.slice(m.index+m[0].length)));
  const groups=(affected.length?affected:allMatches).map(m=>m[1].split(/\s*[,;/]\s*|\s+(?:et|ou)\s+|[ \t]+/i).map(canonical).filter(s=>/^[A-Z]{0,3}\d{1,4}$/.test(s)).sort());
  const distinct=new Set(groups.map(g=>JSON.stringify([...new Set(g)])));
  // Different scopes in an unseparated notice are ambiguous: show only a general warning.
