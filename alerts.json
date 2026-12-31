@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "observedAt": "2026-12-31T17:15:55.382Z",
+  "observedAt": "2026-12-31T17:31:12.374Z",
   "status": "active",
   "alerts": [
     {
@@ -269,6 +269,26 @@
       "details": [
         "Alternative pour Charmey (Gruyère), Le Chêne-Charmey (Gruyère), La Fulateyre : ligne 260 ou 245."
       ]
+    },
+    {
+      "id": "tpf-planned-2",
+      "lines": [
+        "4"
+      ],
+      "start": "2027-01-02T18:00:00.000Z",
+      "end": "2027-01-02T18:30:00.000Z",
+      "cause": "Manifestation",
+      "timing": "continuous",
+      "windows": [
+        {
+          "start": "2027-01-02T18:00:00.000Z",
+          "end": "2027-01-02T18:30:00.000Z"
+        }
+      ],
+      "summary": "Service de bus restreint sur la ligne 4",
+      "details": [
+        "Retards et suppressions à prévoir."
+      ]
     }
   ],
   "plannedDiagnostics": {
@@ -295,8 +315,13 @@
         "id": "tpf-planned-2",
         "start": "2027-01-02T18:00:00.000Z",
         "end": "2027-01-02T18:30:00.000Z",
-        "lines": [],
-        "reason": "outside-horizon"
+        "lines": [
+          "4"
+        ],
+        "cause": "Manifestation",
+        "summary": "Service de bus restreint sur la ligne 4",
+        "timing": "continuous",
+        "reason": "accepted"
       },
       {
         "id": "tpf-planned-3",
