@@ -11,12 +11,20 @@ function localIso(date,h,m){
 function period(block,observedAt){
  const d=parts(new Date(observedAt));
  const update=block.match(/dernière mise à jour\s*:\s*(\d{2})[./](\d{2})[./](\d{4})/i);
- // Relative clock-only notices are interpreted for the Swiss day of the collection.
- // If an older update is explicit, the referenced day is ambiguous; don't invent dates.
- if(update&&(+update[1]!==+d.day||+update[2]!==+d.month||+update[3]!==+d.year))return {start:null,end:null,approximate:false};
  const time='(\\d{1,2})\\s*[:h]\\s*(\\d{2})';
  const ranges=[...block.matchAll(new RegExp('(?:\\bde\\s+)?'+time+'\\s*(?:à|–|—|-)\\s*'+time,'gi'))];
  const until=[...block.matchAll(new RegExp('jusqu[’\\x27]?(?:à|a)\\s*'+time,'gi'))];
+ // A complete local date is independent of the collection day (including New Year).
+ const dated=[...block.matchAll(new RegExp('\\bjusqu[’\\x27]au\\s+(\\d{2})[./](\\d{2})[./](\\d{4})\\s*,\\s*'+time+'(?!\\d)','gi'))];
+ if(dated.length){
+  if(dated.length!==1||ranges.length||until.length)return {start:null,end:null,approximate:false};
+  const r=dated[0],end=localIso({day:r[1],month:r[2],year:r[3]},+r[4],+r[5]);
+  if(end)return {start:null,end,approximate:/environ|estimé/i.test(block)};
+  return {start:null,end:null,approximate:false};
+ }
+ // Relative clock-only notices are interpreted for the Swiss day of the collection.
+ // If an older update is explicit, the referenced day is ambiguous; don't invent dates.
+ if(update&&(+update[1]!==+d.day||+update[2]!==+d.month||+update[3]!==+d.year))return {start:null,end:null,approximate:false};
  if(ranges.length===1&&until.length===0){
   const r=ranges[0],start=localIso(d,+r[1],+r[2]),end=localIso(d,+r[3],+r[4]);
   if(start&&end&&Date.parse(end)>Date.parse(start))return {start,end,approximate:/environ|estimé/i.test(block)};
