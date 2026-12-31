@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "observedAt": "2026-12-31T11:01:22.956Z",
+  "observedAt": "2026-12-31T11:15:50.968Z",
   "status": "active",
   "alerts": [
     {
@@ -17,8 +17,8 @@
         "Retards et suppressions à prévoir."
       ],
       "start": null,
-      "end": "2026-12-31T10:45:00.000Z",
-      "approximate": true
+      "end": null,
+      "approximate": false
     }
   ],
   "coverage": "current-and-planned-48h",
