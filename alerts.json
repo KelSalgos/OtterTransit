@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "observedAt": "2026-12-31T21:02:13.672Z",
+  "observedAt": "2026-12-31T21:15:48.506Z",
   "status": "active",
   "alerts": [
     {
@@ -16,7 +16,7 @@
         "Des bus de remplacement circulent."
       ],
       "start": null,
-      "end": "2027-01-01T11:00:00.000Z",
+      "end": "2027-01-01T22:00:00.000Z",
       "approximate": true
     }
   ],
