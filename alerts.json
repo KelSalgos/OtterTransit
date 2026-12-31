@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "observedAt": "2026-12-31T10:01:18.891Z",
+  "observedAt": "2026-12-31T10:09:58.798Z",
   "status": "active",
   "alerts": [
     {
@@ -13,7 +13,9 @@
       "title": "Perturbation signalée sur le réseau TPF",
       "summary": "Trafic ferroviaire restreint sur les lignes RE2, RE3 et S50",
       "cause": "Dérangement à la ligne de contact",
-      "details": [],
+      "details": [
+        "Retards et suppressions à prévoir."
+      ],
       "start": null,
       "end": "2026-12-31T10:45:00.000Z",
       "approximate": true
@@ -60,7 +62,9 @@
         }
       ],
       "summary": "Arrêt Font, village non desservi",
-      "details": []
+      "details": [
+        "Arrêt conseillé : Font, école"
+      ]
     },
     {
       "id": "tpf-planned-12",
@@ -98,7 +102,9 @@
         }
       ],
       "summary": "Arrêt Moudon, Sorbiers non desservi",
-      "details": []
+      "details": [
+        "Arrêt conseillé : Moudon, Verger"
+      ]
     },
     {
       "id": "tpf-planned-9",
@@ -137,6 +143,7 @@
       ],
       "summary": "Service de bus restreint sur la ligne 496",
       "details": [
+        "Trajet impossible entre Fiaugères, En Saubaz et Fiaugères, croisée",
         "Horaire modifié."
       ]
     },
@@ -178,7 +185,9 @@
         }
       ],
       "summary": "Arrêts non desservis : Fribourg, Route-de-Tavel | Vieux-Chênes | Musy 24 · direction Fribourg, Musy 24",
-      "details": []
+      "details": [
+        "Ligne 6 déviée · desserte exceptionnelle : Fribourg, Bellevue"
+      ]
     },
     {
       "id": "tpf-planned-7",
