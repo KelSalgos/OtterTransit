@@ -30,7 +30,17 @@ function period(block,observedAt){
   if(start&&end&&Date.parse(end)>Date.parse(start))return {start,end,approximate:/environ|estimé/i.test(block)};
  }
  if(ranges.length===0&&until.length===1){
-  const r=until[0],end=localIso(d,+r[1],+r[2]);
+  const r=until[0];
+  // 00:00 in a notice updated later that same day denotes the coming midnight.
+  // Without a valid update time, do not assign a day to midnight.
+  if(+r[1]===0&&+r[2]===0){
+   const stamp=block.match(/dernière mise à jour\s*:\s*\d{2}[./]\d{2}[./]\d{4}\s+(\d{2}):(\d{2})(?::(\d{2}))?/i);
+   const updated=stamp&&localIso(d,+stamp[1],+stamp[2]);
+   if(!updated||(+stamp[3]||0)>59||(+stamp[1]===0&&+stamp[2]===0&&!(+stamp[3]>0))||Date.parse(updated)+(+stamp[3]||0)*1000>Date.parse(observedAt))return {start:null,end:null,approximate:false};
+   const end=localIso(dayShift(d,1),0,0);
+   return end?{start:null,end,approximate:/environ|estimé/i.test(block)}:{start:null,end:null,approximate:false};
+  }
+  const end=localIso(d,+r[1],+r[2]);
   if(end)return {start:null,end,approximate:/environ|estimé/i.test(block)};
  }
  return {start:null,end:null,approximate:false};
@@ -95,7 +105,7 @@ function noticeCause(block){
 function alternativePattern(){
  return /\bLes voyageurs\s+([\s\S]{1,180}?)\s+(?:utilisent|doivent utiliser|peuvent utiliser|empruntent|doivent emprunter|peuvent emprunter)\s+(la ligne|les lignes)\s+([A-Z]{0,3}\d{1,4}(?:\s*(?:[,;/]|\bet\b|\bou\b)\s*[A-Z]{0,3}\d{1,4})*)(?![\w:])(?=[ \t]*(?:[.!?](?=\s|$)|\r?\n|$)|\s+Plus d[’']informations\b|\s+Horaire en ligne\b)/gi;
 }
-function travelDetails(block){
+function travelDetails(block,current=false){
  const s=String(block).replace(/\s+/g,' ');
  const details=[];
  for(const m of String(block).matchAll(alternativePattern())){
@@ -115,8 +125,24 @@ function travelDetails(block){
  if(/\bcircule selon un horaire modifié(?=\s|[.,;:!?]|$)/i.test(s))details.push('Horaire modifié.');
  if(/\bretards et suppressions à prévoir\b/i.test(s)&&!/\b(?:pas de|aucuns?)\s+retards et suppressions à prévoir\b/i.test(s))details.push('Retards et suppressions à prévoir.');
  else if(/\b(?:quelques|des|certains)\s+retards\b.{0,65}?\b(?:possibles|à prévoir|peuvent survenir)\b|\bretards ponctuels\b/i.test(s))details.push('Retards possibles.');
- // Only a positive, stand-alone replacement-bus statement; never infer a route.
- if(/(?:^|[\r\n.!?]\s*|\bretards et suppressions à prévoir\s+)(?:Des|Les) bus de remplacement(?:\s*\(EV\))?\s+circulent(?=\s*(?:[.!?](?=\s|$)|\r?\n|$)|\s+Durée de la perturbation\b|\s+Dernière mise à jour\b)/i.test(String(block)))details.push('Des bus de remplacement circulent.');
+ // Recognize explicit stand-alone warnings without inferring actual cancellations.
+ // Keep the existing combined warning; support the source's separated wording.
+ const raw=String(block);
+ if(!details.includes('Retards et suppressions à prévoir.')){
+  if(/(?:^|[\r\n.!?]\s*|\bligne de contact\s+)(?:Des\s+)?Retards à prévoir(?=\s*(?:[.!?](?=\s|$)|\r?\n|$)|\s+(?:Des bus de remplacement|Suppressions à prévoir|Les lignes|La restriction|Dernière mise à jour)\b)/i.test(raw)&&!details.includes('Retards possibles.'))details.push('Retards à prévoir.');
+  if(/(?:^|[\r\n.!?]\s*|\bligne de contact\s+|\bretards à prévoir\s+)(?:Des\s+)?Suppressions à prévoir(?=\s*(?:[.!?](?=\s|$)|\r?\n|$)|\s+(?:Des bus de remplacement|Les lignes|La restriction|Dernière mise à jour)\b)/i.test(raw))details.push('Suppressions à prévoir.');
+ }
+ // Capture a replacement service only when the wording is affirmative; a stated
+ // route is preserved as written and is not generalized to an entire line.
+ const evPrefix='(?:^|[\\r\\n.!?]\\s*|\\b(?:retards et suppressions|retards|suppressions) à prévoir\\s+)';
+ const evEnd='(?=\\s*(?:[.!?](?=\\s|$)|\\r?\\n|$)|\\s+(?:Durée de la perturbation|Dernière mise à jour|Les lignes|Les correspondances|Horaire en ligne|La restriction|Toutes informations|Veuillez)\\b)';
+ const evSubject='(?:Des|Les) bus de remplacement(?:\\s*\\(EV\\))?\\s+circulent';
+ const scoped=raw.match(new RegExp(evPrefix+evSubject+'\\s+entre\\s+([^\\r\\n]{1,160}?\\s+et\\s+[^\\r\\n]{1,160}?)'+evEnd,'i'));
+ if(scoped)details.push('Bus de remplacement : '+scoped[1].trim().replace(/\s+/g,' ').replace(/\.$/,'')+'.');
+ else if(new RegExp(evPrefix+evSubject+evEnd,'i').test(raw))details.push('Des bus de remplacement circulent.');
+ // Only explicit current-notice advice, not the generic legal disclaimer.
+ if(current&&/(?:^|[\r\n.!?]\s*|\bsont concernées\.\s*)(?:Les\s+)?correspondances ne sont pas garanties(?=\s*(?:[.!?](?=\s|$)|\r?\n|$)|\s+(?:La restriction|Horaire en ligne|Toutes informations|Dernière mise à jour)\b)/i.test(raw))details.push('Correspondances non garanties.');
+ if(current&&/(?:^|[\r\n.!?]\s*|\bcorrespondances ne sont pas garanties\s+)(?:L[’']\s*)?Horaire en ligne adapté(?=\s*(?:[.!?](?=\s|$)|\r?\n|$)|\s+(?:La restriction|Toutes informations|Dernière mise à jour)\b)/i.test(raw))details.push('Horaire en ligne adapté.');
  if(/\b(?:respecter|suivre|observer|tenir compte de|se conformer à)\s+la signalisation\b|\bsignalisation\s+(?:sur place|en place)\b/i.test(s))details.push('Respecter la signalisation sur place.');
  if(/\b(?:marquages?|bandes?|lignes?)\s+(?:au sol|de guidage|tactiles?).{0,150}\b(?:malvoyant(?:e)?s?|déficien(?:t|te)s?\s+visuel(?:le)?s?)\b/i.test(s)&&/\b(?:pas encore adapté|pas adapté|non adapté|pas encore en place)/i.test(s))details.push('Marquage de guidage des personnes malvoyantes pas encore adapté.');
  const stopped=s.match(/\b(?:La ligne|Les lignes)\s+([A-Z]{0,3}\d{1,4}(?:\s*(?:[,;/]|\bet\b|\bou\b)\s*[A-Z]{0,3}\d{1,4})*)\s+(?:ne circule(?:nt)? pas|ne circuler(?:a|ont) pas|est supprimée|sont supprimées)\b/i);
@@ -149,7 +175,7 @@ function notice(block,observedAt,i,current=false,boundedPlanned=false){
   const heading=block.match(/(?:^|\n)\s*((?:Le trafic ferroviaire|Le service (?:de bus|ferroviaire|de train|de tram|de funiculaires?)|La circulation (?:des bus|des trains|des trams))\s+[^.\n]{1,180}\.)/i);
   if(heading)summary=incidentSummary('En cours '+heading[1]+' La restriction dure');
  }
- return {id:'tpf-current-'+i,lines,title:'Perturbation signalée sur le réseau TPF',summary,cause:noticeCause(block),details:travelDetails(block),...period(block,observedAt)};
+ return {id:'tpf-current-'+i,lines,title:'Perturbation signalée sur le réseau TPF',summary,cause:noticeCause(block),details:travelDetails(block,current),...period(block,observedAt)};
 }
 function parseCurrent(text,observedAt=new Date().toISOString()){
  const clean=String(text).split(/\r?\n/).map(s=>s.replace(/\s+/g,' ').trim()).filter(Boolean);
