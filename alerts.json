@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "observedAt": "2027-01-01T11:15:56.775Z",
+  "observedAt": "2027-01-01T11:31:06.362Z",
   "status": "active",
   "alerts": [
     {
@@ -286,6 +286,26 @@
       "details": [
         "Retards et suppressions à prévoir."
       ]
+    },
+    {
+      "id": "tpf-planned-1",
+      "lines": [
+        "1"
+      ],
+      "start": "2027-01-03T12:00:00.000Z",
+      "end": "2027-01-03T17:00:00.000Z",
+      "cause": "Manifestation",
+      "timing": "continuous",
+      "windows": [
+        {
+          "start": "2027-01-03T12:00:00.000Z",
+          "end": "2027-01-03T17:00:00.000Z"
+        }
+      ],
+      "summary": "Service restreint · ligne 1 entre Fribourg, Stade-Patinoire et Granges-Paccot, Agy",
+      "details": [
+        "Arrêt conseillé : Fribourg, Stade-Patinoire"
+      ]
     }
   ],
   "plannedDiagnostics": {
@@ -305,8 +325,13 @@
         "id": "tpf-planned-1",
         "start": "2027-01-03T12:00:00.000Z",
         "end": "2027-01-03T17:00:00.000Z",
-        "lines": [],
-        "reason": "outside-horizon"
+        "lines": [
+          "1"
+        ],
+        "cause": "Manifestation",
+        "summary": "Service restreint · ligne 1 entre Fribourg, Stade-Patinoire et Granges-Paccot, Agy",
+        "timing": "continuous",
+        "reason": "accepted"
       },
       {
         "id": "tpf-planned-2",
