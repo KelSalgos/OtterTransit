@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "observedAt": "2027-01-01T23:01:34.720Z",
+  "observedAt": "2027-01-01T23:15:46.184Z",
   "status": "active",
   "alerts": [
     {
@@ -24,16 +24,18 @@
     {
       "id": "tpf-current-1",
       "lines": [
-        "S50"
+        "S50",
+        "S51"
       ],
       "title": "Perturbation signalée sur le réseau TPF",
-      "summary": "Trafic ferroviaire restreint sur la ligne S50",
+      "summary": "Trafic ferroviaire restreint sur les lignes S50 et S51",
       "cause": "Mauvaises conditions climatiques",
       "details": [
-        "Retards et suppressions à prévoir."
+        "Retards et suppressions à prévoir.",
+        "Des bus de remplacement circulent."
       ],
       "start": null,
-      "end": "2027-01-01T23:30:00.000Z",
+      "end": "2027-01-02T11:00:00.000Z",
       "approximate": true
     },
     {
