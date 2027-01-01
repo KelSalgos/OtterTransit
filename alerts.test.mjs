@@ -389,7 +389,7 @@ assert.equal(ev.alerts[0].cause,'Dérangement à la ligne de contact');
 assert.equal(ev.alerts[0].end,null);
 assert.deepEqual(ev.alerts[0].details,['Retards et suppressions à prévoir.','Des bus de remplacement circulent.']);
 assert.deepEqual(parseTpfText(evHeader.replace('Retards et suppressions à prévoir\nDes bus de remplacement (EV) circulent\nDurée','Retards et suppressions à prévoir Des bus de remplacement (EV) circulent Durée'),evAt).alerts[0].details,ev.alerts[0].details);
-for(const sentence of ['Les bus de remplacement ne circulent pas.','Aucun bus de remplacement ne circule.','Des bus de remplacement (EV) circulent entre A et B.','Des bus de remplacement (EV) circulent uniquement en soirée.','Si des bus de remplacement circulent, veuillez consulter les horaires.','Des bus de remplacement circuleront.']){
+for(const sentence of ['Les bus de remplacement ne circulent pas.','Aucun bus de remplacement ne circule.','Des bus de remplacement (EV) circulent uniquement en soirée.','Si des bus de remplacement circulent, veuillez consulter les horaires.','Des bus de remplacement circuleront.']){
  assert.deepEqual(parseTpfText(evHeader.replace('Des bus de remplacement (EV) circulent',sentence),evAt).alerts[0].details,['Retards et suppressions à prévoir.'],sentence);
 }
 console.log('OtterWatch 002: replacement buses, unknown duration and conservative scope regression OK');
@@ -411,3 +411,25 @@ for(const invalid of ['31.02.2027, 01:30','01.01.2027, 25:00','28.03.2027, 02:30
 assert.equal(parseTpfText(newYearHeader.replace("jusqu'au 01.01.2027, 01:30","jusqu’à 01:30"),'2027-01-01T00:05:00Z').alerts[0].end,null,'do not assume a date for clock-only notice after midnight');
 assert.equal(parseTpfText(newYearHeader.replace('01.01.2027, 01:30','01.07.2027, 01:30'),newYearAt).alerts[0].end,'2027-06-30T23:30:00.000Z','Swiss summer time');
 console.log('OtterWatch 003: explicit end date, New Year, DST and ambiguous dates OK');
+
+// OtterWatch 004/006/007/008: current rail notice, independent passenger advice,
+// a precise substitute route and the upcoming Swiss midnight.
+const jan1At='2027-01-01T14:15:57.239Z';
+const jan1Header=['Info trafic','Perturbations en cours sur le réseau TPF','Le trafic ferroviaire est interrompu entre Romont FR et Broc-Chocolaterie.','Cause: dérangement à la ligne de contact','Suppressions à prévoir','Des bus de remplacement (EV) circulent entre Romont FR, gare et Broc-Chocolaterie','Les lignes RE2 et RE3 sont concernées.','Les correspondances ne sont pas garanties',"La restriction dure jusqu'à 00:00 environ.",'Toutes informations, correspondances et observation de l’horaire non garanties.','Dernière mise à jour : 01.01.2027 08:43:52','Travaux et manifestations'].join('\n');
+const jan1=parseTpfText(jan1Header,jan1At).alerts[0];
+assert.deepEqual(jan1.lines,['RE2','RE3']);
+assert.equal(jan1.end,'2027-01-01T23:00:00.000Z');
+assert.equal(jan1.approximate,true);
+assert.deepEqual(jan1.details,['Suppressions à prévoir.','Bus de remplacement : Romont FR, gare et Broc-Chocolaterie.','Correspondances non garanties.']);
+const jan1Flat=jan1Header.replace('Cause: dérangement à la ligne de contact\nSuppressions à prévoir\nDes bus de remplacement (EV) circulent entre Romont FR, gare et Broc-Chocolaterie\nLes lignes RE2 et RE3 sont concernées.\nLes correspondances ne sont pas garanties\nLa restriction','Cause: dérangement à la ligne de contact Suppressions à prévoir Des bus de remplacement (EV) circulent entre Romont FR, gare et Broc-Chocolaterie Les lignes RE2 et RE3 sont concernées. Les correspondances ne sont pas garanties La restriction');
+assert.deepEqual(parseTpfText(jan1Flat,jan1At).alerts[0].details,jan1.details);
+const jan1Delay=jan1Header.replace('Suppressions à prévoir','Retards à prévoir').replace('Les correspondances ne sont pas garanties','Horaire en ligne adapté');
+assert.deepEqual(parseTpfText(jan1Delay,jan1At).alerts[0].details,['Retards à prévoir.','Bus de remplacement : Romont FR, gare et Broc-Chocolaterie.','Horaire en ligne adapté.']);
+const jan1Negative=jan1Header.replace('Suppressions à prévoir','Pas de suppressions à prévoir').replace('Des bus de remplacement (EV) circulent','Des bus de remplacement (EV) ne circulent pas').replace('Les correspondances ne sont pas garanties','Les correspondances sont garanties');
+assert.deepEqual(parseTpfText(jan1Negative,jan1At).alerts[0].details,[],'generic footer does not imply notice-specific advice');
+assert.deepEqual(parseTpfText(jan1Delay.replace('Retards à prévoir','Pas de retards à prévoir').replace('Horaire en ligne adapté','Horaire en ligne non adapté').replace('Des bus de remplacement (EV) circulent','Des bus de remplacement (EV) ne circulent pas'),jan1At).alerts[0].details,[]);
+assert.equal(parseTpfText(jan1Header.replace('08:43:52','00:00:00'),jan1At).alerts[0].end,null);
+assert.equal(parseTpfText(jan1Header.replace('08:43:52','99:43:52'),jan1At).alerts[0].end,null);
+assert.equal(parseTpfText(jan1Header,'2027-01-02T00:00:00Z').alerts[0].end,null);
+assert.equal(parseTpfText(jan1Header.replace('01.01.2027 08:43:52','31.12.2026 08:43:52'),'2026-12-31T14:15:57Z').alerts[0].end,'2026-12-31T23:00:00.000Z');
+console.log('OtterWatch 004/006/007/008: separate warnings, scoped EV, midnight and explicit advice OK');
