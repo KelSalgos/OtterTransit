@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "observedAt": "2027-01-01T05:31:06.643Z",
+  "observedAt": "2027-01-01T05:45:57.367Z",
   "status": "active",
   "alerts": [
     {
@@ -14,7 +14,7 @@
       "cause": "Dérangement à la ligne de contact",
       "details": [],
       "start": null,
-      "end": "2027-01-01T22:00:00.000Z",
+      "end": "2026-12-31T23:00:00.000Z",
       "approximate": true
     }
   ],
