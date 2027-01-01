@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "observedAt": "2027-01-01T14:15:57.239Z",
+  "observedAt": "2027-01-01T14:24:50.598Z",
   "status": "active",
   "alerts": [
     {
@@ -12,9 +12,13 @@
       "title": "Perturbation signalée sur le réseau TPF",
       "summary": "Interruption entre Romont FR et Broc-Chocolaterie",
       "cause": "Dérangement à la ligne de contact",
-      "details": [],
+      "details": [
+        "Suppressions à prévoir.",
+        "Bus de remplacement : Romont FR, gare et Broc-Chocolaterie.",
+        "Correspondances non garanties."
+      ],
       "start": null,
-      "end": "2026-12-31T23:00:00.000Z",
+      "end": "2027-01-01T23:00:00.000Z",
       "approximate": true
     }
   ],
