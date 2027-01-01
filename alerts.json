@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "observedAt": "2027-01-01T22:56:47.322Z",
+  "observedAt": "2027-01-01T23:01:34.720Z",
   "status": "active",
   "alerts": [
     {
@@ -18,8 +18,8 @@
         "Correspondances non garanties."
       ],
       "start": null,
-      "end": "2027-01-01T23:00:00.000Z",
-      "approximate": true
+      "end": null,
+      "approximate": false
     },
     {
       "id": "tpf-current-1",
