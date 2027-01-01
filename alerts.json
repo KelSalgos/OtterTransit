@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "observedAt": "2027-01-01T16:45:46.912Z",
+  "observedAt": "2027-01-01T17:01:20.135Z",
   "status": "active",
   "alerts": [
     {
@@ -26,7 +26,7 @@
   "plannedStatus": "available",
   "planned": [
     {
-      "id": "tpf-planned-15",
+      "id": "tpf-planned-12",
       "lines": [
         "336",
         "471",
@@ -48,7 +48,7 @@
       ]
     },
     {
-      "id": "tpf-planned-13",
+      "id": "tpf-planned-10",
       "lines": [
         "553"
       ],
@@ -68,7 +68,7 @@
       ]
     },
     {
-      "id": "tpf-planned-12",
+      "id": "tpf-planned-9",
       "lines": [
         "336"
       ],
@@ -88,7 +88,7 @@
       ]
     },
     {
-      "id": "tpf-planned-11",
+      "id": "tpf-planned-8",
       "lines": [
         "474"
       ],
@@ -108,7 +108,7 @@
       ]
     },
     {
-      "id": "tpf-planned-9",
+      "id": "tpf-planned-6",
       "lines": [
         "496"
       ],
@@ -128,7 +128,7 @@
       ]
     },
     {
-      "id": "tpf-planned-10",
+      "id": "tpf-planned-7",
       "lines": [
         "496"
       ],
@@ -149,7 +149,7 @@
       ]
     },
     {
-      "id": "tpf-planned-8",
+      "id": "tpf-planned-5",
       "lines": [
         "S20",
         "S21"
@@ -171,7 +171,7 @@
       ]
     },
     {
-      "id": "tpf-planned-6",
+      "id": "tpf-planned-3",
       "lines": [
         "6"
       ],
@@ -191,7 +191,7 @@
       ]
     },
     {
-      "id": "tpf-planned-7",
+      "id": "tpf-planned-4",
       "lines": [
         "9",
         "10"
@@ -209,66 +209,6 @@
       "summary": "Arrêt Granges-Paccot, Chantemerle déplacé",
       "details": [
         "Arrêt provisoire : Granges-Paccot, Chantemerle 50 mètres plus loin Rte de Chantemerle"
-      ]
-    },
-    {
-      "id": "tpf-planned-4",
-      "lines": [
-        "236"
-      ],
-      "start": "2026-12-31T07:00:00.000Z",
-      "end": "2027-01-01T17:00:00.000Z",
-      "cause": "Perturbation d’exploitation",
-      "timing": "continuous",
-      "windows": [
-        {
-          "start": "2026-12-31T07:00:00.000Z",
-          "end": "2027-01-01T17:00:00.000Z"
-        }
-      ],
-      "summary": "La Berra Express hors service entre Fribourg/Freiburg, gare rout. et La Roche FR, La Berra",
-      "details": [
-        "Alternative pour Fribourg/Freiburg, gare rout.-La Roche FR, village : ligne 234."
-      ]
-    },
-    {
-      "id": "tpf-planned-5",
-      "lines": [
-        "237"
-      ],
-      "start": "2026-12-31T07:00:00.000Z",
-      "end": "2027-01-01T17:00:00.000Z",
-      "cause": "Perturbation d’exploitation",
-      "timing": "continuous",
-      "windows": [
-        {
-          "start": "2026-12-31T07:00:00.000Z",
-          "end": "2027-01-01T17:00:00.000Z"
-        }
-      ],
-      "summary": "La Berra Express hors service entre Bulle, gare routière et La Roche FR, La Berra",
-      "details": [
-        "Alternative pour Bulle, gare routière-La Roche FR, Le Stoutz : ligne 234."
-      ]
-    },
-    {
-      "id": "tpf-planned-3",
-      "lines": [
-        "267"
-      ],
-      "start": "2027-01-01T07:00:00.000Z",
-      "end": "2027-01-01T17:00:00.000Z",
-      "cause": "Perturbation d’exploitation",
-      "timing": "continuous",
-      "windows": [
-        {
-          "start": "2027-01-01T07:00:00.000Z",
-          "end": "2027-01-01T17:00:00.000Z"
-        }
-      ],
-      "summary": "Skibus Charmey hors service entre Charmey (Gruyère), La Fulateyre et Charmey (Gruyère), télécabine",
-      "details": [
-        "Alternative pour Charmey (Gruyère), Le Chêne-Charmey (Gruyère), La Fulateyre : ligne 260 ou 245."
       ]
     },
     {
@@ -315,7 +255,7 @@
   "plannedDiagnostics": {
     "reason": null,
     "partialSource": false,
-    "cardCount": 16,
+    "cardCount": 13,
     "skippedCount": 0,
     "records": [
       {
@@ -351,42 +291,6 @@
       },
       {
         "id": "tpf-planned-3",
-        "start": "2027-01-01T07:00:00.000Z",
-        "end": "2027-01-01T17:00:00.000Z",
-        "lines": [
-          "267"
-        ],
-        "cause": "Perturbation d’exploitation",
-        "summary": "Skibus Charmey hors service entre Charmey (Gruyère), La Fulateyre et Charmey (Gruyère), télécabine",
-        "timing": "continuous",
-        "reason": "accepted"
-      },
-      {
-        "id": "tpf-planned-4",
-        "start": "2026-12-31T07:00:00.000Z",
-        "end": "2027-01-01T17:00:00.000Z",
-        "lines": [
-          "236"
-        ],
-        "cause": "Perturbation d’exploitation",
-        "summary": "La Berra Express hors service entre Fribourg/Freiburg, gare rout. et La Roche FR, La Berra",
-        "timing": "continuous",
-        "reason": "accepted"
-      },
-      {
-        "id": "tpf-planned-5",
-        "start": "2026-12-31T07:00:00.000Z",
-        "end": "2027-01-01T17:00:00.000Z",
-        "lines": [
-          "237"
-        ],
-        "cause": "Perturbation d’exploitation",
-        "summary": "La Berra Express hors service entre Bulle, gare routière et La Roche FR, La Berra",
-        "timing": "continuous",
-        "reason": "accepted"
-      },
-      {
-        "id": "tpf-planned-6",
         "start": "2026-12-13T03:00:00.000Z",
         "end": "2027-03-26T16:00:00.000Z",
         "lines": [
@@ -398,7 +302,7 @@
         "reason": "accepted"
       },
       {
-        "id": "tpf-planned-7",
+        "id": "tpf-planned-4",
         "start": "2026-12-13T03:00:00.000Z",
         "end": "2027-01-22T04:00:00.000Z",
         "lines": [
@@ -411,7 +315,7 @@
         "reason": "accepted"
       },
       {
-        "id": "tpf-planned-8",
+        "id": "tpf-planned-5",
         "start": "2026-12-11T10:00:00.000Z",
         "end": "2027-04-01T02:00:00.000Z",
         "lines": [
@@ -424,7 +328,7 @@
         "reason": "accepted"
       },
       {
-        "id": "tpf-planned-9",
+        "id": "tpf-planned-6",
         "start": "2026-11-27T04:00:00.000Z",
         "end": "2027-01-29T19:00:00.000Z",
         "lines": [
@@ -436,7 +340,7 @@
         "reason": "accepted"
       },
       {
-        "id": "tpf-planned-10",
+        "id": "tpf-planned-7",
         "start": "2026-11-27T04:00:00.000Z",
         "end": "2027-01-29T19:00:00.000Z",
         "lines": [
@@ -448,7 +352,7 @@
         "reason": "accepted"
       },
       {
-        "id": "tpf-planned-11",
+        "id": "tpf-planned-8",
         "start": "2026-10-21T03:00:00.000Z",
         "end": "2027-10-21T03:00:00.000Z",
         "lines": [
@@ -460,7 +364,7 @@
         "reason": "accepted"
       },
       {
-        "id": "tpf-planned-12",
+        "id": "tpf-planned-9",
         "start": "2026-08-27T03:00:00.000Z",
         "end": "2027-07-10T16:00:00.000Z",
         "lines": [
@@ -472,7 +376,7 @@
         "reason": "accepted"
       },
       {
-        "id": "tpf-planned-13",
+        "id": "tpf-planned-10",
         "start": "2026-03-30T05:00:00.000Z",
         "end": "2027-06-18T15:00:00.000Z",
         "lines": [
@@ -484,7 +388,7 @@
         "reason": "accepted"
       },
       {
-        "id": "tpf-planned-14",
+        "id": "tpf-planned-11",
         "start": "2026-03-26T04:00:00.000Z",
         "end": "2027-02-01T06:00:00.000Z",
         "lines": [
@@ -498,7 +402,7 @@
         "reason": "accepted"
       },
       {
-        "id": "tpf-planned-15",
+        "id": "tpf-planned-12",
         "start": "2026-03-26T04:00:00.000Z",
         "end": "2027-02-01T06:00:00.000Z",
         "lines": [
