@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "observedAt": "2027-01-02T04:45:55.991Z",
+  "observedAt": "2027-01-02T05:01:19.411Z",
   "status": "active",
   "alerts": [
     {
@@ -10,9 +10,10 @@
       ],
       "title": "Perturbation signalée sur le réseau TPF",
       "summary": "Interruption entre Villars-sous-Mont et Montbovon",
-      "cause": "Mauvaises conditions climatiques",
+      "cause": "Dérangement à la ligne de contact",
       "details": [
-        "Bus de remplacement : Villars-sous-Mont et Montbovon."
+        "Retards et suppressions à prévoir.",
+        "Bus de remplacement : Villars-sous-Mont, gare et Montbovon, gare."
       ],
       "start": null,
       "end": "2027-01-02T11:00:00.000Z",
