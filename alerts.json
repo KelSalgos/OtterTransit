@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "observedAt": "2027-01-02T08:45:48.093Z",
+  "observedAt": "2027-01-02T09:01:19.332Z",
   "status": "active",
   "alerts": [
     {
@@ -16,7 +16,7 @@
         "Bus de remplacement : Villars-sous-Mont, gare et Montbovon, gare."
       ],
       "start": null,
-      "end": "2027-01-02T11:00:00.000Z",
+      "end": "2027-01-02T17:00:00.000Z",
       "approximate": true
     }
   ],
